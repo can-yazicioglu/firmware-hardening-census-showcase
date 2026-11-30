@@ -1,0 +1,17 @@
+symbol	catalogue	second_rater	class	reason
+ESP_SYSTEM_GDBSTUB_RUNTIME	include	exclude	tier2_rule_not_on_sheet	Tier 2 item, the counterpart of a Zephyr hardening database entry. The sheet stated only the three tier 1 rules
+FREERTOS_WATCHPOINT_END_OF_STACK	include	exclude	tier2_rule_not_on_sheet	Tier 2 item, the counterpart of a Zephyr hardening database entry. The sheet stated only the three tier 1 rules
+ESP_COREDUMP_ENABLE_TO_NONE	include	exclude	tier2_rule_not_on_sheet	Tier 2 item, the counterpart of a Zephyr hardening database entry. The sheet stated only the three tier 1 rules
+ESP32_COREDUMP_TO_FLASH_OR_UART	include	exclude	tier2_rule_not_on_sheet	Tier 2 item, the counterpart of a Zephyr hardening database entry. The sheet stated only the three tier 1 rules
+FREERTOS_CHECK_STACKOVERFLOW_PTRVAL	include	exclude	tier2_rule_not_on_sheet	Tier 2 item, the counterpart of a Zephyr hardening database entry. The sheet stated only the three tier 1 rules
+BLE_LOG_PRPH_TEST	exclude	include	exclusion_not_on_sheet	Marked test only, but rule B also requires that the setting turns off, bypasses or emulates a security mechanism, and a log transport does not
+ESP_CRYPTO_DPA_PROTECTION_LEVEL_LOW	exclude	include	exclusion_not_on_sheet	A strength level of a feature, which the catalogue's rules exclude as a parameter
+SECURE_FLASH_PSEUDO_ROUND_FUNC_STRENGTH_HIGH	exclude	include	exclusion_not_on_sheet	A strength level of a feature, which the catalogue's rules exclude as a parameter
+SECURE_FLASH_ENCRYPTION_KEY_SOURCE_KEY_MGR	exclude	include	exclusion_not_on_sheet	A key source of a feature, which the catalogue's rules exclude as a parameter
+PARTITION_TABLE_SINGLE_APP_LARGE_ENC_NVS	exclude	include	exclusion_not_on_sheet	A partition layout that makes encrypted storage available, a switch whose text describes the function only
+MBEDTLS_SECURE_ELEMENT_DRIVER_ENABLED	exclude	include	exclusion_not_on_sheet	Makes secure element support available, a switch whose text describes the function only
+ESP_WIFI_PASN_SUPPORT	exclude	include	exclusion_not_on_sheet	Makes a protocol available, a switch whose text describes the function only
+MBEDTLS_USE_CRYPTO_ROM_IMPL	exclude	include	exclusion_not_on_sheet	The text gives a size reason for the setting
+SECURE_FLASH_ENCRYPT_ONLY_IMAGE_LEN_IN_APP_PART	exclude	include	exclusion_not_on_sheet	The text gives a speed reason for the setting
+BT_BLE_SMP_REMOVE_BOND_ON_PAIR_FAIL_AS_CENTRAL	exclude	include	catalogue_missed_rule_a	The help text of 6.1.1 says that with the default any peer able to make pairing fail can drop the bond without authentication, a stated security effect under rule A
+BT_NIMBLE_SMP_UNBOND_ON_KEY_MISSING	exclude	include	catalogue_missed_rule_a	The help text of 6.1.1 says that the default keeps a peer from stripping the stored security level by refusing to encrypt, a stated security effect under rule A

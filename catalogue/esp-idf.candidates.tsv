@@ -1,0 +1,745 @@
+symbol	first	last	kind	type	decision	item	prompt
+ADC_CALI_EFUSE_TP_ENABLE	v5.0.9	v6.1.1	config	bool	no_security_effect		Use Two Point Values
+ADC_CALI_EFUSE_VREF_ENABLE	v5.0.9	v6.1.1	config	bool	no_security_effect		Use eFuse Vref
+ADC_CALI_SUPPRESS_DEPRECATE_WARN	v5.0.9	v5.5.6	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+ADC_CAL_EFUSE_TP_ENABLE	v3.0.9	v5.5.6	config	bool	no_security_effect		Use Two Point Values
+ADC_CAL_EFUSE_VREF_ENABLE	v3.0.9	v5.5.6	config	bool	no_security_effect		Use eFuse Vref
+ADC_ENABLE_DEBUG_LOG	v5.3.6	v5.5.6	config	bool	no_security_effect		Enable ADC debug log
+ADC_SKIP_LEGACY_CONFLICT_CHECK	v5.2.8	v5.5.6	config	bool	no_security_effect		Skip legacy conflict check
+ADC_SUPPRESS_DEPRECATE_WARN	v5.0.9	v5.5.6	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+APPTRACE_DESTINATION	v4.3.7	v6.1.1	choice	None	no_security_effect		Data Destination
+APPTRACE_DESTINATION1	v5.0.9	v5.5.6	choice	None	no_security_effect		Data Destination 1
+APPTRACE_DEST_ALL	v6.0.3	v6.1.1	config	bool	no_security_effect		All (runtime selection)
+APPTRACE_DEST_JTAG	v4.3.7	v6.1.1	config	bool	no_security_effect		JTAG
+APPTRACE_SV_DEST_JTAG	v5.0.9	v5.5.6	config	bool	no_security_effect		Data destination JTAG
+APPTRACE_SV_EVT_OVERFLOW_ENABLE	v4.3.7	v5.5.6	config	bool	no_security_effect		Trace Buffer Overflow Event
+APP_ANTI_ROLLBACK	v3.3.6	v3.3.6	config	bool	included	B4	Enable app anti-rollback support
+APP_BUILD_MINIMIZE_BINARY_CHANGES	v6.1.1	v6.1.1	config	bool	no_security_effect		Minimize binary changes between builds
+APP_BUILD_TYPE	v4.1.4	v6.1.1	choice	None	no_security_effect		Application build type
+APP_COMPATIBLE_PRE_V3_1_BOOTLOADERS	v5.0.9	v6.1.1	config	bool	no_security_effect		App compatible with bootloader and partition table before ESP-IDF v3.1
+APP_RETRIEVE_LEN_ELF_SHA	v5.2.8	v6.1.1	config	int	parameter		The length of APP ELF SHA is stored in RAM(chars)
+APP_ROLLBACK_ENABLE	v3.3.6	v3.3.6	config	bool	no_security_effect		Enable app rollback support
+APP_SECURE_VERSION	v3.3.6	v3.3.6	config	int	parameter		eFuse secure version of app
+APP_SECURE_VERSION_SIZE_EFUSE_FIELD	v3.3.6	v3.3.6	config	int	parameter		Size of the efuse secure version field
+BLE_LOG_HCI_LOG_ENABLED	v5.4.5	v5.4.5	config	bool	no_security_effect		Enable BLE HCI Logging
+BLE_LOG_IS_ESP_LEGACY_CONTROLLER	v5.1.7	v6.1.1	config	bool	no_security_effect		Current BLE Controller is ESP BLE Legacy Controller
+BLE_LOG_PAYLOAD_CHECKSUM_ENABLED	v5.1.7	v5.1.7	config	bool	no_security_effect		Enable payload checksum for BLE Log data integrity check
+BLE_LOG_PRPH_TEST	v5.4.5	v5.4.5	config	bool	no_security_effect		Test only transport
+BLE_MESH_BLOB_SRV_PULL_REQ_COUNT	v5.2.8	v6.1.1	config	int	parameter		Number of chunks to request for each pull
+BLE_MESH_BRIDGE_CRPL	v5.2.8	v6.1.1	config	int	parameter		Maximum capacity of bridge replay protection list
+BLE_MESH_CERT_BASED_PROV	v5.2.8	v6.1.1	config	bool	no_security_effect		Support Certificate-based provisioning
+BLE_MESH_CRPL	v3.3.6	v6.1.1	config	int	parameter		Maximum capacity of the replay protection list
+BLE_MESH_IVU_RECOVERY_IVI	v4.1.4	v6.1.1	config	bool	no_security_effect		Recovery the IV index when the latest whole IV update procedure is missed
+BLE_MESH_MEM_ALLOC_MODE	v3.3.6	v6.1.1	choice	None	no_security_effect		Memory allocation strategy
+BLE_MESH_MSG_CACHE_SIZE	v3.3.6	v6.1.1	config	int	parameter		Network message cache size
+BLE_MESH_NOT_RELAY_REPLAY_MSG	v4.4.8	v6.1.1	config	bool	no_security_effect		Not relay replayed messages in a mesh network
+BLE_MESH_PROV_EPA	v5.2.8	v6.1.1	config	bool	no_security_effect		BLE Mesh enhanced provisioning authentication
+BLE_MESH_RPL_STORE_TIMEOUT	v3.3.6	v6.1.1	config	int	parameter		Minimum frequency that the RPL gets updated in storage
+BLE_SMP_ENABLE	v2.1.1	v3.3.6	config	bool	no_security_effect		Include BLE security module(SMP)
+BOOTLOADER_ANTI_ROLLBACK_ENABLE	v5.5.6	v6.1.1	config	bool	included	B4b	Enable bootloader rollback support
+BOOTLOADER_APP_ANTI_ROLLBACK	v4.0.4	v6.1.1	config	bool	included	B4	Enable app anti-rollback support
+BOOTLOADER_APP_ROLLBACK_ENABLE	v4.0.4	v6.1.1	config	bool	no_security_effect		Enable app rollback support
+BOOTLOADER_APP_SECURE_VERSION	v4.0.4	v6.1.1	config	int	parameter		eFuse secure version of app
+BOOTLOADER_APP_SEC_VER_SIZE_EFUSE_FIELD	v4.0.4	v6.1.1	config	int	parameter		Size of the efuse secure version field
+BOOTLOADER_CUSTOM_RESERVE_RTC_IN_CRC	v4.4.8	v6.1.1	config	bool	no_security_effect		Include custom memory in the CRC calculation
+BOOTLOADER_EFUSE_SECURE_VERSION_EMULATE	v4.0.4	v6.1.1	config	bool	included	B8b	Emulate operations with efuse secure version(only test)
+BOOTLOADER_RECOVERY_ENABLE	v5.5.6	v6.1.1	config	bool	no_security_effect		Enable Recovery Bootloader
+BOOTLOADER_RECOVERY_OFFSET	v5.5.6	v6.1.1	config	hex	parameter		Recovery Bootloader Flash Offset
+BOOTLOADER_SECURE_VERSION	v5.5.6	v6.1.1	config	int	parameter		Secure version of bootloader
+BOOTLOADER_SKIP_VALIDATE_ALWAYS	v4.3.7	v6.1.1	config	bool	no_security_effect		Skip image validation always (READ HELP FIRST)
+BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP	v4.1.4	v6.1.1	config	bool	included	B5	Skip image validation when exiting deep sleep
+BOOTLOADER_SKIP_VALIDATE_ON_POWER_ON	v4.3.7	v6.1.1	config	bool	no_security_effect		Skip image validation from power on reset (READ HELP FIRST)
+BOOTLOADER_SPI_CUSTOM_WP_PIN	v3.3.6	v6.1.1	config	bool	no_security_effect		Use custom SPI Flash WP Pin when flash pins set in eFuse (read help)
+BOOTLOADER_SPI_WP_PIN	v3.0.9	v6.1.1	config	int	parameter		Custom SPI Flash WP Pin
+BOOTLOADER_VDDSDIO_BOOST	v2.1.1	v6.1.1	config	bool	no_security_effect		VDDSDIO LDO voltage
+BOOTLOADER_WDT_TIME_MS	v3.2.5	v6.1.1	config	int	parameter		Timeout for RTC watchdog (ms)
+BOOT_ROM_LOG_SCHEME	v4.4.8	v6.1.1	choice	None	no_security_effect		Permanently change Boot ROM output
+BTDM_BLE_PING_EN	v5.0.9	v6.1.1	config	bool	no_security_effect		Enable LE Ping procedure
+BTDM_CTRL_BR_EDR_MIN_ENC_KEY_SZ_DFT	v5.0.9	v6.1.1	config	int	parameter		BR/EDR default minimum size of encryption key
+BTDM_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS	v5.0.9	v6.1.1	config	bool	included	L2	Enable enhanced Access Address check in CONNECT_IND
+BTDM_CTRL_CONTROLLER_DEBUG_MODE_1	v5.0.9	v6.1.1	config	bool	no_security_effect		Enable Bluetooth controller debugging mode 1 (for internal use only)
+BTDM_CTRL_LEGACY_AUTH_VENDOR_EVT	v3.2.5	v6.1.1	config	bool	included	L1	Legacy Authentication Vendor Specific Event Enable
+BTDM_CTRL_LEGACY_AUTH_VENDOR_EVT_EFF	v3.2.5	v6.1.1	config	bool	hidden		
+BTDM_CTRL_MODEM_SLEEP_MODE_EVED	v4.3.7	v6.1.1	config	bool	no_security_effect		EVED Mode(For internal test only)
+BTDM_MODEM_SLEEP_MODE_EVED	v3.1.7	v4.2.5	config	bool	no_security_effect		EVED Mode(For internal test only)
+BT_A2DP_AUDIO_STATS	v5.4.5	v5.4.5	config	bool	no_security_effect		A2DP audio glitch statistics
+BT_BLE_EATT_ENABLE	v5.2.8	v6.1.1	config	bool	no_security_effect		Enable Enhanced ATT (EATT)
+BT_BLE_FEAT_CHANNEL_SOUNDING	v5.2.8	v6.1.1	config	bool	no_security_effect		Enable BLE channel sounding
+BT_BLE_FEAT_CS_SECURITY_REQUIREMENTS	v5.2.8	v6.1.1	config	bool	no_security_effect		Enable BLE CS Security Requirements (Core 6.3)
+BT_BLE_L2CAP_COC_MPS	v5.2.8	v6.1.1	config	int	parameter		Default MPS (L2CAP fragment size)
+BT_BLE_LOG_SPI_OUT_FLUSH_TIMER_ENABLED	v5.0.9	v6.1.1	config	bool	no_security_effect		Enable periodic buffer flush out
+BT_BLE_PERIPH_PSEUDO_ADDR_BOND	v5.2.8	v6.1.1	config	bool	no_security_effect		Peripheral dual local-identity bond isolation (pseudo address)
+BT_BLE_SMP_ENABLE	v4.0.4	v6.1.1	config	bool	no_security_effect		Include BLE security module(SMP)
+BT_BLE_SMP_HARDENED_REPAIRING	v5.4.5	v6.1.1	config	bool	included	L4	Reject re-pairing that weakens an existing bond
+BT_BLE_SMP_REMOVE_BOND_ON_PAIR_FAIL_AS_CENTRAL	v5.4.5	v6.1.1	config	bool	no_security_effect		Remove the stored bond when pairing fails as Central
+BT_BLE_SMP_REMOVE_BOND_ON_PAIR_FAIL_AS_PERIPHERAL	v5.4.5	v6.1.1	config	bool	no_security_effect		Remove the stored bond when pairing fails as Peripheral
+BT_BLE_SMP_UNBOND_ON_KEY_MISSING	v5.4.5	v6.1.1	config	bool	no_security_effect		Drop the local LE keys when the peer reports it has no key
+BT_BLUFI_BLE_SMP_ENABLE	v5.3.6	v6.1.1	config	bool	no_security_effect		Enable BLE SMP support for BluFi
+BT_CLASSIC_ENABLE_ENC_KEY_SIZE_CTRL_VSC	v6.1.1	v6.1.1	config	bool	no_security_effect		Supported by Vendor-specific HCI command to set min encryption key size
+BT_CSIP_SET_COORDINATOR_ENC_SIRK_SUPPORT	v6.1.1	v6.1.1	config	bool	no_security_effect		Support for encrypted SIRK
+BT_CSIP_SET_COORDINATOR_TEST_SAMPLE_DATA	v6.1.1	v6.1.1	config	bool	included	L3	Coordinated Set Identification Service Test Sample Data
+BT_CSIP_SET_MEMBER_ENC_SIRK_SUPPORT	v6.1.1	v6.1.1	config	bool	no_security_effect		Support for encrypted SIRK
+BT_CSIP_SET_MEMBER_TEST_SAMPLE_DATA	v6.1.1	v6.1.1	config	bool	included	L3	Coordinated Set Identification Service Test Sample Data
+BT_CTRL_BLE_MASTER	v5.1.7	v6.1.1	config	bool	no_security_effect		Enable BLE connection feature
+BT_CTRL_BLE_SECURITY_ENABLE	v5.1.7	v6.1.1	config	bool	no_security_effect		Enable BLE security feature
+BT_CTRL_BR_EDR_APB_EXT	v6.1.1	v6.1.1	choice	None	no_security_effect		Choice BR/EDR Broadcast Encryption or Piconet Clock Adjustment
+BT_CTRL_BR_EDR_APB_EXT_BCST_ENC_EN	v6.1.1	v6.1.1	config	bool	no_security_effect		Broadcast Encryption
+BT_CTRL_BR_EDR_APB_EXT_EN	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable BR/EDR Broadcast Encryption or Piconet Clock Adjustment
+BT_CTRL_BR_EDR_LEGACY_AUTH_VENDOR_EVT	v6.1.1	v6.1.1	config	bool	included	L1	Legacy Authentication Vendor Specific Event Enable
+BT_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS	v5.0.9	v6.1.1	config	bool	included	L2	Enable enhanced Access Address check in CONNECT_IND
+BT_CTRL_LE_PING_EN	v4.4.8	v6.1.1	config	bool	no_security_effect		Enable LE Ping procedure
+BT_CTRL_LP_CLK_SRC_DEFAULT	v6.1.1	v6.1.1	config	bool	no_security_effect		Use system RTC slow clock source
+BT_ENC_KEY_SIZE_CTRL_ENABLED	v5.3.6	v6.1.1	choice	None	no_security_effect		configure encryption key size (Deprecated)
+BT_GATTS_KEY_MATERIAL_CHAR	v5.2.8	v6.1.1	config	bool	no_security_effect		Enable Encrypted Data Key Material Characteristic
+BT_GATTS_SECURITY_LEVELS_CHAR	v5.2.8	v6.1.1	config	bool	no_security_effect		Enable LE GATT Security Levels Characteristic
+BT_ISO_NOTICE_ADDR_LSB_FIRST	v6.1.1	v6.1.1	config	bool	no_security_effect		Show the build notice about LSB-first event addresses
+BT_LE_CONTROLLER_LOG_MOD_OUTPUT_SWITCH	v5.1.7	v5.1.7	config	hex	parameter		The switch of module log output
+BT_LE_CTE_FEATURE_ENABLED	v5.1.7	v6.1.1	config	bool	no_security_effect		Enable Bluetooth LE Direction Finding (AoA/AoD)
+BT_LE_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS	v5.0.9	v6.1.1	config	bool	included	L2	Enable enhanced Access Address check in CONNECT_IND
+BT_LE_CTRL_LEGACY_LOG_MODE_ENABLED	v5.2.8	v6.1.1	config	bool	no_security_effect		Legacy log mode (Deprecated)
+BT_LE_FEAT_LL_ENCRYPTION	v5.0.9	v6.1.1	config	bool	no_security_effect		Enable controller ACL encryption
+BT_LE_LL_CFG_FEAT_LE_ENCRYPTION	v5.0.9	v6.1.1	config	bool	no_security_effect		Enable LE encryption
+BT_LE_LP_CLK_SRC_DEFAULT	v5.0.9	v6.1.1	config	bool	no_security_effect		Use system RTC slow clock source
+BT_LE_SECURITY_ENABLE	v5.0.9	v6.1.1	menuconfig	bool	no_security_effect		Enable BLE SM feature
+BT_LE_SM_LEGACY	v5.0.9	v6.1.1	config	bool	no_security_effect		Security manager legacy pairing
+BT_LE_SM_SC	v5.0.9	v6.1.1	config	bool	no_security_effect		Security manager secure connections (4.2)
+BT_LE_SM_SC_DEBUG_KEYS	v5.0.9	v6.1.1	config	bool	included	L5	Use predefined public-private key pair
+BT_NIMBLE_BLUFI_ENABLE	v5.4.5	v5.4.5	config	bool	no_security_effect		Enable blufi functionality
+BT_NIMBLE_ENC_ADV_DATA	v5.0.9	v6.1.1	config	bool	no_security_effect		Encrypted Advertising Data
+BT_NIMBLE_GATTC_AUTO_PAIR	v5.1.7	v6.1.1	config	bool	no_security_effect		Automatically pair upon receiving service request failure
+BT_NIMBLE_LEGACY_VHCI_ENABLE	v5.0.9	v6.1.1	config	bool	hidden		
+BT_NIMBLE_LL_CFG_FEAT_LE_ENCRYPTION	v5.0.9	v6.1.1	config	bool	no_security_effect		Enable LE encryption
+BT_NIMBLE_MAX_BONDS	v4.0.4	v6.1.1	config	int	parameter		Maximum number of bonds to save across reboots
+BT_NIMBLE_MAX_EADS	v5.0.9	v6.1.1	config	int	parameter		Maximum number of EAD devices to save across reboots
+BT_NIMBLE_MEM_ALLOC_MODE	v4.0.4	v4.2.5	choice	None	no_security_effect		Memory allocation strategy
+BT_NIMBLE_SECURITY_ENABLE	v5.0.9	v6.1.1	menuconfig	bool	no_security_effect		Enable BLE SM feature
+BT_NIMBLE_SMP_HARDENED_REPAIRING	v5.4.5	v6.1.1	config	bool	included	L4	Reject re-pairing that weakens an existing bond
+BT_NIMBLE_SMP_REMOVE_BOND_ON_PAIR_FAIL_AS_CENTRAL	v5.4.5	v6.1.1	config	bool	no_security_effect		Remove the stored bond when pairing fails as Central
+BT_NIMBLE_SMP_REMOVE_BOND_ON_PAIR_FAIL_AS_PRPH	v5.4.5	v6.1.1	config	bool	no_security_effect		Remove the stored bond when pairing fails as Peripheral
+BT_NIMBLE_SMP_REQUIRE_ENC_BEFORE_REPAIR	v5.4.5	v6.1.1	config	bool	included	L4b	Require encryption before re-pairing with a bonded peer
+BT_NIMBLE_SMP_UNBOND_ON_KEY_MISSING	v5.4.5	v6.1.1	config	bool	no_security_effect		Drop the local LE keys when the peer reports it has no key
+BT_NIMBLE_SM_LEGACY	v4.0.4	v6.1.1	config	bool	no_security_effect		Security manager legacy pairing
+BT_NIMBLE_SM_LVL	v5.2.8	v6.1.1	config	int	parameter		Security level
+BT_NIMBLE_SM_SC	v4.0.4	v6.1.1	config	bool	no_security_effect		Security manager secure connections (4.2)
+BT_NIMBLE_SM_SC_DEBUG_KEYS	v4.0.4	v6.1.1	config	bool	included	L5	Use predefined public-private key pair
+BT_NIMBLE_SM_SC_LVL	v5.0.9	v5.1.7	config	int	parameter		Security level
+BT_NIMBLE_SM_SC_ONLY	v5.0.9	v6.1.1	config	int	parameter		Enable Secure Connections Only Mode
+BT_NIMBLE_STATIC_PASSKEY	v5.2.8	v6.1.1	config	bool	included	T8	Enable support for Static Passkey
+BT_NIMBLE_STORE_OVERFLOW_LFU	v5.4.5	v5.4.5	config	bool	no_security_effect		Least recently used
+BT_NIMBLE_STORE_OVERFLOW_POLICY	v5.4.5	v5.4.5	choice	None	no_security_effect		Bond store overflow eviction policy
+BT_NIMBLE_STORE_OVERFLOW_RR	v5.4.5	v5.4.5	config	bool	no_security_effect		Round-robin (oldest bond)
+BT_NIMBLE_SVC_GAP_APPEAR_WRITE_AUTHEN	v5.0.9	v6.1.1	config	bool	no_security_effect		Write with authentication
+BT_NIMBLE_SVC_GAP_APPEAR_WRITE_ENC	v5.0.9	v6.1.1	config	bool	no_security_effect		Write with encryption
+BT_NIMBLE_SVC_GAP_GATT_SECURITY_LEVEL	v5.0.9	v6.1.1	config	bool	no_security_effect		LE GATT Security Level Characteristic
+BT_NIMBLE_SVC_GAP_NAME_WRITE_AUTHEN	v5.0.9	v6.1.1	config	bool	no_security_effect		Write with authentication
+BT_NIMBLE_SVC_GAP_NAME_WRITE_ENC	v5.0.9	v6.1.1	config	bool	no_security_effect		Write with encryption
+BT_RELEASE_IRAM	v6.0.3	v6.1.1	config	bool	no_security_effect		Release Bluetooth text (READ DOCS FIRST)
+BT_SMP_MAX_BONDS	v4.4.8	v6.1.1	config	int	parameter		BT/BLE maximum bond device count
+BT_SSP_ENABLED	v3.3.6	v5.1.7	config	bool	no_security_effect		Secure Simple Pairing
+COAP_MBEDTLS_ENCRYPTION_MODE	v4.1.4	v4.4.8	choice	None	no_security_effect		CoAP Encryption method
+COAP_MBEDTLS_PKI	v4.1.4	v4.4.8	config	bool	no_security_effect		PKI Certificates
+COMPILER_OPTIMIZATION_ASSERTION_LEVEL	v4.0.4	v6.1.1	choice	None	no_security_effect		Assertion level
+COMPILER_STACK_CHECK	v4.0.4	v6.1.1	config	bool	hidden		
+COMPILER_STACK_CHECK_MODE	v4.0.4	v6.1.1	choice	None	included	M1	Stack smashing protection mode
+DAC_SKIP_LEGACY_CONFLICT_CHECK	v5.2.8	v5.5.6	config	bool	no_security_effect		Skip legacy conflict check
+DAC_SUPPRESS_DEPRECATE_WARN	v5.1.7	v5.5.6	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+DISABLE_BASIC_ROM_CONSOLE	v3.0.9	v3.3.6	config	bool	no_security_effect		Permanently disable BASIC ROM Console
+EFUSE_CODE_SCHEME_COMPAT_3_4	v3.3.6	v6.1.1	config	bool	no_security_effect		3/4 and None
+EFUSE_CODE_SCHEME_COMPAT_NONE	v3.3.6	v6.1.1	config	bool	no_security_effect		None Only
+EFUSE_CODE_SCHEME_COMPAT_REPEAT	v3.3.6	v6.1.1	config	bool	no_security_effect		Repeat, 3/4 and None (common table does not support it)
+EFUSE_CODE_SCHEME_SELECTOR	v3.3.6	v6.1.1	choice	None	no_security_effect		Coding Scheme Compatibility
+EFUSE_CUSTOM_TABLE	v3.3.6	v6.1.1	config	bool	no_security_effect		Use custom eFuse table
+EFUSE_CUSTOM_TABLE_FILENAME	v3.3.6	v6.1.1	config	string	parameter		Custom eFuse CSV file
+EFUSE_MAX_BLK_LEN	v3.3.6	v6.1.1	config	int	hidden		
+EFUSE_SECURE_VERSION_EMULATE	v3.3.6	v3.3.6	config	bool	included	B8b	Emulate operations with efuse secure version(only test)
+EFUSE_VIRTUAL	v3.3.6	v6.1.1	config	bool	included	B8a	Simulate eFuse operations in RAM
+EFUSE_VIRTUAL_KEEP_IN_FLASH	v4.4.8	v6.1.1	config	bool	no_security_effect		Keep eFuses in flash
+EFUSE_VIRTUAL_LOG_ALL_WRITES	v5.1.7	v6.1.1	config	bool	no_security_effect		Log all virtual writes
+ESP32C3_DEBUG_OCDAWARE	v4.3.7	v4.4.8	config	bool	no_security_effect		Make exception and panic handlers JTAG/OCD aware
+ESP32C3_LIGHTSLEEP_GPIO_RESET_WORKAROUND	v4.3.7	v4.3.7	config	bool	no_security_effect		light sleep GPIO reset workaround
+ESP32H21_UNIVERSAL_MAC_ADDRESSES	v6.1.1	v6.1.1	choice	bool	no_security_effect		Number of universally administered (by IEEE) MAC address
+ESP32H2_DEBUG_OCDAWARE	v4.4.8	v4.4.8	config	bool	no_security_effect		Make exception and panic handlers JTAG/OCD aware
+ESP32H2_UNIVERSAL_MAC_ADDRESSES	v6.1.1	v6.1.1	choice	bool	no_security_effect		Number of universally administered (by IEEE) MAC address
+ESP32H4_UNIVERSAL_MAC_ADDRESSES	v6.1.1	v6.1.1	choice	bool	no_security_effect		Number of universally administered (by IEEE) MAC address
+ESP32S2_DEBUG_OCDAWARE	v4.1.4	v4.4.8	config	bool	no_security_effect		Make exception and panic handlers JTAG/OCD aware
+ESP32S2_DISABLE_BASIC_ROM_CONSOLE	v4.1.4	v4.1.4	config	bool	no_security_effect		Permanently disable BASIC ROM Console
+ESP32S2_MEMPROT_FEATURE	v4.2.5	v4.2.5	config	bool	included	M2	Enable memory protection
+ESP32S2_MEMPROT_FEATURE_LOCK	v4.2.5	v4.2.5	config	bool	included	M2b	Lock memory protection settings
+ESP32S2_PANIC_GDBSTUB	v4.1.4	v4.1.4	config	bool	included	T1	Invoke GDBStub
+ESP32S31_UNIVERSAL_MAC_ADDRESSES	v6.1.1	v6.1.1	choice	bool	no_security_effect		Number of universally administered (by IEEE) MAC address
+ESP32S3_DEBUG_OCDAWARE	v4.3.7	v4.4.8	config	bool	no_security_effect		Make exception and panic handlers JTAG/OCD aware
+ESP32_COMPATIBLE_PRE_V3_1_BOOTLOADERS	v3.3.6	v4.4.8	config	bool	no_security_effect		App compatible with bootloader and partition table before ESP-IDF v3.1
+ESP32_COREDUMP_CHECKSUM	v4.1.4	v4.2.5	choice	None	no_security_effect		Core dump data integrity check
+ESP32_COREDUMP_CHECKSUM_CRC32	v4.1.4	v4.2.5	config	bool	no_security_effect		Use CRC32 for integrity verification
+ESP32_COREDUMP_CHECKSUM_SHA256	v4.1.4	v4.2.5	config	bool	no_security_effect		Use SHA256 for integrity verification
+ESP32_COREDUMP_DATA_FORMAT	v4.1.4	v4.2.5	choice	None	no_security_effect		Core dump data format
+ESP32_COREDUMP_DATA_FORMAT_BIN	v4.1.4	v4.2.5	config	bool	no_security_effect		Binary format
+ESP32_COREDUMP_DATA_FORMAT_ELF	v4.1.4	v4.2.5	config	bool	no_security_effect		ELF format
+ESP32_COREDUMP_TO_FLASH_OR_UART	v2.0	v4.2.5	choice	None	included	T3	Data destination
+ESP32_CORE_DUMP_DECODE	v4.2.5	v4.2.5	choice	None	no_security_effect		Handling of UART core dumps in IDF Monitor
+ESP32_CORE_DUMP_LOG_LEVEL	v2.0	v3.2.5	config	int	parameter		Core dump module logging level
+ESP32_CORE_DUMP_MAX_TASKS_NUM	v3.3.6	v4.2.5	config	int	parameter		Maximum number of tasks
+ESP32_CORE_DUMP_STACK_SIZE	v4.1.4	v4.2.5	config	int	parameter		Reserved stack size
+ESP32_CORE_DUMP_UART_DELAY	v2.0	v4.2.5	config	int	parameter		Delay before print to UART
+ESP32_DEBUG_OCDAWARE	v2.0	v4.4.8	config	bool	no_security_effect		Make exception and panic handlers JTAG/OCD aware
+ESP32_DISABLE_BASIC_ROM_CONSOLE	v4.0.4	v6.1.1	config	bool	no_security_effect		Permanently disable BASIC ROM Console
+ESP32_ENABLE_COREDUMP	v2.0	v4.2.5	config	bool	hidden		
+ESP32_ENABLE_COREDUMP_TO_FLASH	v2.0	v4.2.5	config	bool	included	T3	Flash
+ESP32_ENABLE_COREDUMP_TO_NONE	v2.0	v4.2.5	config	bool	included	T3	None
+ESP32_ENABLE_COREDUMP_TO_UART	v2.0	v4.2.5	config	bool	included	T3	UART
+ESP32_PANIC_GDBSTUB	v2.0	v4.1.4	config	bool	included	T1	Invoke GDBStub
+ESP32_PHY_DEFAULT_INIT_IF_INVALID	v4.2.5	v4.3.7	config	bool	no_security_effect		Reset default PHY init data if invalid
+ESP32_XTAL_FREQ_SEL	v2.1.1	v4.4.8	choice	None	no_security_effect		Main XTAL frequency
+ESP_CONSOLE_SECONDARY	v4.3.7	v6.1.1	choice	None	no_security_effect		Channel for console secondary output
+ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG	v4.3.7	v6.1.1	config	bool	no_security_effect		USB_SERIAL_JTAG PORT
+ESP_CONSOLE_UART	v4.3.7	v6.1.1	choice	None	no_security_effect		Channel for console output
+ESP_CONSOLE_USB_SERIAL_JTAG	v4.3.7	v6.1.1	config	bool	no_security_effect		USB Serial/JTAG Controller
+ESP_CONSOLE_USB_SERIAL_JTAG_ENABLED	v5.1.7	v6.1.1	config	bool	hidden		
+ESP_COREDUMP_CAPTURE_DRAM	v5.3.6	v6.1.1	config	bool	no_security_effect		Include whole .bss and .data sections and heap data into core dump file
+ESP_COREDUMP_CHECKSUM	v4.3.7	v5.5.6	choice	None	no_security_effect		Core dump data integrity check
+ESP_COREDUMP_CHECKSUM_CRC32	v4.3.7	v5.5.6	config	bool	no_security_effect		Use CRC32 for integrity verification
+ESP_COREDUMP_CHECKSUM_SHA256	v4.3.7	v5.5.6	config	bool	no_security_effect		Use SHA256 for integrity verification
+ESP_COREDUMP_CHECK_BOOT	v4.3.7	v6.1.1	config	bool	no_security_effect		Check core dump data integrity on boot
+ESP_COREDUMP_DATA_FORMAT	v4.3.7	v5.5.6	choice	None	no_security_effect		Core dump data format
+ESP_COREDUMP_DATA_FORMAT_BIN	v4.3.7	v5.5.6	config	bool	no_security_effect		Binary format
+ESP_COREDUMP_DATA_FORMAT_ELF	v4.3.7	v5.5.6	config	bool	no_security_effect		ELF format
+ESP_COREDUMP_DECODE	v4.3.7	v6.1.1	choice	None	no_security_effect		Handling of UART core dumps in IDF Monitor
+ESP_COREDUMP_DECODE_DISABLE	v4.3.7	v6.1.1	config	bool	no_security_effect		Don't decode
+ESP_COREDUMP_DECODE_INFO	v4.3.7	v6.1.1	config	bool	no_security_effect		Decode and show summary (info_corefile)
+ESP_COREDUMP_ENABLE	v4.3.7	v6.1.1	config	bool	hidden		
+ESP_COREDUMP_ENABLE_TO_FLASH	v4.3.7	v6.1.1	config	bool	included	T3	Flash
+ESP_COREDUMP_ENABLE_TO_NONE	v4.3.7	v6.1.1	config	bool	included	T3	None
+ESP_COREDUMP_ENABLE_TO_UART	v4.3.7	v6.1.1	config	bool	included	T3	UART
+ESP_COREDUMP_FLASH_NO_OVERWRITE	v5.3.6	v6.1.1	config	bool	no_security_effect		Don't overwrite existing core dump
+ESP_COREDUMP_LOGS	v4.4.8	v6.1.1	config	bool	no_security_effect		Enable coredump logs for debugging
+ESP_COREDUMP_MAX_TASKS_NUM	v4.3.7	v6.1.1	config	int	parameter		Maximum number of tasks
+ESP_COREDUMP_STACK_SIZE	v4.3.7	v6.1.1	config	int	parameter		Reserved stack size
+ESP_COREDUMP_SUMMARY_STACKDUMP_SIZE	v4.3.7	v6.1.1	config	int	parameter		Size of the stack dump buffer
+ESP_COREDUMP_TO_FLASH_OR_UART	v4.3.7	v6.1.1	choice	None	included	T3	Data destination
+ESP_COREDUMP_UART_DELAY	v4.3.7	v6.1.1	config	int	parameter		Delay before print to UART
+ESP_COREDUMP_USE_STACK_SIZE	v4.4.8	v6.1.1	config	bool	hidden		
+ESP_CRYPTO_CLK_ON_DEMAND	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable on-demand crypto clock management
+ESP_CRYPTO_DPA_PROTECTION_AT_STARTUP	v5.1.7	v6.1.1	config	bool	included	H1	Enable crypto DPA protection at startup
+ESP_CRYPTO_DPA_PROTECTION_LEVEL	v5.1.7	v6.1.1	choice	None	no_security_effect		DPA protection level
+ESP_CRYPTO_DPA_PROTECTION_LEVEL_HIGH	v5.1.7	v6.1.1	config	bool	no_security_effect		Security level high
+ESP_CRYPTO_DPA_PROTECTION_LEVEL_LOW	v5.1.7	v6.1.1	config	bool	no_security_effect		Security level low
+ESP_CRYPTO_DPA_PROTECTION_LEVEL_MEDIUM	v5.1.7	v6.1.1	config	bool	no_security_effect		Security level medium
+ESP_CRYPTO_FORCE_ECC_CONSTANT_TIME_POINT_MUL	v5.1.7	v6.1.1	config	bool	included	H3c	Forcefully enable ECC constant time point multiplication operations
+ESP_DEBUG_INCLUDE_OCD_STUB_BINS	v5.4.5	v6.1.1	config	bool	no_security_effect		Preload OpenOCD stub binaries to speed up debugging. 12K memory will be reserved
+ESP_DEBUG_OCDAWARE	v5.0.9	v6.1.1	config	bool	no_security_effect		Make exception and panic handlers JTAG/OCD aware
+ESP_DEFAULT_CPU_FREQ_MHZ	v5.5.6	v6.1.1	choice	None	no_security_effect		CPU frequency
+ESP_DEFAULT_CPU_FREQ_MHZ_240	v5.5.6	v6.1.1	config	bool	no_security_effect		240 MHz
+ESP_ECDSA_ENABLE_P192_CURVE	v5.1.7	v6.1.1	config	bool	no_security_effect		Enable ECDSA 192-curve operations
+ESP_EFUSE_BLOCK_REV_MAX_FULL	v5.1.7	v6.1.1	config	int	hidden		
+ESP_EFUSE_BLOCK_REV_MIN_FULL	v5.1.7	v6.1.1	config	int	parameter		Minimum Supported ESP32-C6 eFuse Block Revision
+ESP_ENABLE_PVT	v5.2.8	v6.1.1	config	bool	no_security_effect		Auto adjust hp & lp voltage using pvt function (MUST ENABLE FOR MP)
+ESP_GDBSTUB_ENABLED	v4.0.4	v6.1.1	config	bool	hidden		
+ESP_GDBSTUB_MAX_TASKS	v4.0.4	v6.1.1	config	int	parameter		Maximum number of tasks supported by GDB Stub
+ESP_GDBSTUB_SUPPORT_TASKS	v4.0.4	v6.1.1	config	bool	no_security_effect		Enable listing FreeRTOS tasks through GDB Stub
+ESP_HTTPS_OTA_ALLOW_HTTP	v5.0.9	v6.1.1	config	bool	included	B6	Allow HTTP for OTA (WARNING: ONLY FOR TESTING PURPOSE, READ HELP)
+ESP_HTTPS_OTA_DECRYPT_CB	v5.0.9	v6.1.1	config	bool	no_security_effect		Provide decryption callback
+ESP_HTTPS_OTA_ENABLE_PARTIAL_DOWNLOAD	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable partial HTTP download for OTA
+ESP_HTTPS_OTA_VERIFY_SPI_MODE	v6.1.1	v6.1.1	config	bool	no_security_effect		Verify SPI flash mode compatibility for application during OTA
+ESP_HTTPS_SERVER_CERT_SELECT_HOOK	v5.5.6	v6.1.1	config	bool	no_security_effect		Enable certificate selection hook
+ESP_HTTP_CLIENT_ENABLE_BASIC_AUTH	v3.3.6	v6.1.1	config	bool	included	N7a	Enable HTTP Basic Authentication
+ESP_HTTP_CLIENT_ENABLE_CUSTOM_TRANSPORT	v5.3.6	v6.1.1	config	bool	no_security_effect		Enable custom transport
+ESP_HTTP_CLIENT_ENABLE_DIGEST_AUTH	v4.4.8	v6.1.1	config	bool	included	N7b	Enable HTTP Digest Authentication
+ESP_HTTP_CLIENT_ENABLE_GET_CONTENT_RANGE	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable content range functionality
+ESP_HTTP_CLIENT_ENABLE_HTTPS	v3.1.7	v6.1.1	config	bool	no_security_effect		Enable https
+ESP_HTTP_CLIENT_EVENT_POST_TIMEOUT	v5.4.5	v6.1.1	config	int	parameter		Time in millisecond to wait for posting event
+ESP_HTTP_CLIENT_MAX_RESPONSE_HEADER_SIZE	v6.0.3	v6.1.1	config	int	parameter		Maximum size of response header
+ESP_HTTP_CLIENT_MAX_SAVED_RESPONSE_HEADERS	v6.0.3	v6.1.1	config	int	parameter		Maximum number of response headers
+ESP_HTTP_CLIENT_SAVE_RESPONSE_HEADERS	v6.0.3	v6.1.1	config	bool	no_security_effect		Save response headers
+ESP_HTTP_CLIENT_STRICT_HEADER_BUFFER	v6.0.3	v6.1.1	config	bool	no_security_effect		Fail the request when a header does not fit in the tx buffer
+ESP_MAC_IGNORE_MAC_CRC_ERROR	v4.4.8	v6.1.1	config	bool	no_security_effect		Ignore MAC CRC error (not recommended)
+ESP_NETIF_TCPIP_ADAPTER_COMPATIBLE_LAYER	v4.1.4	v4.4.8	config	bool	no_security_effect		Enable backward compatible tcpip_adapter interface
+ESP_PANIC_HANDLER_IRAM	v4.1.4	v6.1.1	config	bool	no_security_effect		Place panic handler code in IRAM
+ESP_PHY_DEFAULT_INIT_IF_INVALID	v4.4.8	v6.1.1	config	bool	no_security_effect		Reset default PHY init data if invalid
+ESP_PHY_ENABLE_USB	v4.3.7	v5.0.9	config	bool	no_security_effect		Enable USB when phy init
+ESP_PROTOCOMM_SUPPORT_SECURITY_PATCH_VERSION	v5.0.9	v6.1.1	config	bool	hidden		
+ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_0	v5.0.9	v6.1.1	config	bool	included	N8	Support protocomm security version 0 (no security)
+ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_1	v5.0.9	v6.1.1	config	bool	no_security_effect		Support protocomm security version 1 (Curve25519 key exchange + AES-CTR encryption/decryption)
+ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_2	v5.0.9	v6.1.1	config	bool	no_security_effect		Support protocomm security version 2 (SRP6a-based key exchange + AES-GCM encryption/decryption)
+ESP_REV_NEW_CHIP_TEST	v5.1.7	v6.1.1	config	bool	no_security_effect		Internal test mode
+ESP_ROM_ECDSA_VERIFY_PATCH	v5.2.8	v6.1.1	config	bool	hidden		
+ESP_ROM_HAS_ENCRYPTED_WRITES_USING_LEGACY_DRV	v5.1.7	v6.1.1	config	bool	hidden		
+ESP_ROM_HAS_ENC_WRITES_USING_LEGACY_DRV	v5.0.9	v5.0.9	config	bool	hidden		
+ESP_ROM_SUPPORT_SECURE_BOOT_FAST_WAKEUP	v5.2.8	v6.1.1	config	bool	hidden		
+ESP_SLEEP_CACHE_SAFE_ASSERTION	v5.1.7	v6.1.1	config	bool	no_security_effect		Check the cache safety of the sleep wakeup code in sleep process
+ESP_SLEEP_FLASH_LEAKAGE_WORKAROUND	v5.0.9	v6.1.1	config	bool	no_security_effect		Pull-up Flash CS pin in light sleep
+ESP_SLEEP_GPIO_RESET_WORKAROUND	v4.4.8	v6.1.1	config	bool	no_security_effect		light sleep GPIO reset workaround
+ESP_SLEEP_PSRAM_LEAKAGE_WORKAROUND	v5.0.9	v6.1.1	config	bool	no_security_effect		Pull-up PSRAM CS pin in light sleep
+ESP_SLEEP_WAIT_FLASH_READY_EXTRA_DELAY	v5.1.7	v6.1.1	config	int	parameter		Extra delay (in us) after flash powerdown sleep wakeup to wait flash ready
+ESP_SYSTEM_GDBSTUB_RUNTIME	v4.4.8	v6.1.1	config	bool	included	T2	GDBStub at runtime
+ESP_SYSTEM_HW_STACK_GUARD	v5.2.8	v6.1.1	config	bool	included	T4	Hardware stack guard
+ESP_SYSTEM_IN_IRAM	v5.5.6	v6.1.1	config	bool	no_security_effect		Place system functions in IRAM
+ESP_SYSTEM_MEMPROT	v6.0.3	v6.1.1	config	bool	included	M2	Enable memory protection
+ESP_SYSTEM_MEMPROT_FEATURE	v4.3.7	v5.5.6	config	bool	included	M2	Enable memory protection
+ESP_SYSTEM_MEMPROT_FEATURE_LOCK	v4.3.7	v5.5.6	config	bool	included	M2b	Lock memory protection settings
+ESP_SYSTEM_MEMPROT_FEATURE_VIA_TEE	v5.5.6	v5.5.6	config	bool	no_security_effect		Enable memory protection (via TEE)
+ESP_SYSTEM_MEMPROT_MODE	v6.0.3	v6.1.1	choice	None	no_security_effect		Memory Protection configurations
+ESP_SYSTEM_MEMPROT_PMP	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable CPU's Physical Memory Protection (PMP) configurations
+ESP_SYSTEM_MEMPROT_PMP_LP_CORE_RESERVE_MEM_EXEC	v6.0.3	v6.1.1	config	bool	included	M6	Make LP core reserved memory executable from HP core
+ESP_SYSTEM_MEMPROT_PMS	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable Permission Control Module (PMS) configurations
+ESP_SYSTEM_MEMPROT_PMS_LOCK	v6.0.3	v6.1.1	config	bool	included	M2b	Lock memory protection settings
+ESP_SYSTEM_MEMPROT_TEE	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable Trusted Execution Environment (TEE) configurations
+ESP_SYSTEM_PANIC_GDBSTUB	v4.2.5	v6.1.1	config	bool	included	T1	GDBStub on panic
+ESP_SYSTEM_PMP_IDRAM_SPLIT	v5.0.9	v5.5.6	config	bool	included	M3	Enable IRAM/DRAM split protection
+ESP_SYSTEM_PMP_LP_CORE_RESERVE_MEM_EXECUTABLE	v5.4.5	v5.5.6	config	bool	included	M6	Make LP core reserved memory executable from HP core
+ESP_SYSTEM_USE_EH_FRAME	v4.4.8	v6.1.1	config	bool	no_security_effect		Generate and use eh_frame for backtracing
+ESP_TIMER_IMPL	v4.2.5	v4.4.8	choice	None	no_security_effect		Hardware timer to use for esp_timer
+ESP_TIMER_IMPL_FRC2	v4.2.5	v4.4.8	config	bool	no_security_effect		FRC2 (legacy) timer
+ESP_TIMER_PROFILING	v3.0.9	v6.1.1	config	bool	no_security_effect		Enable esp_timer profiling features
+ESP_TIMER_TASK_STACK_SIZE	v4.0.4	v6.1.1	config	int	parameter		High-resolution timer task stack size
+ESP_TLS_INSECURE	v4.3.7	v6.1.1	config	bool	included	N1	Allow potentially insecure options
+ESP_TLS_OCSP_CHECKALL	v5.3.6	v5.5.6	config	bool	no_security_effect		Enabled full OCSP checks for ESP-TLS
+ESP_TLS_PSK_VERIFICATION	v4.1.4	v6.1.1	config	bool	no_security_effect		Enable PSK verification
+ESP_TLS_SERVER_CERT_SELECT_HOOK	v5.0.9	v6.1.1	config	bool	no_security_effect		Certificate selection hook
+ESP_TLS_SERVER_MIN_AUTH_MODE_OPTIONAL	v4.4.8	v6.1.1	config	bool	no_security_effect		ESP-TLS Server: Set minimum Certificate Verification mode to Optional
+ESP_TLS_SKIP_SERVER_CERT_VERIFY	v4.3.7	v6.1.1	config	bool	included	N2	Skip server certificate verification by default (WARNING: ONLY FOR TESTING PURPOSE, READ HELP)
+ESP_TLS_USE_DS_PERIPHERAL	v4.3.7	v6.1.1	config	bool	no_security_effect		Use Digital Signature (DS) Peripheral with ESP-TLS
+ESP_TLS_USE_SECURE_ELEMENT	v4.2.5	v5.5.6	config	bool	no_security_effect		Use Secure Element (ATECC608A) with ESP-TLS
+ESP_TRACE_TRANSPORT_USB_SERIAL_JTAG	v6.0.3	v6.1.1	config	bool	no_security_effect		USB Serial JTAG
+ESP_TRACE_USJ_TX_BUFFER_SIZE	v6.0.3	v6.1.1	config	int	parameter		TX buffer size
+ESP_WIFI_ENABLE_ROAMING_APP	v5.3.6	v5.3.6	config	bool	no_security_effect		Advanced support for Wi-Fi Roaming (Experimental)
+ESP_WIFI_ENTERPRISE_SUPPORT	v5.3.6	v6.1.1	config	bool	no_security_effect		Enable enterprise option
+ESP_WIFI_ESPNOW_MAX_ENCRYPT_NUM	v4.4.8	v6.1.1	config	int	parameter		Maximum espnow encrypt peers number
+ESP_WIFI_MBEDTLS_CRYPTO	v5.1.7	v6.1.1	config	bool	no_security_effect		Use MbedTLS crypto APIs
+ESP_WIFI_MODEM_RF_FLAG_UPDATE_DEBUG	v5.1.7	v6.1.1	config	bool	no_security_effect		Enable debug assertions for modem RF flag update
+ESP_WIFI_NAN_PAIRING	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable NAN Pairing
+ESP_WIFI_NAN_SECURITY	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable Wi-Fi Aware: Encrypted Pairwise Datapath (NDP Security)
+ESP_WIFI_NETWORK_ASSISTED_ROAMING_RETRY_COUNT	v5.3.6	v6.1.1	config	int	parameter		Retry count after which to switch to legacy roaming
+ESP_WIFI_PASN_SUPPORT	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable PASN support
+ESP_WIFI_REMOTE_EAP_ENABLED	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable EAP client remote API
+ESP_WIFI_ROAMING_11K_ASSISTED_ROAM	v5.4.5	v5.4.5	config	bool	no_security_effect		Support 802.11k assisted roaming using neighbor reports
+ESP_WIFI_ROAMING_11K_RETRY_COUNT	v5.4.5	v5.4.5	config	int	parameter		Retry count for 802.11k neighbor report requests
+ESP_WIFI_ROAMING_LEGACY_ROAMING	v5.3.6	v6.1.1	config	bool	no_security_effect		Support Legacy roaming approach
+ESP_WIFI_ROAMING_LOW_RSSI_OFFSET	v5.3.6	v6.1.1	config	int	parameter		Offset by which to reset the RSSI Threshold after attempt to roam.
+ESP_WIFI_ROAMING_LOW_RSSI_THRESHOLD_RESET_SEC	v5.4.5	v5.4.5	config	int	parameter		Restore default low RSSI threshold after (seconds), 0 disables
+ESP_WIFI_ROAMING_PERIODIC_RSSI_MONITOR	v5.4.5	v5.4.5	config	bool	no_security_effect		Log connected AP RSSI periodically
+ESP_WIFI_SUITE_B_192	v5.1.7	v6.1.1	config	bool	no_security_effect		Enable NSA suite B support with 192 bit key
+ESP_WIFI_WAPI_PSK	v5.1.7	v6.1.1	config	bool	no_security_effect		Enable WAPI PSK support
+ESP_WIFI_WPS_PASSPHRASE	v5.0.9	v6.1.1	config	bool	no_security_effect		Get WPA2 passphrase in WPS config
+ESP_WOLFSSL_SMALL_CERT_VERIFY	v4.1.4	v5.3.6	config	bool	included	N3c	Enable SMALL_CERT_VERIFY
+ETH_RMII_CLK_OUTPUT_GPIO0	v4.0.4	v4.4.8	config	bool	no_security_effect		Output RMII clock from GPIO0 (Experimental!)
+FATFS_USE_STRFUNC_CHOICE	v5.4.5	v6.1.1	choice	None	no_security_effect		Enable string functions, f_gets(), f_putc(), f_puts() and f_printf()
+FLASH_ENCRYPTION_DISABLE_PLAINTEXT	v3.0.9	v3.3.6	config	bool	included	S3g	Disable serial reflashing of plaintext firmware
+FLASH_ENCRYPTION_ENABLED	v2.0	v3.3.6	config	bool	included	S1	Enable flash encryption on boot (READ DOCS FIRST)
+FLASH_ENCRYPTION_INSECURE	v2.0	v3.3.6	config	bool	included	S2	Allow potentially insecure options
+FLASH_ENCRYPTION_UART_BOOTLOADER_ALLOW_CACHE	v2.0	v3.3.6	config	bool	included	S3c	Leave UART bootloader flash cache enabled
+FLASH_ENCRYPTION_UART_BOOTLOADER_ALLOW_DECRYPT	v2.0	v3.3.6	config	bool	included	S3b	Leave UART bootloader decryption enabled
+FLASH_ENCRYPTION_UART_BOOTLOADER_ALLOW_ENCRYPT	v2.0	v3.3.6	config	bool	included	S3a	Leave UART bootloader encryption enabled
+FOUR_MAC_ADDRESS_FROM_EFUSE	v2.0	v2.0	config	bool	no_security_effect		Four
+FREERTOS_BREAK_ON_SCHEDULER_START_JTAG	v2.0	v2.1.1	config	bool	no_security_effect		Stop program on scheduler start when JTAG/OCD is detected
+FREERTOS_CHECK_STACKOVERFLOW	v2.0	v6.1.1	choice	None	included	T5	configCHECK_FOR_STACK_OVERFLOW
+FREERTOS_CHECK_STACKOVERFLOW_CANARY	v2.0	v6.1.1	config	bool	included	T5	Check using canary bytes (Method 2)
+FREERTOS_CHECK_STACKOVERFLOW_NONE	v2.0	v6.1.1	config	bool	included	T5	No checking
+FREERTOS_CHECK_STACKOVERFLOW_PTRVAL	v2.0	v6.1.1	config	bool	included	T5	Check by stack pointer value (Method 1)
+FREERTOS_ENABLE_TASK_SNAPSHOT	v5.0.9	v5.1.7	config	bool	no_security_effect		Enable task snapshot functions
+FREERTOS_GENERATE_RUN_TIME_STATS	v3.0.9	v4.4.8	config	bool	no_security_effect		Enable FreeRTOS to collect run time stats
+FREERTOS_LEGACY_HOOKS	v2.0	v4.4.8	config	bool	no_security_effect		Use FreeRTOS legacy hooks
+FREERTOS_LEGACY_IDLE_HOOK	v2.0	v3.1.7	config	bool	no_security_effect		Enable legacy idle hook
+FREERTOS_LEGACY_TICK_HOOK	v2.0	v3.1.7	config	bool	no_security_effect		Enable legacy tick hook
+FREERTOS_PORTMUX_DEBUG	v2.0	v4.1.4	config	bool	no_security_effect		Debug portMUX portENTER_CRITICAL/portEXIT_CRITICAL
+FREERTOS_RUN_TIME_COUNTER_TYPE	v5.2.8	v6.1.1	choice	None	no_security_effect		configRUN_TIME_COUNTER_TYPE
+FREERTOS_RUN_TIME_STATS_CLK	v3.0.9	v6.1.1	choice	None	no_security_effect		Choose the clock source for run time stats
+FREERTOS_RUN_TIME_STATS_USING_CPU_CLK	v3.0.9	v6.1.1	config	bool	no_security_effect		Use CPU Clock for run time stats
+FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER	v3.0.9	v6.1.1	config	bool	no_security_effect		Use ESP TIMER for run time stats
+FREERTOS_USE_LIST_DATA_INTEGRITY_CHECK_BYTES	v5.3.6	v6.1.1	config	bool	no_security_effect		configUSE_LIST_DATA_INTEGRITY_CHECK_BYTES
+FREERTOS_USE_TIMERS	v5.2.8	v6.1.1	config	bool	no_security_effect		configUSE_TIMERS
+FREERTOS_WATCHPOINT_END_OF_STACK	v2.0	v6.1.1	config	bool	included	T6	Enable stack overflow debug watchpoint
+GDBSTUB_MAX_TASKS	v3.3.6	v3.3.6	config	int	parameter		GDBStub: maximum number of tasks supported
+GDBSTUB_SUPPORT_TASKS	v3.3.6	v3.3.6	config	bool	no_security_effect		GDBStub: enable listing FreeRTOS tasks
+GPTIMER_SKIP_LEGACY_CONFLICT_CHECK	v5.2.8	v5.5.6	config	bool	no_security_effect		Skip legacy conflict check
+GPTIMER_SUPPRESS_DEPRECATE_WARN	v5.0.9	v5.5.6	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+HAL_ECDSA_GEN_SIG_CM	v5.1.7	v6.1.1	config	bool	included	H3a	Enable countermeasure for ECDSA signature generation
+HEAP_TLSF_CHECK_PATCH	v5.0.9	v5.1.7	config	bool	no_security_effect		Patch the tlsf_check_pool() for ROM HEAP TLSF implementation
+HEAP_TRACK_DELETED_TASKS	v5.5.6	v6.1.1	config	bool	no_security_effect		Keep information about the memory usage of deleted tasks
+HTTPD_ENABLE_EVENTS	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable ESP_HTTP_SERVER_EVENT
+HTTPD_ERR_RESP_NO_DELAY	v3.3.6	v6.1.1	config	bool	no_security_effect		Use TCP_NODELAY socket option when sending HTTP error responses
+HTTPD_LOG_PURGE_DATA	v3.2.5	v6.1.1	config	bool	no_security_effect		Log purged content data at Debug level
+HTTPD_MAX_REQ_HDR_LEN	v3.2.5	v6.1.1	config	int	parameter		HTTP Request Header Length limit
+HTTPD_MAX_URI_LEN	v3.2.5	v6.1.1	config	int	parameter		Max HTTP URI Length
+HTTPD_PURGE_BUF_LEN	v3.2.5	v6.1.1	config	int	parameter		Length of temporary buffer for purging data
+HTTPD_QUEUE_WORK_BLOCKING	v5.0.9	v6.1.1	config	bool	no_security_effect		httpd_queue_work as blocking API
+HTTPD_SERVER_EVENT_POST_TIMEOUT	v5.4.5	v6.1.1	config	int	parameter		Time in millisecond to wait for posting event
+HTTPD_WS_POST_HANDSHAKE_CB_SUPPORT	v5.5.6	v6.1.1	config	bool	no_security_effect		WebSocket post-handshake callback support
+HTTPD_WS_PRE_HANDSHAKE_CB_SUPPORT	v5.4.5	v6.1.1	config	bool	no_security_effect		WebSocket pre-handshake callback support
+HTTPD_WS_STRICTER_RFC6455	v6.1.1	v6.1.1	config	bool	no_security_effect		Enforce stricter RFC 6455 WebSocket conformance
+HTTPD_WS_SUPPORT	v4.2.5	v6.1.1	config	bool	no_security_effect		WebSocket server support
+I2C_ENABLE_DEBUG_LOG	v5.2.8	v5.5.6	config	bool	no_security_effect		Enable I2C debug log
+I2C_ISR_IRAM_SAFE	v5.2.8	v6.1.1	config	bool	no_security_effect		I2C ISR IRAM-Safe
+I2C_SKIP_LEGACY_CONFLICT_CHECK	v5.2.8	v6.1.1	config	bool	no_security_effect		Skip legacy conflict check
+I2C_SUPPRESS_DEPRECATE_WARN	v6.0.3	v6.1.1	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+I2S_SKIP_LEGACY_CONFLICT_CHECK	v5.2.8	v5.5.6	config	bool	no_security_effect		Skip legacy conflict check
+I2S_SUPPRESS_DEPRECATE_WARN	v5.0.9	v5.5.6	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+IDF_ENV_FPGA	v5.2.8	v6.1.1	config	bool	hidden		
+IDF_EXPERIMENTAL_FEATURES	v6.1.1	v6.1.1	config	bool	no_security_effect		Make experimental features visible
+LEGACY_INCLUDE_COMMON_HEADERS	v4.0.4	v4.4.8	config	bool	no_security_effect		Include headers across components as before IDF v4.0
+LIBC_TIME_SYSCALL	v5.5.6	v6.1.1	choice	None	no_security_effect		Timers used for gettimeofday function
+LWIP_CHECK_THREAD_SAFETY	v4.4.8	v6.1.1	config	bool	no_security_effect		Checks that lwip API runs in expected context
+LWIP_HOOK_DHCP_EXTRA_OPTION	v5.5.6	v6.1.1	choice	None	no_security_effect		DHCP extra option hook
+LWIP_HOOK_DHCP_EXTRA_OPTION_DEFAULT	v5.5.6	v6.1.1	config	bool	no_security_effect		Default (weak) implementation
+LWIP_HOOK_IP6_INPUT	v5.0.9	v6.1.1	choice	None	no_security_effect		IPv6 packet input
+LWIP_HOOK_IP6_INPUT_DEFAULT	v5.0.9	v6.1.1	config	bool	no_security_effect		Default (weak) implementation
+LWIP_HOOK_IP6_ROUTE	v4.3.7	v6.1.1	choice	None	no_security_effect		IPv6 route Hook
+LWIP_HOOK_IP6_ROUTE_DEFAULT	v4.3.7	v6.1.1	config	bool	no_security_effect		Default (weak) implementation
+LWIP_HOOK_IP6_SELECT_SRC_ADDR	v5.1.7	v6.1.1	choice	None	no_security_effect		IPv6 source address selection Hook
+LWIP_HOOK_IP6_SELECT_SRC_ADDR_DEFAULT	v5.1.7	v6.1.1	config	bool	no_security_effect		Default (weak) implementation
+LWIP_HOOK_ND6_GET_GW	v4.4.8	v6.1.1	choice	None	no_security_effect		IPv6 get gateway Hook
+LWIP_HOOK_ND6_GET_GW_DEFAULT	v4.4.8	v6.1.1	config	bool	no_security_effect		Default (weak) implementation
+LWIP_HOOK_NETCONN_EXTERNAL_RESOLVE	v4.3.7	v6.1.1	choice	None	no_security_effect		Netconn external resolve Hook
+LWIP_HOOK_NETCONN_EXT_RESOLVE_DEFAULT	v4.3.7	v6.1.1	config	bool	no_security_effect		Default (weak) implementation
+LWIP_HOOK_TCP_ISN	v4.3.7	v6.1.1	choice	None	included	N11	TCP ISN Hook
+LWIP_PPP_CHAP_SUPPORT	v4.0.4	v6.1.1	config	bool	no_security_effect		Enable CHAP support
+LWIP_PPP_MPPE_SUPPORT	v4.0.4	v6.1.1	config	bool	no_security_effect		Enable MPPE support
+LWIP_PPP_MSCHAP_SUPPORT	v4.0.4	v6.1.1	config	bool	no_security_effect		Enable MSCHAP support
+LWIP_PPP_PAP_SUPPORT	v4.0.4	v6.1.1	config	bool	no_security_effect		Enable PAP support
+LWIP_SNTP_MAXIMUM_STARTUP_DELAY	v5.3.6	v6.1.1	config	int	parameter		Maximum startup delay (ms)
+LWIP_TCPIP_TASK_STACK_SIZE	v4.0.4	v6.1.1	config	int	parameter		TCP/IP Task Stack Size
+LWIP_TCP_ISN_HOOK	v3.3.6	v4.2.5	config	bool	included	N11	Enable TCP ISN Hook
+LWIP_USE_EXTERNAL_MBEDTLS	v5.2.8	v6.1.1	config	bool	no_security_effect		Use mbedTLS instead of internal polarSSL
+MBEDTLS_AES_HW_SMALL_DATA_LEN_OPTIM	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable performance optimisation for the small data length hardware AES operations
+MBEDTLS_AES_USE_PSEUDO_ROUND_FUNC	v5.1.7	v6.1.1	config	bool	included	H2a	Enable AES hardware's pseudo round function
+MBEDTLS_AES_USE_PSEUDO_ROUND_FUNC_STRENGTH	v5.1.7	v6.1.1	choice	None	no_security_effect		Strength of the pseudo rounds function
+MBEDTLS_ALLOW_UNSUPPORTED_CRITICAL_EXT	v4.1.4	v4.4.8	config	bool	included	N3b	X.509 CRT parsing with unsupported critical extensions
+MBEDTLS_ALLOW_WEAK_CERTIFICATE_VERIFICATION	v5.0.9	v6.1.1	config	bool	included	N3a	Allow weak certificate verification
+MBEDTLS_ATCA_HW_ECDSA_VERIFY	v4.2.5	v5.5.6	config	bool	no_security_effect		Enable hardware ECDSA verify acceleration when using ATECC608A
+MBEDTLS_CERTIFICATE_BUNDLE	v4.2.5	v6.1.1	config	bool	no_security_effect		Enable trusted root certificate bundle
+MBEDTLS_CERTIFICATE_BUNDLE_CROSS_SIGNED_VERIFY	v6.0.3	v6.1.1	config	bool	no_security_effect		Support cross-signed certificate verification in certificate bundle
+MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_CMN	v4.2.5	v6.1.1	config	bool	no_security_effect		Use only the most common certificates from the default bundles
+MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL	v4.2.5	v6.1.1	config	bool	no_security_effect		Use the full default certificate bundle
+MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_NONE	v4.2.5	v6.1.1	config	bool	no_security_effect		Do not use the default certificate bundle
+MBEDTLS_CERTIFICATE_BUNDLE_DEPRECATED_LIST	v5.3.6	v6.1.1	config	bool	included	N3d	Add deprecated root certificates
+MBEDTLS_CERTIFICATE_BUNDLE_MAX_CERTS	v4.3.7	v6.1.1	config	int	parameter		Maximum no of certificates allowed in certificate bundle
+MBEDTLS_CIPHER_MODE_XTS	v6.0.3	v6.1.1	config	bool	no_security_effect		XTS (XEX Tweakable Block Cipher with Ciphertext Stealing) block cipher modes
+MBEDTLS_CMAC_C	v3.3.6	v6.1.1	config	bool	no_security_effect		Enable CMAC mode for block ciphers
+MBEDTLS_CONSTANT_TIME_PRIME_GEN	v5.2.8	v6.1.1	config	bool	included	H3d	Constant-time prime generation
+MBEDTLS_CUSTOM_CERTIFICATE_BUNDLE	v4.2.5	v6.1.1	config	bool	no_security_effect		Add custom certificates to the default bundle
+MBEDTLS_CUSTOM_CERTIFICATE_BUNDLE_PATH	v4.2.5	v6.1.1	config	string	parameter		Custom certificate bundle path
+MBEDTLS_DEFAULT_CERTIFICATE_BUNDLE	v4.2.5	v6.1.1	choice	bool	no_security_effect		Default certificate bundle options
+MBEDTLS_DES_C	v3.0.9	v6.1.1	config	bool	included	N5a	DES block cipher (legacy, insecure)
+MBEDTLS_DHM_C	v5.0.9	v6.1.1	config	bool	no_security_effect		Diffie-Hellman-Merkle key exchange (DHM)
+MBEDTLS_DYNAMIC_FREE_CA_CERT	v4.2.5	v6.1.1	config	bool	no_security_effect		Free SSL CA certificate after its usage
+MBEDTLS_DYNAMIC_FREE_CONFIG_DATA	v4.2.5	v6.1.1	config	bool	no_security_effect		Free private key and DHM data after its usage
+MBEDTLS_DYNAMIC_FREE_PEER_CERT	v4.2.5	v4.4.8	config	bool	no_security_effect		Free SSL peer certificate after its usage
+MBEDTLS_ECC_OTHER_CURVES_SOFT_FALLBACK	v5.0.9	v6.1.1	config	bool	no_security_effect		Fallback to software implementation for curves not supported in hardware
+MBEDTLS_ECDH_LEGACY_CONTEXT	v4.3.7	v6.1.1	config	bool	no_security_effect		Use a backward compatible ECDH context (Experimental)
+MBEDTLS_ECDSA_DETERMINISTIC	v4.2.5	v6.1.1	config	bool	included	N10	Enable deterministic ECDSA
+MBEDTLS_ENTROPY_FORCE_SHA256	v6.0.3	v6.1.1	config	bool	no_security_effect		Force SHA-256 for entropy
+MBEDTLS_GCM_SUPPORT_NON_AES_CIPHER	v5.0.9	v6.1.1	config	bool	no_security_effect		Enable support for non-AES ciphers in GCM operation
+MBEDTLS_HARDWARE_AES	v2.0	v6.1.1	config	bool	no_security_effect		Enable hardware AES acceleration
+MBEDTLS_HARDWARE_ECC	v5.0.9	v6.1.1	config	bool	no_security_effect		Enable hardware ECC acceleration
+MBEDTLS_HARDWARE_ECDSA_SIGN	v5.1.7	v6.1.1	config	bool	no_security_effect		Enable ECDSA signing using on-chip ECDSA peripheral
+MBEDTLS_HARDWARE_ECDSA_SIGN_CONSTANT_TIME_CM	v5.1.7	v6.1.1	config	bool	included	H3b	Make ECDSA signature operation pseudo constant time for software
+MBEDTLS_HARDWARE_ECDSA_SIGN_MASKING_CM	v5.1.7	v6.1.1	config	bool	included	H3a	Mask original ECDSA sign operation under dummy sign operations
+MBEDTLS_HARDWARE_ECDSA_VERIFY	v5.1.7	v6.1.1	config	bool	no_security_effect		Enable ECDSA signature verification using on-chip ECDSA peripheral
+MBEDTLS_HARDWARE_RSA_DS_PERIPHERAL	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable hardware RSA digital signature peripheral acceleration
+MBEDTLS_HAVE_TIME_DATE	v2.0	v6.1.1	config	bool	included	N4	Enable mbedtls certificate expiry check
+MBEDTLS_HKDF_C	v4.2.5	v5.5.6	config	bool	no_security_effect		HKDF algorithm (RFC 5869)
+MBEDTLS_KEY_EXCHANGE_DHE_PSK	v3.0.9	v5.5.6	config	bool	no_security_effect		Enable DHE-PSK based ciphersuite modes
+MBEDTLS_KEY_EXCHANGE_ECDHE_PSK	v3.0.9	v6.1.1	config	bool	no_security_effect		Enable ECDHE-PSK based ciphersuite modes
+MBEDTLS_KEY_EXCHANGE_RSA_PSK	v3.0.9	v6.1.1	config	bool	no_security_effect		Enable RSA-PSK based ciphersuite modes
+MBEDTLS_MD5_C	v6.0.3	v6.1.1	config	bool	included	N5e	Enable the MD5 cryptographic hash algorithm
+MBEDTLS_MEM_ALLOC_MODE	v3.2.5	v6.1.1	choice	None	no_security_effect		Memory allocation strategy
+MBEDTLS_PEM_PARSE_C	v3.0.9	v6.1.1	config	bool	no_security_effect		Read & Parse PEM formatted certificates
+MBEDTLS_PEM_WRITE_C	v3.0.9	v6.1.1	config	bool	no_security_effect		Write PEM formatted certificates
+MBEDTLS_PKCS7_C	v5.0.9	v6.1.1	config	bool	no_security_effect		Enable PKCS number 7
+MBEDTLS_RC4_MODE	v3.0.9	v4.4.8	choice	None	included	N5b	RC4 Stream Cipher (legacy, insecure)
+MBEDTLS_SECURE_ELEMENT_DRIVER_ENABLED	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable secure element hardware support (e.g., ATECC608A)
+MBEDTLS_SECURITY_RISKS	v4.1.4	v4.4.8	menuconfig	bool	no_security_effect		Show configurations with potential security risks
+MBEDTLS_SHA1_C	v5.3.6	v6.1.1	config	bool	included	N5c	Enable the SHA-1 cryptographic hash algorithm
+MBEDTLS_SSL_CID_PADDING_GRANULARITY	v4.3.7	v6.1.1	config	int	parameter		Record plaintext padding
+MBEDTLS_SSL_COOKIE_C	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable SSL session cookie
+MBEDTLS_SSL_KEEP_PEER_CERTIFICATE	v4.3.7	v6.1.1	config	bool	no_security_effect		Keep peer certificate after handshake completion
+MBEDTLS_SSL_PROTO_SSL3	v3.0.9	v4.4.8	config	bool	no_security_effect		Legacy SSL 3.0 support
+MBEDTLS_SSL_RENEGOTIATION	v3.0.9	v6.1.1	config	bool	included	N9	Support TLS renegotiation
+MBEDTLS_TEE_SEC_STG_ECDSA_SIGN	v5.5.6	v6.1.1	config	bool	no_security_effect		Enable ECDSA signing using TEE secure storage
+MBEDTLS_TLS_ENABLED	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable TLS protocol support
+MBEDTLS_USE_CRYPTO_ROM_IMPL	v5.0.9	v6.1.1	config	bool	no_security_effect		Use ROM implementation of the crypto algorithm
+MBEDTLS_X509_CHECK_EXTENDED_KEY_USAGE	v4.3.7	v4.4.8	config	bool	included	N6b	Enable verification of the extendedKeyUsage extension
+MBEDTLS_X509_CHECK_KEY_USAGE	v4.3.7	v4.4.8	config	bool	included	N6a	Enable verification of the keyUsage extension
+MBEDTLS_X509_CREATE_C	v6.0.3	v6.1.1	config	bool	no_security_effect		X.509 certificate creation
+MBEDTLS_X509_CRL_PARSE_C	v5.1.7	v6.1.1	config	bool	no_security_effect		X.509 CRL parsing
+MBEDTLS_X509_CRT_PARSE_C	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable X.509 certificate parsing
+MBEDTLS_X509_CRT_WRITE_C	v6.0.3	v6.1.1	config	bool	no_security_effect		X.509 certificate writing
+MBEDTLS_X509_CSR_PARSE_C	v5.1.7	v6.1.1	config	bool	no_security_effect		X.509 CSR parsing
+MBEDTLS_X509_RSASSA_PSS_SUPPORT	v6.0.3	v6.1.1	config	bool	no_security_effect		X.509 PSS support
+MBEDTLS_X509_TRUSTED_CERT_CALLBACK	v4.3.7	v6.1.1	config	bool	no_security_effect		Enable trusted certificate callbacks
+MBEDTLS_X509_USE_C	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable X.509 certificate support
+MCPWM_SKIP_LEGACY_CONFLICT_CHECK	v5.2.8	v5.5.6	config	bool	no_security_effect		Skip legacy conflict check
+MCPWM_SUPPRESS_DEPRECATE_WARN	v5.0.9	v5.5.6	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+MQTT_TRANSPORT_WEBSOCKET_SECURE	v3.2.5	v5.0.9	config	bool	no_security_effect		Enable MQTT over Websocket Secure
+MQTT_WSS_DEFAULT_PORT	v3.2.5	v5.0.9	config	int	parameter		Default MQTT over Websocket Secure port
+NEWLIB_TIME_SYSCALL	v5.3.6	v5.4.5	choice	None	no_security_effect		Timers used for gettimeofday function
+NIMBLE_MAX_BONDS	v3.3.6	v3.3.6	config	int	parameter		Maximum number of bonds to save across reboots
+NIMBLE_MEM_ALLOC_MODE	v3.3.6	v3.3.6	choice	None	no_security_effect		Memory allocation strategy
+NIMBLE_SM_LEGACY	v3.3.6	v3.3.6	config	bool	no_security_effect		Security manager legacy pairing
+NIMBLE_SM_SC	v3.3.6	v3.3.6	config	bool	no_security_effect		Security manager secure connections (4.2)
+NIMBLE_SM_SC_DEBUG_KEYS	v3.3.6	v3.3.6	config	bool	included	L5	Use predefined public-private key pair
+NUMBER_OF_MAC_ADDRESS_GENERATED_FROM_EFUSE	v2.0	v2.0	choice	bool	no_security_effect		Number of MAC address generated from the hardware MAC address in efuse
+NVS_COMPATIBLE_PRE_V4_3_ENCRYPTION_FLAG	v4.3.7	v6.1.1	config	bool	no_security_effect		NVS partition encrypted flag compatible with ESP-IDF before v4.3
+NVS_ENCRYPTION	v3.1.7	v6.1.1	config	bool	included	S4	Enable NVS encryption
+NVS_FLASH_ERASE_ATTEMPTS	v6.0.3	v6.1.1	config	int	parameter		Total number of flash erase attempts in case the erase verification fails
+NVS_FLASH_VERIFY_ERASE	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable verification of erase operations by reading back the erased data
+NVS_LEGACY_DUP_KEYS_COMPATIBILITY	v5.1.7	v6.1.1	config	bool	no_security_effect		Enable legacy nvs_set function behavior when same key is reused with different data types
+NVS_SEC_HMAC_EFUSE_KEY_ID	v5.2.8	v6.1.1	config	int	parameter		eFuse key ID storing the HMAC key
+NVS_SEC_KEY_PROTECTION_SCHEME	v5.2.8	v6.1.1	choice	None	no_security_effect		NVS Encryption: Key Protection Scheme
+NVS_SEC_KEY_PROTECT_USING_FLASH_ENC	v5.2.8	v6.1.1	config	bool	no_security_effect		Using Flash Encryption
+NVS_SEC_KEY_PROTECT_USING_HMAC	v5.2.8	v6.1.1	config	bool	no_security_effect		Using HMAC peripheral
+OPENTHREAD_CONSOLE_TYPE_USB_SERIAL_JTAG	v5.1.7	v6.1.1	config	bool	no_security_effect		OpenThread console type USB Serial/JTAG Controller
+OPENTHREAD_RCP_USB_SERIAL_JTAG	v5.3.6	v6.1.1	config	bool	no_security_effect		USB RCP
+OPTIMIZATION_ASSERTION_LEVEL	v3.0.9	v3.3.6	choice	None	no_security_effect		Assertion level
+OTA_ALLOW_HTTP	v3.3.6	v4.4.8	config	bool	included	B6	Allow HTTP for OTA (WARNING: ONLY FOR TESTING PURPOSE, READ HELP)
+PARTITION_TABLE_MD5	v3.1.7	v6.1.1	config	bool	no_security_effect		Generate an MD5 checksum for the partition table
+PARTITION_TABLE_SINGLE_APP_ENCRYPTED_NVS	v4.3.7	v6.1.1	config	bool	no_security_effect		Single factory app, no OTA, encrypted NVS
+PARTITION_TABLE_SINGLE_APP_LARGE_ENC_NVS	v4.4.8	v6.1.1	config	bool	no_security_effect		Single factory app (large), no OTA, encrypted NVS
+PARTITION_TABLE_TWO_OTA_ENCRYPTED_NVS	v4.3.7	v6.1.1	config	bool	no_security_effect		Factory app, two OTA definitions, encrypted NVS
+PARTITION_TABLE_TYPE	v4.4.8	v6.1.1	choice	None	no_security_effect		Partition Table
+PCNT_SKIP_LEGACY_CONFLICT_CHECK	v5.2.8	v5.5.6	config	bool	no_security_effect		Skip legacy conflict check
+PCNT_SUPPRESS_DEPRECATE_WARN	v5.0.9	v5.5.6	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+PM_LIGHTSLEEP_TICK_OVERFLOW_PROTECTION	v6.0.3	v6.1.1	config	bool	no_security_effect		Enable light sleep tick overflow protection
+PM_LIGHTSLEEP_TICK_OVERFLOW_TOLERANCE	v6.0.3	v6.1.1	config	int	parameter		Light sleep tick overflow tolerance
+PM_PROFILING	v3.0.9	v6.1.1	config	bool	no_security_effect		Enable profiling counters for PM locks
+PM_WORKAROUND_FREQ_LIMIT_ENABLED	v5.5.6	v6.1.1	config	bool	hidden		
+PPP_CHAP_SUPPORT	v2.1.1	v3.3.6	config	bool	no_security_effect		Enable CHAP support
+PPP_MPPE_SUPPORT	v2.1.1	v3.3.6	config	bool	no_security_effect		Enable MPPE support
+PPP_MSCHAP_SUPPORT	v2.1.1	v3.3.6	config	bool	no_security_effect		Enable MSCHAP support
+PPP_PAP_SUPPORT	v2.1.1	v3.3.6	config	bool	no_security_effect		Enable PAP support
+RMT_SKIP_LEGACY_CONFLICT_CHECK	v5.2.8	v5.5.6	config	bool	no_security_effect		Skip legacy conflict check
+RMT_SUPPRESS_DEPRECATE_WARN	v5.0.9	v5.5.6	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+RTC_CLK_SRC_INT_RC32K	v5.1.7	v5.5.6	config	bool	no_security_effect		Internal 32 kHz RC oscillator (NOT RECOMMENDED TO USE, READ DOCS FIRST)
+RTC_CLK_SRC_USE_DANGEROUS_RC32K_ALLOWED	v5.1.7	v5.5.6	config	bool	no_security_effect		Confirm to use the unrecommended 32 kHz RC oscillator (READ DOCS FIRST)
+RTC_CLOCK_BBPLL_POWER_ON_WITH_USB	v4.3.7	v5.0.9	config	bool	no_security_effect		Keep BBPLL clock always work
+SDK_MAKE_WARN_UNDEFINED_VARIABLES	v4.0.4	v4.4.8	config	bool	no_security_effect		'make' warns on undefined variables
+SDK_PYTHON	v4.0.4	v4.4.8	config	string	parameter		Python interpreter
+SDM_SKIP_LEGACY_CONFLICT_CHECK	v5.2.8	v5.5.6	config	bool	no_security_effect		Skip legacy conflict check
+SDM_SUPPRESS_DEPRECATE_WARN	v5.0.9	v5.5.6	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+SECURE_BOOT	v4.1.4	v6.1.1	config	bool	included	B1	Enable hardware Secure Boot in bootloader (READ DOCS FIRST)
+SECURE_BOOTLOADER_KEY_ENCODING	v3.1.7	v6.1.1	choice	bool	no_security_effect		Hardware Key Encoding
+SECURE_BOOTLOADER_KEY_ENCODING_192BIT	v3.1.7	v6.1.1	config	bool	no_security_effect		3/4 encoding (192 bit key)
+SECURE_BOOTLOADER_KEY_ENCODING_256BIT	v3.1.7	v6.1.1	config	bool	no_security_effect		No encoding (256 bit key)
+SECURE_BOOTLOADER_MODE	v2.0	v6.1.1	choice	bool	no_security_effect		Secure bootloader mode
+SECURE_BOOTLOADER_ONE_TIME_FLASH	v2.0	v6.1.1	config	bool	no_security_effect		One-time flash
+SECURE_BOOTLOADER_REFLASHABLE	v2.0	v6.1.1	config	bool	no_security_effect		Reflashable
+SECURE_BOOT_ALLOW_JTAG	v2.0	v6.1.1	config	bool	included	B3a	Allow JTAG Debugging
+SECURE_BOOT_ALLOW_ROM_BASIC	v2.0	v6.1.1	config	bool	included	B3b	Leave ROM BASIC Interpreter available on reset
+SECURE_BOOT_ALLOW_SHORT_APP_PARTITION	v3.1.7	v6.1.1	config	bool	included	B3i	Allow app partition length not 64KB aligned
+SECURE_BOOT_ALLOW_UNUSED_DIGEST_SLOTS	v4.4.8	v6.1.1	config	bool	included	B3c	Leave unused digest slots available (not revoke)
+SECURE_BOOT_BUILD_SIGNED_BINARIES	v2.0	v6.1.1	config	bool	no_security_effect		Sign binaries during build
+SECURE_BOOT_ECDSA_KEY_LEN_192_BITS	v5.0.9	v5.5.6	config	bool	no_security_effect		Using ECC curve NISTP192
+SECURE_BOOT_ECDSA_KEY_LEN_256_BITS	v5.0.9	v6.1.1	config	bool	no_security_effect		Using ECC curve NISTP256 (Recommended)
+SECURE_BOOT_ECDSA_KEY_LEN_384_BITS	v5.5.6	v6.1.1	config	bool	no_security_effect		Using ECC curve NISTP384 (Recommended)
+SECURE_BOOT_ECDSA_KEY_LEN_SIZE	v5.0.9	v6.1.1	choice	bool	no_security_effect		ECDSA key size
+SECURE_BOOT_ENABLED	v2.0	v4.0.4	config	bool	included	B1	Enable hardware secure boot in bootloader (READ DOCS FIRST)
+SECURE_BOOT_ENABLE_AGGRESSIVE_KEY_REVOKE	v4.3.7	v6.1.1	config	bool	included	B3f	Enable Aggressive key revoke strategy
+SECURE_BOOT_FLASH_BOOTLOADER_DEFAULT	v5.2.8	v6.1.1	config	bool	no_security_effect		Flash bootloader along with other artifacts when using the default flash command
+SECURE_BOOT_FLASH_ENC_KEYS_BURN_TOGETHER	v5.0.9	v6.1.1	config	bool	hidden		
+SECURE_BOOT_IMAGE_DIGEST_LEN	v5.2.8	v6.1.1	config	int	hidden		
+SECURE_BOOT_INSECURE	v2.0	v6.1.1	config	bool	included	B3	Allow potentially insecure options
+SECURE_BOOT_REQUIRE_ALREADY_ENABLED	v6.1.1	v6.1.1	config	bool	included	B3j	Require secure boot to be already enabled
+SECURE_BOOT_ROM_FAST_WAKE_RESERVE_SIZE	v5.2.8	v6.1.1	config	int	hidden		
+SECURE_BOOT_SIGNING_KEY	v2.0	v6.1.1	config	string	parameter		Secure boot private signing key
+SECURE_BOOT_SKIP_WRITE_PROTECTION_SCA	v5.5.6	v6.1.1	config	bool	included	B3h	Skip write-protection of SECURE_FLASH_PSEUDO_ROUND_FUNC_STRENGTH
+SECURE_BOOT_SUPPORTS_RSA	v4.2.5	v4.4.8	config	bool	hidden		
+SECURE_BOOT_TEST_MODE	v2.0	v3.2.5	config	bool	included	B3e	Secure boot test mode: don't permanently set any efuses
+SECURE_BOOT_V1_ENABLED	v4.1.4	v6.1.1	config	bool	no_security_effect		Enable Secure Boot version 1
+SECURE_BOOT_V1_SUPPORTED	v5.0.9	v6.1.1	config	bool	hidden		
+SECURE_BOOT_V2_ALLOW_EFUSE_RD_DIS	v4.1.4	v6.1.1	config	bool	included	B3d	Do not disable the ability to further read protect eFuses
+SECURE_BOOT_V2_ECC_SUPPORTED	v5.0.9	v6.1.1	config	bool	hidden		
+SECURE_BOOT_V2_ECDSA_ENABLED	v5.0.9	v6.1.1	config	bool	hidden		
+SECURE_BOOT_V2_ECDSA_INSECURE	v5.2.8	v6.1.1	config	bool	hidden		
+SECURE_BOOT_V2_ENABLED	v4.1.4	v6.1.1	config	bool	no_security_effect		Enable Secure Boot version 2
+SECURE_BOOT_V2_FORCE_ENABLE_ECDSA	v5.2.8	v6.1.1	config	bool	included	B3g	Force enable ECDSA based Secure Boot V2
+SECURE_BOOT_V2_PREFERRED	v5.0.9	v6.1.1	config	bool	hidden		
+SECURE_BOOT_V2_RSA_ENABLED	v5.0.9	v6.1.1	config	bool	hidden		
+SECURE_BOOT_V2_RSA_SUPPORTED	v5.0.9	v6.1.1	config	bool	hidden		
+SECURE_BOOT_VERIFICATION_KEY	v2.0	v6.1.1	config	string	parameter		Secure boot public signature verification key
+SECURE_BOOT_VERSION	v4.1.4	v6.1.1	choice	bool	no_security_effect		Select secure boot version
+SECURE_DISABLE_ROM_DL_MODE	v3.3.6	v6.1.1	config	bool	included	D1	UART ROM download mode (Permanently disabled (recommended))
+SECURE_ENABLE_SECURE_ROM_DL_MODE	v4.2.5	v6.1.1	config	bool	included	D1	UART ROM download mode (Permanently switch to Secure mode (recommended))
+SECURE_ENABLE_TEE	v5.5.6	v6.1.1	config	bool	included	I1	Enable the ESP-TEE framework
+SECURE_ESP32_SUPPORTS_RSA	v4.3.7	v4.4.8	config	bool	hidden		
+SECURE_FLASH_CHECK_ENC_EN_IN_APP	v4.4.8	v6.1.1	config	bool	included	S5	Check Flash Encryption enabled on app startup
+SECURE_FLASH_ENCRYPTION_AES128	v4.1.4	v6.1.1	config	bool	no_security_effect		AES-128 (256-bit key)
+SECURE_FLASH_ENCRYPTION_AES128_DERIVED	v5.0.9	v6.1.1	config	bool	no_security_effect		AES-128 key derived from 128 bits (SHA256(128 bits))
+SECURE_FLASH_ENCRYPTION_AES256	v4.1.4	v6.1.1	config	bool	no_security_effect		AES-256 (512-bit key)
+SECURE_FLASH_ENCRYPTION_KEYSIZE	v4.1.4	v6.1.1	choice	bool	no_security_effect		Size of generated XTS-AES key
+SECURE_FLASH_ENCRYPTION_KEY_SOURCE	v6.0.3	v6.1.1	choice	bool	no_security_effect		Flash Encryption Key Source
+SECURE_FLASH_ENCRYPTION_KEY_SOURCE_EFUSES	v6.0.3	v6.1.1	config	bool	no_security_effect		eFuse Key Block
+SECURE_FLASH_ENCRYPTION_KEY_SOURCE_KEY_MGR	v6.0.3	v6.1.1	config	bool	no_security_effect		Key Manager
+SECURE_FLASH_ENCRYPTION_MODE	v4.0.4	v6.1.1	choice	bool	included	S2	Enable usage mode
+SECURE_FLASH_ENCRYPTION_MODE_DEVELOPMENT	v4.0.4	v6.1.1	config	bool	included	S2	Development (NOT SECURE)
+SECURE_FLASH_ENCRYPTION_MODE_RELEASE	v4.0.4	v6.1.1	config	bool	included	S2	Release
+SECURE_FLASH_ENCRYPT_ONLY_IMAGE_LEN_IN_APP_PART	v5.0.9	v6.1.1	config	bool	no_security_effect		Encrypt contents upto app image length in app partition
+SECURE_FLASH_ENC_ENABLED	v4.0.4	v6.1.1	config	bool	included	S1	Enable flash encryption on boot (READ DOCS FIRST)
+SECURE_FLASH_HAS_WRITE_PROTECTION_CACHE	v5.1.7	v6.1.1	config	bool	hidden		
+SECURE_FLASH_PSEUDO_ROUND_FUNC	v5.1.7	v6.1.1	config	bool	included	H2b	Permanently enable XTS-AES's pseudo rounds function
+SECURE_FLASH_PSEUDO_ROUND_FUNC_STRENGTH	v5.1.7	v6.1.1	choice	None	no_security_effect		Strength of the pseudo rounds function
+SECURE_FLASH_PSEUDO_ROUND_FUNC_STRENGTH_HIGH	v5.1.7	v6.1.1	config	bool	no_security_effect		High
+SECURE_FLASH_PSEUDO_ROUND_FUNC_STRENGTH_LOW	v5.1.7	v6.1.1	config	bool	no_security_effect		Low
+SECURE_FLASH_PSEUDO_ROUND_FUNC_STRENGTH_MEDIUM	v5.1.7	v6.1.1	config	bool	no_security_effect		Medium
+SECURE_FLASH_REQUIRE_ALREADY_ENABLED	v4.0.4	v6.1.1	config	bool	included	S3h	Require flash encryption to be already enabled
+SECURE_FLASH_SKIP_WRITE_PROTECTION_CACHE	v5.1.7	v6.1.1	config	bool	included	S3e	Skip write-protection of DIS_CACHE (DIS_ICACHE, DIS_DCACHE)
+SECURE_FLASH_UART_BOOTLOADER_ALLOW_CACHE	v4.0.4	v6.1.1	config	bool	included	S3c	Leave UART bootloader flash cache enabled
+SECURE_FLASH_UART_BOOTLOADER_ALLOW_DEC	v4.0.4	v6.1.1	config	bool	included	S3b	Leave UART bootloader decryption enabled
+SECURE_FLASH_UART_BOOTLOADER_ALLOW_ENC	v4.0.4	v6.1.1	config	bool	included	S3a	Leave UART bootloader encryption enabled
+SECURE_INSECURE_ALLOW_DL_MODE	v4.2.5	v6.1.1	config	bool	included	D1	UART ROM download mode (Enabled (not recommended))
+SECURE_ROM_DL_MODE_ENABLED	v5.0.9	v6.1.1	config	bool	hidden		
+SECURE_SIGNED_APPS	v3.1.7	v6.1.1	config	bool	hidden		
+SECURE_SIGNED_APPS_ECDSA_SCHEME	v4.1.4	v6.1.1	config	bool	no_security_effect		ECDSA
+SECURE_SIGNED_APPS_ECDSA_V2_SCHEME	v5.0.9	v6.1.1	config	bool	no_security_effect		ECDSA (V2)
+SECURE_SIGNED_APPS_NO_SECURE_BOOT	v3.1.7	v6.1.1	config	bool	included	B2	Require signed app images
+SECURE_SIGNED_APPS_RSA_SCHEME	v4.1.4	v6.1.1	config	bool	no_security_effect		RSA
+SECURE_SIGNED_APPS_SCHEME	v4.1.4	v6.1.1	choice	bool	no_security_effect		App Signing Scheme
+SECURE_SIGNED_DATA_PARTITION	v6.0.3	v6.1.1	config	bool	included	B7	Require signed Data partition images
+SECURE_SIGNED_ON_BOOT	v3.1.7	v6.1.1	config	bool	hidden		
+SECURE_SIGNED_ON_BOOT_NO_SECURE_BOOT	v3.1.7	v6.1.1	config	bool	included	B2a	Bootloader verifies app signatures
+SECURE_SIGNED_ON_UPDATE	v3.1.7	v6.1.1	config	bool	hidden		
+SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT	v3.1.7	v6.1.1	config	bool	included	B2b	Verify app signature on update
+SECURE_TARGET_HAS_SECURE_ROM_DL_MODE	v4.2.5	v4.4.8	config	bool	hidden		
+SECURE_TEE_ATTESTATION	v5.5.6	v6.1.1	config	bool	no_security_effect		Enable Attestation
+SECURE_TEE_ATT_KEY_STR_ID	v5.5.6	v6.1.1	config	string	parameter		Attestation: Secure Storage key ID for EAT signing
+SECURE_TEE_ATT_PSA_CERT_REF	v6.0.3	v6.1.1	config	string	hidden		
+SECURE_TEE_DEBUG_MODE	v5.5.6	v6.1.1	config	bool	no_security_effect		Enable Debug Mode
+SECURE_TEE_DRAM_SIZE	v5.5.6	v6.1.1	config	hex	parameter		DRAM region size
+SECURE_TEE_DROM_SIZE	v5.5.6	v6.1.1	config	hex	hidden		
+SECURE_TEE_EXT_FLASH_MEMPROT_SPI1	v5.5.6	v6.1.1	config	bool	included	I3	Memprot: Isolate TEE flash regions over SPI1
+SECURE_TEE_INTR_STACK_SIZE	v5.5.6	v6.1.1	config	hex	parameter		Interrupt Stack size
+SECURE_TEE_IRAM_SIZE	v5.5.6	v6.1.1	config	hex	parameter		IRAM region size
+SECURE_TEE_IROM_SIZE	v5.5.6	v6.1.1	config	hex	hidden		
+SECURE_TEE_LIBC	v6.0.3	v6.1.1	choice	None	no_security_effect		LibC to build the TEE application with
+SECURE_TEE_LIBC_NEWLIB	v6.0.3	v6.1.1	config	bool	no_security_effect		NewLib
+SECURE_TEE_LIBC_PICOLIBC	v6.0.3	v6.1.1	config	bool	no_security_effect		Picolibc
+SECURE_TEE_LOG_LEVEL	v5.5.6	v6.1.1	choice	bool	no_security_effect		Log verbosity
+SECURE_TEE_LOG_LEVEL_DEBUG	v5.5.6	v6.1.1	config	bool	no_security_effect		Debug
+SECURE_TEE_LOG_LEVEL_ERROR	v5.5.6	v6.1.1	config	bool	no_security_effect		Error
+SECURE_TEE_LOG_LEVEL_INFO	v5.5.6	v6.1.1	config	bool	no_security_effect		Info
+SECURE_TEE_LOG_LEVEL_NONE	v5.5.6	v6.1.1	config	bool	no_security_effect		No output
+SECURE_TEE_LOG_LEVEL_VERBOSE	v5.5.6	v6.1.1	config	bool	no_security_effect		Verbose
+SECURE_TEE_LOG_LEVEL_WARN	v5.5.6	v6.1.1	config	bool	no_security_effect		Warning
+SECURE_TEE_PBKDF2_EFUSE_HMAC_KEY_ID	v5.5.6	v6.1.1	config	int	parameter		Secure Storage: eFuse HMAC key ID for PBKDF2 key derivation
+SECURE_TEE_SEC_STG_EFUSE_HMAC_KEY_ID	v5.5.6	v6.1.1	config	int	parameter		Secure Storage: eFuse HMAC key ID for storage encryption keys
+SECURE_TEE_SEC_STG_MODE	v5.5.6	v6.1.1	choice	None	included	I2	Secure Storage: Mode
+SECURE_TEE_SEC_STG_MODE_DEVELOPMENT	v5.5.6	v6.1.1	config	bool	included	I2	Development
+SECURE_TEE_SEC_STG_MODE_RELEASE	v5.5.6	v6.1.1	config	bool	included	I2	Release
+SECURE_TEE_SEC_STG_SUPPORT_SECP192R1_SIGN	v5.5.6	v5.5.6	config	bool	no_security_effect		Secure Storage: Support signing with the ECDSA SECP192R1 curve
+SECURE_TEE_SEC_STG_SUPPORT_SECP384R1_SIGN	v6.0.3	v6.1.1	config	bool	no_security_effect		SECP384R1
+SECURE_TEE_STACK_SIZE	v5.5.6	v6.1.1	config	hex	parameter		Stack size
+SECURE_TEE_TEST_MODE	v5.5.6	v6.1.1	config	bool	no_security_effect		Enable Test Mode
+SECURE_UART_ROM_DL_MODE	v4.3.7	v6.1.1	choice	bool	included	D1	UART ROM download mode
+SOC_BOOTLOADER_ANTI_ROLLBACK_SUPPORTED	v5.5.6	v6.1.1	config	bool	hidden		
+SOC_CPU_WATCHPOINTS_NUM	v5.0.9	v6.1.1	config	int	hidden		
+SOC_CPU_WATCHPOINT_MAX_REGION_SIZE	v5.0.9	v6.1.1	config	int	hidden		
+SOC_DS_SIGNATURE_MAX_BIT_LEN	v5.0.9	v6.1.1	config	int	hidden		
+SOC_ECC_CONSTANT_TIME_POINT_MUL	v5.1.7	v6.1.1	config	bool	hidden		
+SOC_ECC_SUPPORT_POINT_VERIFY_QUIRK	v5.2.8	v6.1.1	config	bool	hidden		
+SOC_EFUSE_BLOCK9_KEY_PURPOSE_QUIRK	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_CONSISTS_OF_ONE_KEY_BLOCK	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_DIS_BOOT_REMAP	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_DIS_DIRECT_BOOT	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_DIS_DOWNLOAD_DCACHE	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_DIS_DOWNLOAD_ICACHE	v5.1.7	v6.1.1	config	bool	hidden		
+SOC_EFUSE_DIS_DOWNLOAD_MSPI	v5.3.6	v6.1.1	config	bool	hidden		
+SOC_EFUSE_DIS_ICACHE	v5.1.7	v6.1.1	config	bool	hidden		
+SOC_EFUSE_DIS_LEGACY_SPI_BOOT	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_DIS_PAD_JTAG	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_DIS_USB_JTAG	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_ECDSA_KEY	v5.3.6	v6.1.1	config	bool	hidden		
+SOC_EFUSE_ECDSA_KEY_P192	v5.5.6	v6.1.1	config	bool	hidden		
+SOC_EFUSE_ECDSA_KEY_P384	v5.5.6	v6.1.1	config	bool	hidden		
+SOC_EFUSE_ECDSA_USE_HARDWARE_K	v5.1.7	v6.1.1	config	bool	hidden		
+SOC_EFUSE_HARD_DIS_JTAG	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_HAS_EFUSE_RST_BUG	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_KEY_PURPOSE_FIELD	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_REVOKE_BOOT_KEY_DIGESTS	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_SECURE_BOOT_KEY_DIGESTS	v5.0.9	v6.1.1	config	int	hidden		
+SOC_EFUSE_SECURE_BOOT_P384_WR_DIS	v6.1.1	v6.1.1	config	bool	hidden		
+SOC_EFUSE_SOFT_DIS_JTAG	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_EFUSE_SUPPORTED	v5.2.8	v6.1.1	config	bool	hidden		
+SOC_EFUSE_XTS_AES_KEY_128	v6.0.3	v6.1.1	config	bool	hidden		
+SOC_EFUSE_XTS_AES_KEY_256	v6.0.3	v6.1.1	config	bool	hidden		
+SOC_FLASH_ENCRYPTED_XTS_AES_BLOCK_MAX	v5.0.9	v6.1.1	config	int	hidden		
+SOC_FLASH_ENCRYPTION_PAGE_CONFIGURABLE	v5.5.6	v6.1.1	config	bool	hidden		
+SOC_FLASH_ENCRYPTION_XTS_AES	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_FLASH_ENCRYPTION_XTS_AES_128	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_FLASH_ENCRYPTION_XTS_AES_128_DERIVED	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_FLASH_ENCRYPTION_XTS_AES_256	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_FLASH_ENCRYPTION_XTS_AES_OPTIONS	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_FLASH_ENCRYPTION_XTS_AES_SUPPORT_PSEUDO_ROUND	v5.1.7	v6.1.1	config	bool	hidden		
+SOC_GPIO_FLEX_GLITCH_FILTER_NUM	v5.1.7	v6.1.1	config	int	hidden		
+SOC_GPIO_NEED_SOFT_ISOLATE_DURING_PD	v6.1.1	v6.1.1	config	bool	hidden		
+SOC_GPIO_SUPPORT_PIN_GLITCH_FILTER	v5.1.7	v6.1.1	config	bool	hidden		
+SOC_GPIO_SUPPORT_PIN_HYS_CTRL_BY_EFUSE	v5.2.8	v6.1.1	config	bool	hidden		
+SOC_MEMSPI_ENCRYPTION_ALIGNMENT	v5.5.6	v6.1.1	config	int	hidden		
+SOC_PSRAM_ENCRYPTION_PAGE_CONFIGURABLE	v5.5.6	v6.1.1	config	bool	hidden		
+SOC_PSRAM_ENCRYPTION_SEPARATE_KEY	v5.5.6	v6.1.1	config	bool	hidden		
+SOC_PSRAM_ENCRYPTION_XTS_AES_128	v5.5.6	v6.1.1	config	bool	hidden		
+SOC_RNG_BUF_CHAIN_ENTROPY_SOURCE	v5.5.6	v6.1.1	config	bool	hidden		
+SOC_RNG_RTC_TIMER_ENTROPY_SOURCE	v5.5.6	v6.1.1	config	bool	hidden		
+SOC_SECURE_BOOT_SUPPORTED	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_SECURE_BOOT_V1	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_SECURE_BOOT_V2_ECC	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_SECURE_BOOT_V2_RSA	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_SPI_MEM_SUPPORT_CONFIG_GPIO_BY_EFUSE	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_SUPPORTS_SECURE_DL_MODE	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_SUPPORT_SECURE_BOOT_REVOKE_KEY	v5.0.9	v6.1.1	config	bool	hidden		
+SOC_USB_SERIAL_JTAG_SUPPORTED	v5.0.9	v6.1.1	config	bool	hidden		
+SPIRAM_BOOT_HW_INIT	v5.5.6	v6.1.1	config	bool	no_security_effect		Initialise the PSRAM related hardware
+SPIRAM_CACHE_WORKAROUND	v3.0.9	v6.1.1	config	bool	no_security_effect		Enable workaround for bug in SPI RAM cache for Rev1 ESP32s
+SPIRAM_CACHE_WORKAROUND_STRATEGY	v4.0.4	v6.1.1	choice	None	no_security_effect		Workaround strategy
+SPIRAM_CACHE_WORKAROUND_STRATEGY_MEMW	v4.0.4	v6.1.1	config	bool	no_security_effect		Insert memw after vulnerable instructions (default)
+SPIRAM_CACHE_WORKAROUND_STRATEGY_NOPS	v4.0.4	v6.1.1	config	bool	no_security_effect		Insert nops between vulnerable loads/stores (old strategy, obsolete)
+SPIRAM_CUSTOM_SPIWP_SD3_PIN	v3.3.6	v6.1.1	config	bool	no_security_effect		Use custom SPI PSRAM WP(SD3) Pin when flash pins set in eFuse (read help)
+SPIRAM_ENC_EXEMPT	v5.5.6	v6.1.1	config	bool	included	S3f	Reserve a PSRAM region exempt from encryption
+SPIRAM_ENC_EXEMPT_SIZE	v5.5.6	v6.1.1	config	int	parameter		Size of the unencrypted PSRAM region (KB)
+SPIRAM_PRE_CONFIGURE_MEMORY_PROTECTION	v5.3.6	v6.1.1	config	bool	no_security_effect		Pre-configure memory protection for PSRAM
+SPIRAM_SPIWP_SD3_PIN	v3.2.5	v6.1.1	config	int	parameter		Custom SPI PSRAM WP(SD3) Pin
+SPI_FLASH_DANGEROUS_WRITE	v4.0.4	v6.1.1	choice	bool	no_security_effect		Writing to dangerous flash regions
+SPI_FLASH_ENABLE_ENCRYPTED_READ_WRITE	v4.0.4	v6.1.1	config	bool	no_security_effect		Enable encrypted partition read/write operations
+SPI_FLASH_FORCE_ENABLE_C6_H2_SUSPEND	v5.5.6	v6.1.1	config	bool	no_security_effect		Enable chip suspend feature on c6 or h2 anyway (DO NOT ENABLE FOR NEW USERS OR APPLICATIONS)
+SPI_FLASH_FORCE_ENABLE_XMC_C_SUSPEND	v5.0.9	v6.1.1	config	bool	no_security_effect		Enable XMC-C series flash chip suspend feature anyway
+SPI_FLASH_FREQ_LIMIT_C5_240MHZ	v5.5.6	v6.1.1	config	bool	hidden		
+SPI_FLASH_HPM_AUTO	v4.4.8	v6.1.1	config	bool	no_security_effect		Auto (Not recommended)
+SPI_FLASH_LOG_FAILED_WRITE	v3.0.9	v6.1.1	config	bool	no_security_effect		Log errors if verification fails
+SPI_FLASH_USE_LEGACY_IMPL	v4.0.4	v4.4.8	config	bool	no_security_effect		Use the legacy implementation before IDF v4.0
+SPI_FLASH_VERIFY_WRITE	v3.0.9	v6.1.1	config	bool	no_security_effect		Verify SPI flash writes
+SPI_FLASH_WRITE_CHUNK_SIZE	v4.3.7	v6.1.1	config	int	parameter		Flash write chunk size
+SPI_FLASH_WRITING_DANGEROUS_REGIONS	v3.0.9	v3.3.6	choice	bool	no_security_effect		Writing to dangerous flash regions
+STACK_CHECK	v3.0.9	v3.3.6	config	bool	hidden		
+STACK_CHECK_MODE	v3.0.9	v3.3.6	choice	None	included	M1	Stack smashing protection mode
+SYSVIEW_EVT_OVERFLOW_ENABLE	v3.0.9	v4.2.5	config	bool	no_security_effect		Trace Buffer Overflow Event
+TCPIP_TASK_STACK_SIZE	v2.1.1	v3.3.6	config	int	parameter		TCP/IP Task Stack Size
+TEMP_SENSOR_SKIP_LEGACY_CONFLICT_CHECK	v5.2.8	v5.5.6	config	bool	no_security_effect		Skip legacy conflict check
+TEMP_SENSOR_SUPPRESS_DEPRECATE_WARN	v5.0.9	v5.5.6	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+TIMER_TASK_STACK_SIZE	v3.0.9	v3.3.6	config	int	parameter		High-resolution timer task stack size
+TOUCH_SKIP_LEGACY_CONFLICT_CHECK	v5.5.6	v6.1.1	config	bool	no_security_effect		Skip legacy conflict check
+TOUCH_SUPPRESS_DEPRECATE_WARN	v5.5.6	v6.1.1	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+TWAI_ISR_IN_IRAM_LEGACY	v6.0.3	v6.1.1	config	bool	no_security_effect		Place TWAI ISR function in IRAM
+TWAI_SKIP_LEGACY_CONFLICT_CHECK	v5.5.6	v6.1.1	config	bool	no_security_effect		Skip legacy driver conflict check
+TWAI_SUPPRESS_DEPRECATE_WARN	v6.0.3	v6.1.1	config	bool	no_security_effect		Suppress legacy driver deprecated warning
+TWO_MAC_ADDRESS_FROM_EFUSE	v2.0	v2.0	config	bool	no_security_effect		Two
+ULP_COPROC_RESERVE_MEM	v6.1.1	v6.1.1	config	int	parameter		RTC slow memory reserved for coprocessor
+ULP_LP_CORE_MEMPROT	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable LP Core memory protection (PMP)
+USJ_ENABLE_USB_SERIAL_JTAG	v5.3.6	v6.1.1	config	bool	no_security_effect		Enable USB-Serial-JTAG Module
+USJ_NO_AUTO_LS_ON_CONNECTION	v5.1.7	v6.1.1	config	bool	no_security_effect		Don't enter the automatic light sleep when USB Serial/JTAG port is connected
+WIFI_PROV_BLE_FORCE_ENCRYPTION	v4.3.7	v5.5.6	config	bool	no_security_effect		Force Link Encryption during characteristic Read / Write
+WIFI_PROV_BLE_SEC_CONN	v4.3.7	v5.5.6	config	bool	no_security_effect		Enable BLE Secure connection flag
+WIFI_RMT_ENTERPRISE_SUPPORT	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable enterprise option
+WIFI_RMT_ESPNOW_MAX_ENCRYPT_NUM	v6.1.1	v6.1.1	config	int	parameter		Maximum espnow encrypt peers number
+WIFI_RMT_MBEDTLS_CRYPTO	v6.1.1	v6.1.1	config	bool	no_security_effect		Use MbedTLS crypto APIs
+WIFI_RMT_MODEM_RF_FLAG_UPDATE_DEBUG	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable debug assertions for modem RF flag update
+WIFI_RMT_NAN_PAIRING	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable NAN Pairing
+WIFI_RMT_NAN_SECURITY	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable Wi-Fi Aware: Encrypted Pairwise Datapath (NDP Security)
+WIFI_RMT_PASN_SUPPORT	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable PASN support
+WIFI_RMT_SUITE_B_192	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable NSA suite B support with 192 bit key
+WIFI_RMT_WAPI_PSK	v6.1.1	v6.1.1	config	bool	no_security_effect		Enable WAPI PSK support
+WIFI_RMT_WPS_PASSPHRASE	v6.1.1	v6.1.1	config	bool	no_security_effect		Get WPA2 passphrase in WPS config
+WPA_MBEDTLS_CRYPTO	v5.0.9	v5.0.9	config	bool	no_security_effect		Use MbedTLS crypto APIs
+WPA_SUITE_B_192	v4.4.8	v5.0.9	config	bool	no_security_effect		Enable NSA suite B support with 192 bit key
+WPA_TLS_V12	v4.1.4	v4.1.4	config	bool	no_security_effect		Enable TLS v1.2
+WPA_WAPI_PSK	v4.3.7	v5.0.9	config	bool	no_security_effect		Enable WAPI PSK support
+WPA_WPS_WARS	v3.2.5	v3.3.6	config	bool	no_security_effect		Enable WPS Inter operatability Fixes
+WS_BUFFER_SIZE	v4.3.7	v6.1.1	config	int	parameter		Websocket transport buffer size
+XTAL_FREQ	v5.4.5	v6.1.1	choice	None	no_security_effect		Main XTAL frequency
+XTAL_FREQ_SEL	v5.0.9	v5.3.6	choice	None	no_security_effect		Main XTAL frequency

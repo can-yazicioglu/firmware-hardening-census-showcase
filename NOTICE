@@ -1,0 +1,16 @@
+firmware-hardening-census
+Copyright 2026 Can Yazıcıoğlu
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The ESP-IDF option catalogue (catalogue/esp-idf.json and catalogue/esp-idf.candidates.tsv) quotes
+short parts of the help text of configuration options of ESP-IDF, by Espressif Systems (Shanghai)
+CO LTD, licensed under the Apache License, Version 2.0
+(https://github.com/espressif/esp-idf).
+
+The Zephyr reference list (catalogue/zephyr.json) is generated from the hardening database of
+the Zephyr Project, licensed under the Apache License, Version 2.0
+(https://github.com/zephyrproject-rtos/zephyr).
+
+No source code of either project is included in this repository. scripts/fetch_third_party.sh
+downloads the pinned releases that the pipeline reads.

@@ -1,0 +1,2103 @@
+{
+ "framework": "zephyr",
+ "database_release": "v4.5.0",
+ "database_commit": "41d10b59730406bbab4ca9f1fbbe9e96aafb4966",
+ "releases_scanned": [
+  "v1.14.3",
+  "v2.0.0",
+  "v2.1.0",
+  "v2.2.1",
+  "v2.3.0",
+  "v2.4.0",
+  "v2.5.0",
+  "v2.6.0",
+  "v2.7.6",
+  "v3.0.0",
+  "v3.1.0",
+  "v3.2.0",
+  "v3.3.0",
+  "v3.4.0",
+  "v3.5.0",
+  "v3.6.0",
+  "v3.7.2",
+  "v4.0.0",
+  "v4.1.0",
+  "v4.2.2",
+  "v4.3.2",
+  "v4.4.2",
+  "v4.5.0"
+ ],
+ "csv_releases": [
+  "v2.2.1",
+  "v2.3.0",
+  "v2.4.0",
+  "v2.5.0",
+  "v2.6.0",
+  "v2.7.6",
+  "v3.0.0",
+  "v3.1.0",
+  "v3.2.0",
+  "v3.3.0",
+  "v3.4.0",
+  "v3.5.0",
+  "v3.6.0",
+  "v3.7.2",
+  "v4.0.0",
+  "v4.1.0",
+  "v4.2.2",
+  "v4.3.2",
+  "v4.4.2"
+ ],
+ "profiles": {
+  "base": {
+   "extends": null,
+   "source": "scripts/kconfig/hardening.yaml"
+  },
+  "strict": {
+   "extends": "base",
+   "source": "scripts/kconfig/hardening.yaml"
+  }
+ },
+ "rules": [
+  {
+   "symbol": "BOOT_BANNER",
+   "recommended": "n",
+   "profile": "base",
+   "source": "lib/os/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BOOT_DELAY",
+   "recommended": "0",
+   "profile": "base",
+   "source": "lib/os/hardening.yaml",
+   "references": [],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "0"
+   ]
+  },
+  {
+   "symbol": "BOUNDS_CHECK_BYPASS_MITIGATION",
+   "recommended": "y",
+   "profile": "base",
+   "source": "kernel/hardening.yaml",
+   "references": [
+    "CWE-1037"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "BT_KEYS_LOG_LEVEL_DBG",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/bluetooth/hardening.yaml",
+   "references": [
+    "CWE-532"
+   ],
+   "symbol_first": null,
+   "symbol_last": null,
+   "csv_first": "v3.7.2",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_LOG_SNIFFER_INFO",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/bluetooth/hardening.yaml",
+   "references": [
+    "CWE-532"
+   ],
+   "symbol_first": "v2.6.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.6.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_SMP_ENFORCE_MITM",
+   "recommended": "y",
+   "profile": "base",
+   "source": "subsys/bluetooth/hardening.yaml",
+   "references": [
+    "CWE-757"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "BT_SMP_LOG_LEVEL_DBG",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/bluetooth/hardening.yaml",
+   "references": [
+    "CWE-532"
+   ],
+   "symbol_first": null,
+   "symbol_last": null,
+   "csv_first": "v3.7.2",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_STORE_DEBUG_KEYS",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/bluetooth/hardening.yaml",
+   "references": [
+    "CWE-798"
+   ],
+   "symbol_first": "v2.0.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_TESTING",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/bluetooth/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_USE_DEBUG_KEYS",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/bluetooth/hardening.yaml",
+   "references": [
+    "CWE-798"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BUILD_OUTPUT_STRIPPED",
+   "recommended": "y",
+   "profile": "base",
+   "source": "scripts/kconfig/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "COAP_TEST_API_ENABLE",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/net/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "CORTEX_M_DEBUG_MONITOR_HOOK",
+   "recommended": "n",
+   "profile": "base",
+   "source": "arch/arm/hardening.yaml",
+   "references": [
+    "CWE-1244"
+   ],
+   "symbol_first": "v3.3.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "EEPROM_SHELL",
+   "recommended": "n",
+   "profile": "base",
+   "source": "drivers/eeprom/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v2.1.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "ESPI_PERIPHERAL_DEBUG_PORT_80",
+   "recommended": "n",
+   "profile": "base",
+   "source": "drivers/espi/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v2.0.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "EXECUTE_XOR_WRITE",
+   "recommended": "y",
+   "profile": "base",
+   "source": "kernel/hardening.yaml",
+   "references": [
+    "CWE-119"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "FILE_SYSTEM_SHELL",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/fs/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "FLASH_SHELL",
+   "recommended": "n",
+   "profile": "base",
+   "source": "drivers/flash/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "HW_STACK_PROTECTION",
+   "recommended": "y",
+   "profile": "base",
+   "source": "arch/hardening.yaml",
+   "references": [
+    "CWE-121",
+    "CWE-787"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "MBEDTLS_DEBUG_C",
+   "recommended": "n",
+   "profile": "base",
+   "source": "modules/mbedtls/hardening.yaml",
+   "references": [
+    "CWE-532"
+   ],
+   "symbol_first": "v4.4.2",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG_ALLOW_NON_CSPRNG",
+   "recommended": "n",
+   "profile": "base",
+   "source": "modules/mbedtls/hardening.yaml",
+   "references": [
+    "CWE-338"
+   ],
+   "symbol_first": "v4.0.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "MBEDTLS_SSL_EARLY_DATA",
+   "recommended": "n",
+   "profile": "base",
+   "source": "modules/mbedtls/hardening.yaml",
+   "references": [
+    "CWE-294"
+   ],
+   "symbol_first": "v4.5.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "MBEDTLS_SSL_ENCRYPT_THEN_MAC",
+   "recommended": "y",
+   "profile": "base",
+   "source": "modules/mbedtls/hardening.yaml",
+   "references": [
+    "CWE-203"
+   ],
+   "symbol_first": "v4.5.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "MBEDTLS_SSL_EXTENDED_MASTER_SECRET",
+   "recommended": "y",
+   "profile": "base",
+   "source": "modules/mbedtls/hardening.yaml",
+   "references": [
+    "CWE-300"
+   ],
+   "symbol_first": "v3.2.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "NET_TCP_ISN_RFC6528",
+   "recommended": "y",
+   "profile": "base",
+   "source": "subsys/net/hardening.yaml",
+   "references": [
+    "CWE-330"
+   ],
+   "symbol_first": "v2.6.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "OVERRIDE_FRAME_POINTER_DEFAULT",
+   "recommended": "y",
+   "profile": "base",
+   "source": "subsys/debug/hardening.yaml",
+   "references": [],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "PSA_CRYPTO_ENABLE_ALL",
+   "recommended": "n",
+   "profile": "base",
+   "source": "modules/mbedtls/hardening.yaml",
+   "references": [
+    "CWE-327"
+   ],
+   "symbol_first": "v3.7.2",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "SAE_PWE_EARLY_EXIT",
+   "recommended": "n",
+   "profile": "base",
+   "source": "modules/hostap/hardening.yaml",
+   "references": [
+    "CWE-208"
+   ],
+   "symbol_first": "v4.0.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "SETTINGS_SHELL",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/settings/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v3.0.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "SOC_ATMEL_SAM_DISABLE_ERASE_PIN",
+   "recommended": "y",
+   "profile": "base",
+   "source": "soc/atmel/sam/hardening.yaml",
+   "references": [
+    "CWE-1263"
+   ],
+   "symbol_first": "v3.7.2",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v4.4.2",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "SOC_ATMEL_SAM_WAIT_MODE",
+   "recommended": "n",
+   "profile": "base",
+   "source": "soc/atmel/sam/hardening.yaml",
+   "references": [
+    "CWE-1244"
+   ],
+   "symbol_first": "v3.7.2",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v4.4.2",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "SOC_MEC1501_DEBUG_DISABLED",
+   "recommended": "y",
+   "profile": "base",
+   "source": "soc/microchip/mec/hardening.yaml",
+   "references": [
+    "CWE-1244"
+   ],
+   "symbol_first": "v2.4.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "STACK_CANARIES",
+   "recommended": "y",
+   "profile": "base",
+   "source": "kernel/hardening.yaml",
+   "references": [
+    "CWE-121"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "STACK_POINTER_RANDOM",
+   "recommended": {
+    "min": 100
+   },
+   "profile": "base",
+   "source": "kernel/hardening.yaml",
+   "references": [
+    "CWE-121"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "100"
+   ]
+  },
+  {
+   "symbol": "STACK_SENTINEL",
+   "recommended": "y",
+   "profile": "base",
+   "source": "subsys/debug/hardening.yaml",
+   "references": [
+    "CWE-121",
+    "CWE-787"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "TEST_RANDOM_GENERATOR",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/random/hardening.yaml",
+   "references": [
+    "CWE-338"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TFM_CMAKE_BUILD_TYPE_DEBUG",
+   "recommended": "n",
+   "profile": "base",
+   "source": "modules/trusted-firmware-m/hardening.yaml",
+   "references": [],
+   "symbol_first": "v2.6.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TFM_DUMMY_PROVISIONING",
+   "recommended": "n",
+   "profile": "base",
+   "source": "modules/trusted-firmware-m/hardening.yaml",
+   "references": [
+    "CWE-798"
+   ],
+   "symbol_first": "v3.6.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.6.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "WIFI_CREDENTIALS_STATIC",
+   "recommended": "n",
+   "profile": "base",
+   "source": "subsys/net/hardening.yaml",
+   "references": [
+    "CWE-798"
+   ],
+   "symbol_first": "v4.0.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "WIFI_NM_WPA_SUPPLICANT_DEBUG_SHOW_KEYS",
+   "recommended": "n",
+   "profile": "base",
+   "source": "modules/hostap/hardening.yaml",
+   "references": [
+    "CWE-532"
+   ],
+   "symbol_first": "v4.3.2",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "X86_MMU",
+   "recommended": "y",
+   "profile": "base",
+   "source": "arch/x86/hardening.yaml",
+   "references": [
+    "CWE-119"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "ASSERT",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/debug/hardening.yaml",
+   "references": [
+    "CWE-209",
+    "CWE-617"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "DEBUG",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/debug/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "DEBUG_COREDUMP",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/debug/hardening.yaml",
+   "references": [
+    "CWE-528"
+   ],
+   "symbol_first": "v2.4.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "DEBUG_THREAD_INFO",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/debug/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v2.6.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.6.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "DMA_INTEL_ADSP_GPDMA_DEBUG",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "drivers/dma/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v3.4.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "EARLY_CONSOLE",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/debug/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "ETH_E1000_VERBOSE_DEBUG",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "drivers/ethernet/hardening.yaml",
+   "references": [
+    "CWE-532"
+   ],
+   "symbol_first": "v2.2.1",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "EXCEPTION_DEBUG",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "arch/hardening.yaml",
+   "references": [
+    "CWE-209"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "FAULT_DUMP",
+   "recommended": "0",
+   "profile": "strict",
+   "source": "arch/arm/hardening.yaml",
+   "references": [
+    "CWE-209"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "0"
+   ]
+  },
+  {
+   "symbol": "GDBSTUB",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/debug/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v2.4.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "INIT_STACKS",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "kernel/hardening.yaml",
+   "references": [],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "LOG",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/logging/hardening.yaml",
+   "references": [
+    "CWE-532"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "MBEDTLS_MEMORY_DEBUG",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "modules/mbedtls/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v2.5.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "MODEM_CONTEXT_VERBOSE_DEBUG",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "drivers/modem/hardening.yaml",
+   "references": [
+    "CWE-532"
+   ],
+   "symbol_first": "v2.0.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_CAPTURE",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/net/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v2.6.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "NET_ZPERF",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/net/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v3.2.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "PRINTK",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/debug/hardening.yaml",
+   "references": [
+    "CWE-532"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "SHELL",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/shell/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "STATS",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/stats/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TEST",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/testsuite/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TEST_USERSPACE",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/testsuite/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TFM_EXCEPTION_INFO_DUMP",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "modules/trusted-firmware-m/hardening.yaml",
+   "references": [
+    "CWE-209"
+   ],
+   "symbol_first": "v3.0.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "TFM_SPM_LOG_LEVEL_DEBUG",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "modules/trusted-firmware-m/hardening.yaml",
+   "references": [
+    "CWE-532"
+   ],
+   "symbol_first": "v3.0.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": null,
+   "csv_last": null,
+   "csv_values": []
+  },
+  {
+   "symbol": "THREAD_ANALYZER",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/debug/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v2.3.0",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v3.4.0",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "THREAD_MONITOR",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "kernel/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "THREAD_NAME",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "kernel/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TRACING",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/tracing/hardening.yaml",
+   "references": [
+    "CWE-200"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "X86_DEBUG_INFO",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "arch/x86/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v4.2.2",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v4.2.2",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "ZTEST",
+   "recommended": "n",
+   "profile": "strict",
+   "source": "subsys/testsuite/hardening.yaml",
+   "references": [
+    "CWE-489"
+   ],
+   "symbol_first": "v1.14.3",
+   "symbol_last": "v4.5.0",
+   "csv_first": "v2.2.1",
+   "csv_last": "v4.4.2",
+   "csv_values": [
+    "n"
+   ]
+  }
+ ],
+ "not_secure_markers": [
+  {
+   "symbol": "FIDO2_UP_ALWAYS",
+   "first": "v4.5.0",
+   "last": "v4.5.0"
+  },
+  {
+   "symbol": "MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG_ALLOW_NON_CSPRNG",
+   "first": "v4.5.0",
+   "last": "v4.5.0"
+  },
+  {
+   "symbol": "PSA_WANT_ALG_MD5",
+   "first": "v4.5.0",
+   "last": "v4.5.0"
+  },
+  {
+   "symbol": "SECURE_STORAGE_ITS_TRANSFORM_AEAD_KEY_PROVIDER_DEVICE_ID_HASH",
+   "first": "v4.5.0",
+   "last": "v4.5.0"
+  },
+  {
+   "symbol": "SECURE_STORAGE_ITS_TRANSFORM_AEAD_KEY_PROVIDER_ENTRY_UID_HASH",
+   "first": "v4.3.2",
+   "last": "v4.5.0"
+  },
+  {
+   "symbol": "TEST_RANDOM_GENERATOR",
+   "first": "v4.5.0",
+   "last": "v4.5.0"
+  },
+  {
+   "symbol": "WIFI_NM_WPA_SUPPLICANT_CRYPTO_ENTERPRISE",
+   "first": "v4.2.2",
+   "last": "v4.5.0"
+  },
+  {
+   "symbol": "WIFI_NM_WPA_SUPPLICANT_LEGACY_CRYPTO",
+   "first": "v4.5.0",
+   "last": "v4.5.0"
+  },
+  {
+   "symbol": "WIFI_NM_WPA_SUPPLICANT_WEP",
+   "first": "v4.5.0",
+   "last": "v4.5.0"
+  }
+ ],
+ "csv_only_entries": [
+  {
+   "symbol": "BOOT_TIME_MEASUREMENT",
+   "first": "v2.2.1",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_A2DP",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_AUDIO",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_AVDTP",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_BREDR",
+   "first": "v2.2.1",
+   "last": "v3.6.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_CLASSIC",
+   "first": "v3.7.2",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_CONN_DISABLE_SECURITY",
+   "first": "v2.4.0",
+   "last": "v4.4.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_CTLR_ADV_DATA_CHAIN",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_CTLR_DTM_HCI_DF_IQ_REPORT",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_CTLR_SET_HOST_FEATURE",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_DEBUG_KEYS",
+   "first": "v2.4.0",
+   "last": "v3.6.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_DEBUG_SMP",
+   "first": "v2.4.0",
+   "last": "v3.6.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_DF",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_EAD",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_EATT",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_FIXED_PASSKEY",
+   "first": "v2.5.0",
+   "last": "v4.4.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_H5",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_HFP_HF",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_IAS",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_IAS_CLIENT",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_ISO_BROADCASTER",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_ISO_PERIPHERAL",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_ISO_SYNC_RECEIVER",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_MESH_USES_MBEDTLS_PSA",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_MESH_V1d1",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_OOB_DATA_FIXED",
+   "first": "v2.4.0",
+   "last": "v4.4.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_OTS",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_OTS_CLIENT",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_PASSKEY_KEYPRESS",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_PER_ADV_RSP",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_PER_ADV_SYNC_RSP",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BT_RFCOMM",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "BUILTIN_STACK_GUARD",
+   "first": "v2.2.1",
+   "last": "v4.4.2",
+   "values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "CAN_NET",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "CONSOLE_SUBSYS",
+   "first": "v2.2.1",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "CRYPTO",
+   "first": "v2.2.1",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "CRYPTO_MBEDTLS_SHIM",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "CRYPTO_TINYCRYPT_SHIM",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "CUSTOM_RODATA_LD",
+   "first": "v2.2.1",
+   "last": "v2.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "CUSTOM_RWDATA_LD",
+   "first": "v2.2.1",
+   "last": "v2.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "CUSTOM_SECTIONS_LD",
+   "first": "v2.2.1",
+   "last": "v2.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "DEBUG_INFO",
+   "first": "v2.2.1",
+   "last": "v4.1.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "DEMAND_PAGING",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "ETH_E1000_PTP_CLOCK",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "ETH_MCUX_PHY_EXTRA_DEBUG",
+   "first": "v3.4.0",
+   "last": "v4.0.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "EXECUTION_BENCHMARKING",
+   "first": "v2.2.1",
+   "last": "v2.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "GPIO_ENABLE_DISABLE_INTERRUPT",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "GPIO_GET_CONFIG",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "GPIO_GET_DIRECTION",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "HTTP_CLIENT",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "HTTP_SERVER",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "ICE40_FPGA",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "ISOTP",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "KERNEL_DEBUG",
+   "first": "v2.2.1",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "LOG_BACKEND_BLE",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "LORA",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "LORAWAN",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "LWM2M_FIRMWARE_UPDATE_OBJ_SUPPORT_MULTIPLE",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "LWM2M_GATEWAY_OBJ_SUPPORT",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "MCUMGR_CMD_FS_MGMT",
+   "first": "v2.4.0",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "MEMC",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "MIPI_DSI",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "MM_DRV",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "MODEM_CONTEXT",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "MPU_STACK_GUARD",
+   "first": "v2.2.1",
+   "last": "v4.4.2",
+   "values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "MQTT_SN_LIB",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_BUF_VARIABLE_DATA_SIZE",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_CONNECTION_MANAGER",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_GPTP",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_IPV4_AUTO",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_L2_CANBUS",
+   "first": "v2.2.1",
+   "last": "v3.0.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_L2_IEEE802154_SECURITY",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_L2_PPP",
+   "first": "v2.2.1",
+   "last": "v3.4.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_L2_PTP",
+   "first": "v3.0.0",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_OFFLOAD",
+   "first": "v2.2.1",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_PROMISCUOUS_MODE",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_SOCKETS_CAN",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_SOCKETS_ENABLE_DTLS",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_SOCKETS_NET_MGMT",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_SOCKETS_OFFLOAD",
+   "first": "v2.2.1",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_SOCKETS_SOCKOPT_TLS",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "NET_TC_THREAD_PREEMPTIVE",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "OBJECT_TRACING",
+   "first": "v2.2.1",
+   "last": "v2.5.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "OPENOCD_SUPPORT",
+   "first": "v2.2.1",
+   "last": "v2.5.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "OPENTHREAD_MLE_LONG_ROUTES",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "PERFORMANCE_METRICS",
+   "first": "v2.2.1",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "SHELL_TELNET_SUPPORT_COMMAND",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "SOC_ATMEL_SAME70_DISABLE_ERASE_PIN",
+   "first": "v2.2.1",
+   "last": "v4.3.2",
+   "values": [
+    "y"
+   ]
+  },
+  {
+   "symbol": "SOC_ATMEL_SAME70_WAIT_MODE",
+   "first": "v2.2.1",
+   "last": "v4.3.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "SPI_EXTENDED_MODES",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "SPI_RTIO",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "SPI_SLAVE",
+   "first": "v2.2.1",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "STACK_USAGE",
+   "first": "v2.2.1",
+   "last": "v4.4.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "STM32_LPTIM_TIMER",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TEST_EXTRA_STACKSIZE",
+   "first": "v2.2.1",
+   "last": "v3.0.0",
+   "values": [
+    "0"
+   ]
+  },
+  {
+   "symbol": "TEST_EXTRA_STACK_SIZE",
+   "first": "v3.1.0",
+   "last": "v3.3.0",
+   "values": [
+    "0"
+   ]
+  },
+  {
+   "symbol": "TEST_SHELL",
+   "first": "v2.2.1",
+   "last": "v4.3.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TFTP_LIB",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "THRIFT",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TIMER_RANDOM_GENERATOR",
+   "first": "v3.3.0",
+   "last": "v4.4.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TRACING_CPU_STATS",
+   "first": "v2.2.1",
+   "last": "v2.5.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "TRACING_CTF",
+   "first": "v2.2.1",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "UART_ASYNC_API",
+   "first": "v2.2.1",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "UART_EMUL",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "UART_MUX",
+   "first": "v3.4.0",
+   "last": "v3.6.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "UDC_DRIVER",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "UHC_DRIVER",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "USBD_CDC_ACM_CLASS",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "USBD_MSC_CLASS",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "USB_DEVICE_AUDIO",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "USB_DEVICE_STACK_NEXT",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "USB_HOST_STACK",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "USE_SEGGER_RTT",
+   "first": "v2.2.1",
+   "last": "v3.3.0",
+   "values": [
+    "n"
+   ]
+  },
+  {
+   "symbol": "WEBSOCKET_CLIENT",
+   "first": "v3.4.0",
+   "last": "v3.7.2",
+   "values": [
+    "n"
+   ]
+  }
+ ],
+ "rules_without_symbol_in_scans": [
+  "BT_KEYS_LOG_LEVEL_DBG",
+  "BT_SMP_LOG_LEVEL_DBG"
+ ]
+}

@@ -1,0 +1,19 @@
+| Target | Item | From line | To line | From | To |
+| --- | --- | --- | --- | --- | --- |
+| esp32 | N7b | 4.4 | 5.0 | on | off |
+| esp32 | N8 | 5.5 | 6.0 | on | off |
+| esp32c2 | N8 | 5.5 | 6.0 | on | off |
+| esp32c3 | N7b | 4.4 | 5.0 | on | off |
+| esp32c3 | N8 | 5.5 | 6.0 | on | off |
+| esp32c5 | N8 | 5.5 | 6.0 | on | off |
+| esp32c6 | N8 | 5.5 | 6.0 | on | off |
+| esp32c61 | N8 | 5.5 | 6.0 | on | off |
+| esp32h2 | N7b | 4.4 | 5.0 | on | off |
+| esp32h2 | N8 | 5.5 | 6.0 | on | off |
+| esp32h21 | N8 | 5.5 | 6.0 | on | off |
+| esp32h4 | N8 | 5.5 | 6.0 | on | off |
+| esp32p4 | N8 | 5.5 | 6.0 | on | off |
+| esp32s2 | N7b | 4.4 | 5.0 | on | off |
+| esp32s2 | N8 | 5.5 | 6.0 | on | off |
+| esp32s3 | N7b | 4.4 | 5.0 | on | off |
+| esp32s3 | N8 | 5.5 | 6.0 | on | off |

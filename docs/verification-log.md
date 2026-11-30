@@ -1,0 +1,369 @@
+# Verification log
+
+Appended by `scripts/gate.sh`. Entries are never deleted (rule 5.3). Times are Europe/London.
+
+## 2026-11-29 16:56 GMT gate 0: FAIL
+
+Run as `scripts/gate.sh 0` at commit `no commit yet`.
+
+- PASS toolchain present. Command: `toolchain_present`. Output: `git version 2.43.0 ruff 0.16.9 version: 0.11.0 `
+- PASS third party pins match local clones and upstream tags. Command: `scripts/check_pins.sh --remote`. Output: `PASS pin esp-idf v5.5.4 upstream tag 735507283d5b2f9fb363a1901172dbd9e847945d PASS pin zephyr v4.3.0 local HEAD 3568e1b6d5cdd51a6b964a2a1d6d29200fea2056 PASS pin zephyr v4.3.0 upstream tag 3568e1b6d5cdd51a6b964a2a1d6d292`
+- PASS python lint clean. Command: `ruff check src tools`. Output: `All checks passed! `
+- PASS shell lint clean. Command: `shell_lint`. Output: ` `
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose `
+- FAIL collector refuses root. Command: `refuses_root src/collect.py`. Output: ` `
+- FAIL analysis refuses root. Command: `refuses_root src/pilot_analyze.py`. Output: ` `
+- PASS parser selftest with planted ground truth. Command: `scripts/as_census.sh python3 -I tools/selftest_parser.py`. Output: `planted settings read back exactly: PASS negative test detects a wrong expectation: PASS `
+- PASS pilot samples present, 350 repositories each. Command: `pilot_present`. Output: `esp=350 zephyr=350 `
+- PASS pilot counts agree between parser and grep. Command: `scripts/as_census.sh tools/crosscheck_pilot.sh data/pilot_esp`. Output: `PASS repos with TLS server verification skipped parser=20 grep=20 PASS repos with stack protector on parser=25 grep=25 PASS files with secure boot on parser=0 grep=0 `
+
+## 2026-11-29 16:58 GMT gate 0: PASS
+
+Run as `scripts/gate.sh 0` at commit `no commit yet`.
+
+- PASS toolchain present. Command: `toolchain_present`. Output: `git version 2.43.0 ruff 0.16.9 version: 0.11.0 `
+- PASS third party pins match local clones and upstream tags. Command: `scripts/check_pins.sh --remote`. Output: `PASS pin esp-idf v5.5.4 upstream tag 735507283d5b2f9fb363a1901172dbd9e847945d PASS pin zephyr v4.3.0 local HEAD 3568e1b6d5cdd51a6b964a2a1d6d29200fea2056 PASS pin zephyr v4.3.0 upstream tag 3568e1b6d5cdd51a6b964a2a1d6d292`
+- PASS python lint clean. Command: `ruff check src tools`. Output: `All checks passed! `
+- PASS shell lint clean. Command: `shell_lint`. Output: ` `
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose `
+- PASS collector refuses root. Command: `refuses_root src/collect.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh `
+- PASS analysis refuses root. Command: `refuses_root src/pilot_analyze.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh `
+- PASS parser selftest with planted ground truth. Command: `scripts/as_census.sh python3 -I tools/selftest_parser.py`. Output: `planted settings read back exactly: PASS negative test detects a wrong expectation: PASS `
+- PASS pilot samples present, 350 repositories each. Command: `pilot_present`. Output: `esp=350 zephyr=350 `
+- PASS pilot counts agree between parser and grep. Command: `scripts/as_census.sh tools/crosscheck_pilot.sh data/pilot_esp`. Output: `PASS repos with TLS server verification skipped parser=20 grep=20 PASS repos with stack protector on parser=25 grep=25 PASS files with secure boot on parser=0 grep=0 `
+
+## 2026-11-29 17:00 GMT gate 0: PASS
+
+Run as `scripts/gate.sh 0` at commit `no commit yet`.
+
+- PASS toolchain present. Command: `toolchain_present`. Output: `git version 2.43.0 ruff 0.16.9 version: 0.11.0 `
+- PASS third party pins match local clones and upstream tags. Command: `scripts/check_pins.sh --remote`. Output: `PASS pin esp-idf v5.5.4 upstream tag 735507283d5b2f9fb363a1901172dbd9e847945d PASS pin zephyr v4.3.0 local HEAD 3568e1b6d5cdd51a6b964a2a1d6d29200fea2056 PASS pin zephyr v4.3.0 upstream tag 3568e1b6d5cdd51a6b964a2a1d6d292`
+- PASS python lint clean. Command: `ruff check src tools`. Output: `All checks passed! `
+- PASS shell lint clean. Command: `shell_lint`. Output: ` `
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose `
+- PASS collector refuses root. Command: `refuses_root src/collect.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh `
+- PASS analysis refuses root. Command: `refuses_root src/pilot_analyze.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh `
+- PASS parser selftest with planted ground truth. Command: `scripts/as_census.sh python3 -I tools/selftest_parser.py`. Output: `planted settings read back exactly: PASS negative test detects a wrong expectation: PASS `
+- PASS pilot samples present, 350 repositories each. Command: `pilot_present`. Output: `esp=350 zephyr=350 `
+- PASS pilot counts agree between parser and grep. Command: `scripts/as_census.sh tools/crosscheck_pilot.sh data/pilot_esp`. Output: `PASS repos with TLS server verification skipped parser=20 grep=20 PASS repos with stack protector on parser=25 grep=25 PASS files with secure boot on parser=0 grep=0 `
+
+## 2026-11-29 17:15 GMT gate 0: PASS
+
+Run as `scripts/gate.sh 0` at commit `no commit yet`.
+
+- PASS toolchain present. Command: `toolchain_present`. Output: `git version 2.43.0 ruff 0.17.6 version: 0.11.0 `
+- PASS third party pins match local clones and upstream tags. Command: `scripts/check_pins.sh --remote`. Output: `PASS pin esp-idf v5.5.4 upstream tag 735507283d5b2f9fb363a1901172dbd9e847945d PASS pin zephyr v4.3.0 local HEAD 3568e1b6d5cdd51a6b964a2a1d6d29200fea2056 PASS pin zephyr v4.3.0 upstream tag 3568e1b6d5cdd51a6b964a2a1d6d292`
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed! `
+- PASS shell lint clean. Command: `shell_lint`. Output: ` `
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose `
+- PASS collector refuses root. Command: `refuses_root src/collect.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh `
+- PASS analysis refuses root. Command: `refuses_root src/pilot_analyze.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh `
+- PASS parser selftest with planted ground truth. Command: `scripts/as_census.sh python3 -I tools/selftest_parser.py`. Output: `planted settings read back exactly: PASS negative test detects a wrong expectation: PASS `
+- PASS pilot samples present, 350 repositories each. Command: `pilot_present`. Output: `esp=350 zephyr=350 `
+- PASS pilot counts agree between parser and grep. Command: `scripts/as_census.sh tools/crosscheck_pilot.sh data/pilot_esp`. Output: `PASS repos with TLS server verification skipped parser=20 grep=20 PASS repos with stack protector on parser=25 grep=25 PASS files with secure boot on parser=0 grep=0 `
+
+## 2026-11-29 18:39 GMT gate 1: PASS
+
+Run as `scripts/gate.sh 1` at commit `0dfb5b4`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed! `
+- PASS shell lint clean. Command: `shell_lint`. Output: ` `
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose `
+- PASS release snapshots pinned. Command: `history_pins`. Output: `release snapshots with a recorded commit: 42 `
+- PASS catalogue: symbols, evidence quotes and renames proven from official files. Command: `catalogue_checked`. Output: `rename files 465, old names 828, pairs 896, written to out/catalogue/esp-idf.renames.json derived aliases from rename tables 8 catalogue items 82, symbols 137, releases scanned 19, failures 0 `
+- PASS catalogue: decision record reproduces byte for byte. Command: `decision_record_reproduces`. Output: `distinct symbols 6855, candidates 744, written to /tmp/tmp.8NZvxqBgIU/cand.tsv {"candidates": 744, "decisions": {"included": 124, "hidden": 97, "parameter": 78, "no_security_effect": 445}, "catalogue_items": 82, "catalog`
+- PASS Zephyr reference list reproduces byte for byte. Command: `zephyr_list_reproduces`. Output: `database v4.5.0: rules 70 (base 41, strict only 29), markers 9, entries only in the older database 114, rules without symbol ['BT_KEYS_LOG_LEVEL_DBG', 'BT_SMP_LOG_LEVEL_DBG'] `
+- PASS resolver refuses root. Command: `refuses_root src/idfconf.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh `
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS truth v6.1.1 esp32c3 ESP_SYSTEM_MEMPROT expected ('y', True) got ('y', True) PASS negative test: without the capability file the switch resolves to ('n', False), so the truth check can fail PASS official tool agreem`
+- PASS redaction selftest with planted secrets. Command: `scripts/as_census.sh python3 -I tools/selftest_redact.py`. Output: `no planted secret survives and every measured setting survives: PASS (config lines 12, redacted 6, leaked [], lost []) negative test detects a surviving value: PASS `
+- PASS enumerator and collector refuse root. Command: `refuses_root src/fetch.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh `
+- PASS method parts A and B frozen and committed. Command: `methods_frozen`. Output: `0dfb5b4 2026-11-29T18:36:27+00:00 Freeze method part B 1.0: catalogue, measures, tests and validation, before any collected file is analysed `
+
+## 2026-11-29 18:41 GMT gate 0: PASS
+
+Run as `scripts/gate.sh 0` at commit `0dfb5b4`.
+
+- PASS toolchain present. Command: `toolchain_present`. Output: `git version 2.43.0 ruff 0.17.6 version: 0.11.0 `
+- PASS third party pins match local clones and upstream tags. Command: `scripts/check_pins.sh --remote`. Output: `PASS pin esp-idf v5.5.4 upstream tag 735507283d5b2f9fb363a1901172dbd9e847945d PASS pin zephyr v4.3.0 local HEAD 3568e1b6d5cdd51a6b964a2a1d6d29200fea2056 PASS pin zephyr v4.3.0 upstream tag 3568e1b6d5cdd51a6b964a2a1d6d292`
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed! `
+- PASS shell lint clean. Command: `shell_lint`. Output: ` `
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose `
+- PASS collector refuses root. Command: `refuses_root src/collect.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh `
+- PASS analysis refuses root. Command: `refuses_root src/pilot_analyze.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh `
+- PASS parser selftest with planted ground truth. Command: `scripts/as_census.sh python3 -I tools/selftest_parser.py`. Output: `planted settings read back exactly: PASS negative test detects a wrong expectation: PASS `
+- PASS pilot samples present, 350 repositories each. Command: `pilot_present`. Output: `esp=350 zephyr=350 `
+- PASS pilot counts agree between parser and grep. Command: `scripts/as_census.sh tools/crosscheck_pilot.sh data/pilot_esp`. Output: `PASS repos with TLS server verification skipped parser=20 grep=20 PASS repos with stack protector on parser=25 grep=25 PASS files with secure boot on parser=0 grep=0 `
+
+## 2026-11-29 18:45 GMT gate 1: PASS
+
+Run as `scripts/gate.sh 1` at commit `b8d4474`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS release snapshots pinned. Command: `history_pins`. Output: `release snapshots with a recorded commit: 42`
+- PASS catalogue: symbols, evidence quotes and renames proven from official files. Command: `catalogue_checked`. Output: `catalogue items 82, symbols 137, releases scanned 19, failures 0`
+- PASS catalogue: decision record reproduces byte for byte. Command: `decision_record_reproduces`. Output: `{"candidates": 744, "decisions": {"included": 124, "hidden": 97, "parameter": 78, "no_security_effect": 445}, "catalogue_items": 82, "catalogue_items_tier1": 74, "catalogue_items_tier2": 8, "catalogue_symbols": 137, "derived_aliases": 8, "catalogue_symbols_not_found_by_keywords": ["APPTRACE_ENABLE",`
+- PASS Zephyr reference list reproduces byte for byte. Command: `zephyr_list_reproduces`. Output: `database v4.5.0: rules 70 (base 41, strict only 29), markers 9, entries only in the older database 114, rules without symbol ['BT_KEYS_LOG_LEVEL_DBG', 'BT_SMP_LOG_LEVEL_DBG']`
+- PASS resolver refuses root. Command: `refuses_root src/idfconf.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS redaction selftest with planted secrets. Command: `scripts/as_census.sh python3 -I tools/selftest_redact.py`. Output: `negative test detects a surviving value: PASS`
+- PASS enumerator and collector refuse root. Command: `refuses_root src/fetch.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS method parts A and B frozen and committed. Command: `methods_frozen`. Output: `0dfb5b4 2026-11-29T18:36:27+00:00 Freeze method part B 1.0: catalogue, measures, tests and validation, before any collected file is analysed`
+
+## 2026-11-29 22:38 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `693beb1`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+
+## 2026-11-30 12:48 GMT gate 0: PASS
+
+Run as `scripts/gate.sh 0` at commit `4e4afba`.
+
+- PASS toolchain present. Command: `toolchain_present`. Output: `version: 0.11.0`
+- PASS third party pins match local clones and upstream tags. Command: `scripts/check_pins.sh --remote`. Output: `PASS pin zephyr v4.3.0 upstream tag 3568e1b6d5cdd51a6b964a2a1d6d29200fea2056`
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS collector refuses root. Command: `refuses_root src/collect.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS analysis refuses root. Command: `refuses_root src/pilot_analyze.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS parser selftest with planted ground truth. Command: `scripts/as_census.sh python3 -I tools/selftest_parser.py`. Output: `negative test detects a wrong expectation: PASS`
+- PASS pilot samples present, 350 repositories each. Command: `pilot_present`. Output: `esp=350 zephyr=350`
+- PASS pilot counts agree between parser and grep. Command: `scripts/as_census.sh tools/crosscheck_pilot.sh data/pilot_esp`. Output: `PASS files with secure boot on parser=0 grep=0`
+
+## 2026-11-30 12:50 GMT gate 1: PASS
+
+Run as `scripts/gate.sh 1` at commit `4e4afba`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS release snapshots pinned. Command: `history_pins`. Output: `release snapshots with a recorded commit: 42`
+- PASS catalogue: symbols, evidence quotes and renames proven from official files. Command: `catalogue_checked`. Output: `catalogue items 82, symbols 137, releases scanned 19, failures 0`
+- PASS catalogue: decision record reproduces byte for byte. Command: `decision_record_reproduces`. Output: `{"candidates": 744, "decisions": {"included": 124, "hidden": 97, "parameter": 78, "no_security_effect": 445}, "catalogue_items": 82, "catalogue_items_tier1": 74, "catalogue_items_tier2": 8, "catalogue_symbols": 137, "derived_aliases": 8, "catalogue_symbols_not_found_by_keywords": ["APPTRACE_ENABLE",`
+- PASS Zephyr reference list reproduces byte for byte. Command: `zephyr_list_reproduces`. Output: `database v4.5.0: rules 70 (base 41, strict only 29), markers 9, entries only in the older database 114, rules without symbol ['BT_KEYS_LOG_LEVEL_DBG', 'BT_SMP_LOG_LEVEL_DBG']`
+- PASS resolver refuses root. Command: `refuses_root src/idfconf.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS redaction selftest with planted secrets. Command: `scripts/as_census.sh python3 -I tools/selftest_redact.py`. Output: `negative test detects a surviving value: PASS`
+- PASS enumerator and collector refuse root. Command: `refuses_root src/fetch.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS method parts A and B frozen and committed. Command: `methods_frozen`. Output: `2750a44 2026-11-30T11:53:47+00:00 Refuse stale draft inputs and classify changed item pairs by stated origin`
+
+## 2026-11-30 12:51 GMT gate 3 pre-check (work in progress, does not close the phase): PASS
+
+Run as `scripts/gate.sh 3` at commit `4e4afba`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+
+## 2026-11-30 14:21 GMT gate 2: PASS
+
+Run as `scripts/gate.sh 2` at commit `6928293`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS all six discovery queries finished. Command: `enumeration_complete`. Output: `queries ['E1', 'E2', 'E3', 'Z1', 'Z2', 'Z3'], not finished []`
+- PASS clone retry rule selftest with hand worked cases. Command: `scripts/as_census.sh python3 -I tools/selftest_retry_rule.py`. Output: `negative test detects a wrong expectation: PASS`
+- PASS every candidate collected, failures retried on a later day. Command: `collection_complete`. Output: `candidates 39841, without record 0, failed 0, failed without a retry on a later day 0`
+- PASS stored files hold no credential (filter applied again, secret patterns). Command: `scripts/as_census.sh python3 -I tools/scan_stored_secrets.py data/census`. Output: `PASS stored secrets: 155270 blobs, 0 of unknown kind, 0 change when filtered again, 0 pattern hits`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+
+## 2026-11-30 15:49 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `6928293`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+
+## 2026-11-30 15:49 GMT gate 4: FAIL
+
+Run as `scripts/gate.sh 4` at commit `6928293`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- FAIL paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: FAIL (1 failing)`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 69282938e294, results.json ca51016e250d7cef, numbers.json 1c917226224b1596, numbers.tex 4b7eeaa688f0d73a, coverage.json a1c5c2badfcefcf9, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 15:55 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `6928293`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 69282938e294, results.json ca51016e250d7cef, numbers.json 1c917226224b1596, numbers.tex 4b7eeaa688f0d73a, coverage.json a1c5c2badfcefcf9, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 16:14 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `7e83eb1`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 7e83eb1e100e, results.json ca51016e250d7cef, numbers.json 1c917226224b1596, numbers.tex 4b7eeaa688f0d73a, coverage.json a1c5c2badfcefcf9, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 16:18 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `b55948f`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit b55948fcacb5, results.json ca51016e250d7cef, numbers.json 1c917226224b1596, numbers.tex e25b7c08a6a0da59, coverage.json a1c5c2badfcefcf9, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 17:26 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `940d037`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+
+## 2026-11-30 17:27 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `791df8e`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 791df8e6eb63, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex e35db4fe41af9658, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 18:06 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `ed7d419`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit ed7d4198c0e1, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex e35db4fe41af9658, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 19:08 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `fc6f133`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit fc6f1331facc, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 19:11 GMT gate 0: PASS
+
+Run as `scripts/gate.sh 0` at commit `6b9137b`.
+
+- PASS toolchain present. Command: `toolchain_present`. Output: `version: 0.11.0`
+- PASS third party pins match local clones and upstream tags. Command: `scripts/check_pins.sh --remote`. Output: `PASS pin zephyr v4.3.0 upstream tag 3568e1b6d5cdd51a6b964a2a1d6d29200fea2056`
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS collector refuses root. Command: `refuses_root src/collect.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS analysis refuses root. Command: `refuses_root src/pilot_analyze.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS parser selftest with planted ground truth. Command: `scripts/as_census.sh python3 -I tools/selftest_parser.py`. Output: `negative test detects a wrong expectation: PASS`
+- PASS pilot samples present, 350 repositories each. Command: `pilot_present`. Output: `esp=350 zephyr=350`
+- PASS pilot counts agree between parser and grep. Command: `scripts/as_census.sh tools/crosscheck_pilot.sh data/pilot_esp`. Output: `PASS files with secure boot on parser=0 grep=0`
+
+## 2026-11-30 19:12 GMT gate 1: PASS
+
+Run as `scripts/gate.sh 1` at commit `6b9137b`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS release snapshots pinned. Command: `history_pins`. Output: `release snapshots with a recorded commit: 42`
+- PASS catalogue: symbols, evidence quotes and renames proven from official files. Command: `catalogue_checked`. Output: `catalogue items 82, symbols 137, releases scanned 19, failures 0`
+- PASS catalogue: decision record reproduces byte for byte. Command: `decision_record_reproduces`. Output: `{"candidates": 744, "decisions": {"included": 124, "hidden": 97, "parameter": 78, "no_security_effect": 445}, "catalogue_items": 82, "catalogue_items_tier1": 74, "catalogue_items_tier2": 8, "catalogue_symbols": 137, "derived_aliases": 8, "catalogue_symbols_not_found_by_keywords": ["APPTRACE_ENABLE",`
+- PASS Zephyr reference list reproduces byte for byte. Command: `zephyr_list_reproduces`. Output: `database v4.5.0: rules 70 (base 41, strict only 29), markers 9, entries only in the older database 114, rules without symbol ['BT_KEYS_LOG_LEVEL_DBG', 'BT_SMP_LOG_LEVEL_DBG']`
+- PASS resolver refuses root. Command: `refuses_root src/idfconf.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS redaction selftest with planted secrets. Command: `scripts/as_census.sh python3 -I tools/selftest_redact.py`. Output: `negative test detects a surviving value: PASS`
+- PASS enumerator and collector refuse root. Command: `refuses_root src/fetch.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS method parts A and B frozen and committed. Command: `methods_frozen`. Output: `fc6f133 2026-11-30T19:07:51+00:00 Report the owner's spot check of the hand check`
+
+## 2026-11-30 19:16 GMT gate 2: PASS
+
+Run as `scripts/gate.sh 2` at commit `6b9137b`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS all six discovery queries finished. Command: `enumeration_complete`. Output: `queries ['E1', 'E2', 'E3', 'Z1', 'Z2', 'Z3'], not finished []`
+- PASS clone retry rule selftest with hand worked cases. Command: `scripts/as_census.sh python3 -I tools/selftest_retry_rule.py`. Output: `negative test detects a wrong expectation: PASS`
+- PASS every candidate collected, failures retried on a later day. Command: `collection_complete`. Output: `candidates 39841, without record 0, failed 0, failed without a retry on a later day 0`
+- PASS stored files hold no credential (filter applied again, secret patterns). Command: `scripts/as_census.sh python3 -I tools/scan_stored_secrets.py data/census`. Output: `PASS stored secrets: 155270 blobs, 0 of unknown kind, 0 change when filtered again, 0 pattern hits`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+
+## 2026-11-30 19:17 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `6b9137b`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+
+## 2026-11-30 19:17 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `6b9137b`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 6b9137bd7ab3, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 19:19 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `6b9137b`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 6b9137bd7ab3, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 20:01 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `77c56e4`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 77c56e458864, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 20:03 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `99d70ec`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 99d70ec4f320, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`

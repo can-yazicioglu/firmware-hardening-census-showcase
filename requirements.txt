@@ -1,0 +1,11 @@
+# Pinned Python packages of the pipeline (versions printed by the tools on 2026-11-29, see docs/environment.md).
+# Install with: python3 -m pip install -r requirements.txt -c constraints.txt (constraints.txt pins every indirect dependency too)
+ruff==0.17.6
+shellcheck-py==0.11.0.1
+kconfiglib==14.1.0
+requests==2.34.2
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2

@@ -1,0 +1,329 @@
+{
+ "queries": {
+  "E1": {
+   "requests": 2262,
+   "started": "2026-11-29T17:29:00Z",
+   "finished": "2026-11-30T01:58:48Z",
+   "pending_slices": 0,
+   "leaves": {
+    "full": 204,
+    "overflow-split": 38,
+    "overflow": 8,
+    "empty": 19,
+    "overflow-same-as-parent-split": 25,
+    "overflow-same-as-parent": 2
+   },
+   "reported_files": 124921,
+   "retrieved_files": 121721,
+   "file_coverage": 0.9743838105682792,
+   "repositories": 29896,
+   "sample": null,
+   "single_sizes_over_1000": {
+    "sizes": 19,
+    "smallest_size": 234,
+    "largest_size": 381,
+    "reported_files": 27062,
+    "retrieved_files": 22478,
+    "file_coverage_inside": 0.8306111891212771,
+    "file_coverage_outside": 1.0141427972899784
+   }
+  },
+  "E2": {
+   "requests": 244,
+   "started": "2026-11-30T01:58:48Z",
+   "finished": "2026-11-30T02:46:11Z",
+   "pending_slices": 0,
+   "leaves": {
+    "full": 38,
+    "empty": 3
+   },
+   "reported_files": 17889,
+   "retrieved_files": 18891,
+   "file_coverage": 1.0560120744591648,
+   "repositories": 4023,
+   "sample": null,
+   "single_sizes_over_1000": {
+    "sizes": 0,
+    "smallest_size": null,
+    "largest_size": null,
+    "reported_files": 0,
+    "retrieved_files": 0,
+    "file_coverage_inside": null,
+    "file_coverage_outside": 1.0560120744591648
+   }
+  },
+  "E3": {
+   "requests": 486,
+   "started": "2026-11-30T12:04:33Z",
+   "finished": "2026-11-30T13:41:08Z",
+   "pending_slices": 0,
+   "leaves": {
+    "empty": 22,
+    "full": 174,
+    "overflow-split": 4,
+    "overflow-same-as-parent-split": 19,
+    "overflow": 1,
+    "overflow-same-as-parent": 1
+   },
+   "reported_files": 32268,
+   "retrieved_files": 33193,
+   "file_coverage": 1.0286661708193876,
+   "repositories": 9806,
+   "sample": {
+    "rate": 10,
+    "seed": "census-frame2-2026-11-29",
+    "bins_per_octave": 128,
+    "bins": 174
+   },
+   "single_sizes_over_1000": {
+    "sizes": 3,
+    "smallest_size": 42,
+    "largest_size": 94,
+    "reported_files": 4742,
+    "retrieved_files": 3448,
+    "file_coverage_inside": 0.7271193589202868,
+    "file_coverage_outside": 1.080614691564339
+   }
+  },
+  "Z1": {
+   "requests": 727,
+   "started": "2026-11-30T02:46:11Z",
+   "finished": "2026-11-30T11:46:52Z",
+   "pending_slices": 0,
+   "leaves": {
+    "full": 91,
+    "overflow-split": 2,
+    "empty": 1
+   },
+   "reported_files": 57084,
+   "retrieved_files": 59135,
+   "file_coverage": 1.0359295073926145,
+   "repositories": 6189,
+   "sample": null,
+   "single_sizes_over_1000": {
+    "sizes": 1,
+    "smallest_size": 228,
+    "largest_size": 228,
+    "reported_files": 1116,
+    "retrieved_files": 1389,
+    "file_coverage_inside": 1.2446236559139785,
+    "file_coverage_outside": 1.0317681532304175
+   }
+  },
+  "Z2": {
+   "requests": 85,
+   "started": "2026-11-30T11:46:52Z",
+   "finished": "2026-11-30T12:04:33Z",
+   "pending_slices": 0,
+   "leaves": {
+    "full": 12,
+    "empty": 5
+   },
+   "reported_files": 5752,
+   "retrieved_files": 6114,
+   "file_coverage": 1.0629346314325452,
+   "repositories": 547,
+   "sample": null,
+   "single_sizes_over_1000": {
+    "sizes": 0,
+    "smallest_size": null,
+    "largest_size": null,
+    "reported_files": 0,
+    "retrieved_files": 0,
+    "file_coverage_inside": null,
+    "file_coverage_outside": 1.0629346314325452
+   }
+  },
+  "Z3": {
+   "requests": 296,
+   "started": "2026-11-30T13:41:08Z",
+   "finished": "2026-11-30T14:15:47Z",
+   "pending_slices": 0,
+   "leaves": {
+    "empty": 75,
+    "overflow-split": 2,
+    "overflow-same-as-parent-split": 6,
+    "overflow-same-as-parent": 1,
+    "full": 106
+   },
+   "reported_files": 14450,
+   "retrieved_files": 15254,
+   "file_coverage": 1.0556401384083045,
+   "repositories": 1956,
+   "sample": {
+    "rate": 10,
+    "seed": "census-frame2-2026-11-29",
+    "bins_per_octave": 128,
+    "bins": 174
+   },
+   "single_sizes_over_1000": {
+    "sizes": 1,
+    "smallest_size": 15,
+    "largest_size": 15,
+    "reported_files": 2076,
+    "retrieved_files": 1501,
+    "file_coverage_inside": 0.7230250481695568,
+    "file_coverage_outside": 1.1114433489574915
+   }
+  }
+ },
+ "coverage": {
+  "esp": {
+   "qualifying_repositories_in_sample": 8011,
+   "also_in_first_frame": 7238,
+   "share": 0.9035076769442018,
+   "ci": [
+    0.8936250281014475,
+    0.9133331905803936
+   ],
+   "ci_method": "bootstrap over sampled bins, a repository in k sampled bins counts 1/k in each",
+   "bins_with_qualifying": 162,
+   "bins_sampled": 174,
+   "note": "coverage among repositories that code search indexes",
+   "design_weighted": {
+    "share": 0.8909994916930603,
+    "ci": [
+     0.8794116185540647,
+     0.9024165473401858
+    ],
+    "repositories_with_sizes": 8010,
+    "repositories_without_sizes": 1,
+    "repositories_over_file_cap": 117,
+    "m_distribution": {
+     "1": 1098,
+     "2": 1081,
+     "3": 696,
+     "4": 421,
+     "5": 346,
+     "6": 286,
+     "7": 518,
+     "8": 526,
+     "9": 372,
+     "10+": 2667
+    },
+    "by_bins_spanned": {
+     "1": {
+      "repositories": 1098,
+      "share_found_by_first_frame": 0.8706739526411658
+     },
+     "2": {
+      "repositories": 1081,
+      "share_found_by_first_frame": 0.9019426456984274
+     },
+     "3+": {
+      "repositories": 5832,
+      "share_found_by_first_frame": 0.9099794238683128
+     }
+    },
+    "estimated_repositories": 27459.992828786228,
+    "estimated_repositories_found_by_first_frame": 24466.839652343606,
+    "estimated_repositories_found_by_first_frame_ci": [
+     21093.605022990683,
+     28081.36067534315
+    ],
+    "plain_sample_implied_first_frame_repositories": 72380.0,
+    "visibility_variant": {
+     "share": 0.8898015804215805,
+     "ci": [
+      0.878734041824095,
+      0.9010428153714909
+     ],
+     "return_rate_by_copies": {
+      "1": 0.981675085163867,
+      "5+": 0.5541078927533111,
+      "2-4": 0.9479432107753913
+     }
+    },
+    "links_check": {
+     "observed_links": 15918,
+     "observed_links_in_sizes": 14587,
+     "predicted_sampled_links": 17650,
+     "predicted_sampled_links_observed": 14587
+    },
+    "first_frame_repositories_with_matching_file": 26086
+   }
+  },
+  "zephyr": {
+   "qualifying_repositories_in_sample": 1605,
+   "also_in_first_frame": 1411,
+   "share": 0.8791277258566979,
+   "ci": [
+    0.8602504467917191,
+    0.8955469808663928
+   ],
+   "ci_method": "bootstrap over sampled bins, a repository in k sampled bins counts 1/k in each",
+   "bins_with_qualifying": 102,
+   "bins_sampled": 174,
+   "note": "coverage among repositories that code search indexes",
+   "design_weighted": {
+    "share": 0.8004544137460876,
+    "ci": [
+     0.777313556164978,
+     0.8238654443347402
+    ],
+    "repositories_with_sizes": 1605,
+    "repositories_without_sizes": 0,
+    "repositories_over_file_cap": 37,
+    "m_distribution": {
+     "1": 473,
+     "2": 221,
+     "3": 148,
+     "4": 115,
+     "5": 84,
+     "6": 56,
+     "7": 41,
+     "8": 47,
+     "9": 37,
+     "10+": 383
+    },
+    "by_bins_spanned": {
+     "1": {
+      "repositories": 473,
+      "share_found_by_first_frame": 0.7293868921775899
+     },
+     "2": {
+      "repositories": 221,
+      "share_found_by_first_frame": 0.8416289592760181
+     },
+     "3+": {
+      "repositories": 911,
+      "share_found_by_first_frame": 0.9659714599341384
+     }
+    },
+    "estimated_repositories": 7871.217279985671,
+    "estimated_repositories_found_by_first_frame": 6300.550613319004,
+    "estimated_repositories_found_by_first_frame_ci": [
+     4941.721083516374,
+     7789.390086961516
+    ],
+    "plain_sample_implied_first_frame_repositories": 14110.0,
+    "visibility_variant": {
+     "share": 0.8032208704574247,
+     "ci": [
+      0.7810868057008435,
+      0.8262029803684029
+     ],
+     "return_rate_by_copies": {
+      "5+": 0.6707182320441989,
+      "2-4": 0.9458762886597938,
+      "1": 0.9715504978662873
+     }
+    },
+    "links_check": {
+     "observed_links": 3595,
+     "observed_links_in_sizes": 3054,
+     "predicted_sampled_links": 3274,
+     "predicted_sampled_links_observed": 3054
+    },
+    "first_frame_repositories_with_matching_file": 5671
+   }
+  }
+ },
+ "upstream_tags": {
+  "esp-idf": 197,
+  "mcuboot": 78,
+  "sdk-nrf": 192,
+  "zephyr": 230
+ },
+ "upstream_tags_total": 697
+}

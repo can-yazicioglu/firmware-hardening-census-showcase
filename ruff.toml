@@ -1,0 +1,9 @@
+# Lint configuration. The same file is used locally, in the pre-commit hook and in CI.
+line-length = 160
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "SIM", "PLC", "PLE", "PLW", "BLE", "FURB", "RUF", "UP", "S"]
+# S603 and S607: git is called with fixed argument lists and no shell.
+# S311: the pseudo random generator only picks reproducible samples, it protects nothing.
+ignore = ["S603", "S607", "S311"]

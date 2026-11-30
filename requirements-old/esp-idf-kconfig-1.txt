@@ -1,0 +1,3 @@
+# Complete package list (pip freeze) of this environment on 2026-11-30, created by scripts/setup_old_tools.sh
+esp-idf-kconfig==1.5.0
+kconfiglib==14.1.0

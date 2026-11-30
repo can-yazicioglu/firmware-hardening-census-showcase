@@ -1,0 +1,3 @@
+# name	directory	url	tag	commit
+esp-idf	esp-idf-v5.5.4	https://github.com/espressif/esp-idf.git	v5.5.4	735507283d5b2f9fb363a1901172dbd9e847945d
+zephyr	zephyr-v4.3.0	https://github.com/zephyrproject-rtos/zephyr.git	v4.3.0	3568e1b6d5cdd51a6b964a2a1d6d29200fea2056

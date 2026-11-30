@@ -1,0 +1,8 @@
+data
+out
+third_party
+.agent
+.git
+paper/figures
+paper/*.pdf
+paper/numbers.tex

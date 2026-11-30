@@ -1,0 +1,17 @@
+# The framework's own configuration library, kept in a separate virtual environment
+# (it ships its own copy of kconfiglib). Every dependency is pinned to the versions of the environment used in the study.
+# python3 -m venv /opt/census-venv && /opt/census-venv/bin/pip install -r requirements-resolver.txt
+click==8.5.1
+esp-idf-kconfig==3.14.0
+esp-pylib==1.2.1
+linkify-it-py==2.2.0
+markdown-it-py==4.3.0
+mdit-py-plugins==0.7.0
+mdurl==0.1.2
+platformdirs==4.14.9
+Pygments==2.21.0
+pyparsing==3.3.3
+rich==15.0.0
+rich-click==1.9.9
+textual==8.2.8
+typing_extensions==4.16.0

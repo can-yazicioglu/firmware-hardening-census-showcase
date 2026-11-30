@@ -1,0 +1,70 @@
+# Hard questions a reviewer may ask, with honest answers
+
+Written 2026-11-30 (Europe/London) as rule 5.11 asks. Each answer points to where the paper or the repository shows it. Numbers are left to the paper, where they are generated from the analysis output and trace to the verification log.
+
+## Relevance
+
+**Repositories are not products. Why does a census of public source matter?**
+A compiled image cannot show whether a protection was switched off on purpose, left at a default or never offered by the framework. Source shows the choice, and with the release line it shows what the default was. The paper does not claim that products ship these configurations. The threats section says that public repositories include personal, example and inactive projects, and the class strata and sensitivity analyses (applications only, repositories with at least ten commits) show how much the results depend on them.
+
+**Most of these projects are hobby projects. Is anything here relevant to industry?**
+Partly. The finding that defaults decide the configuration (H1) holds in every sensitivity subset, among them applications only and repositories with at least ten commits. The discussion draws its advice for vendors from that, because a default reaches every project that never touches the option. The paper does not generalise to commercial firmware, which it names as outside the population.
+
+## Correctness of the measurement
+
+**How do you know your effective configuration equals what the build would produce?**
+The resolver uses the framework's own Kconfig library, pinned per release. A selftest compares it with the official command line tool for every release line from 4.1 and every chip, with and without a fragment, and it has hand read ground truth and a negative test (method part B, gate 3). The pipeline selftest plants known settings in synthetic projects and must read them back exactly.
+
+**Why do you not compute the effective configuration for Zephyr?**
+Zephyr's effective value depends on the board's own defaults and on the devicetree, so it needs a full build for each board and application. The study compares only what applications write explicitly, and the paper says that this cannot show how often defaults decide the outcome there.
+
+**How was the catalogue chosen, and is it cherry picked?**
+Items enter by three fixed rules on official text only: the help text states a security effect, the framework marks the option as insecure or not for production, or the official security guide names it. A script proves that every symbol exists in an official release and that the quoted evidence is a literal part of the official text. A second rater (the owner) classified a stratified sample of candidates without seeing the catalogue, and the paper reports the agreement. Most disagreements came from rules that the rater's sheet did not state (the exclusions and tier 2). Two rejected Bluetooth options do meet rule A. The catalogue was not changed after the analysis, the paper says so, and a count shows that almost no repository sets those two options.
+
+**The release line of many projects is inferred. Does that bias the results?**
+The tests of H3 use only projects whose line comes from stated evidence. A sensitivity analysis uses the previous release line for every project without a full file. The fingerprint of full files was measured against files that state their version. The threats section says that the inference from the commit date can be too new for projects built with an older release, and the hand check confirms it: where the repository names a release that differs from the inferred line, the inferred line is usually the newer one.
+
+**The chip of most projects is the framework default. Does a wrong chip matter?**
+The build itself uses the default chip unless the developer sets another one with a command that the repository does not record, so the pipeline follows the build. The hand check shows that many such repositories mention another chip elsewhere. No catalogue item has a default that is safe on one chip and unsafe on another in the same release line, so a wrong chip can change which items apply to a project but not the default state of an item.
+
+## The hypotheses
+
+**H1 says that projects keep defaults. Is that not trivial for projects without a configuration file?**
+Those projects cannot depart, but they are part of the population, because for them the defaults decide every protection. The result also holds in every stratum and subset of the sensitivity analyses.
+
+**H2 is significant but small. Does it mean anything?**
+The effect is small, and the paper says that it is not significant with one project per owner. The excess of weakening comes from the two items whose default changed, in full files. The paper leaves open how much of it was written by developers and how much was carried over from an older release, because full files written before release 5.2 do not say which release generated them.
+
+**H3 looks mechanical: when the default changes, of course the share changes.**
+For projects without a full file, the state of the item is the default of the line unless the project sets it, so the test measures whether projects override the new default. They rarely do, which is the point. Full files are reported apart because they keep the values of the release that generated them.
+
+**Why are the intervals clustered by owner?**
+One owner often has many repositories with similar configurations. Treating them as independent would make the intervals too narrow. Every repository counts once, and the bootstrap draws owners.
+
+**How do you handle multiple testing?**
+The five hypotheses form a family of eleven tests corrected with Holm's procedure. Every other analysis is labelled exploratory in the paper, is not part of the correction and is used to describe where the confirmatory results come from.
+
+## The population
+
+**How complete is the population?**
+The paper gives the file coverage of every query and estimates the share of qualifying repositories that the first frame found, using a second frame built on configuration file names. The estimate fixed in advance overstated coverage, because a repository with files in many sampled bins is more likely to be sampled and also more likely to be found. The paper reports it with a corrected interval and a design weighted estimate next to it, which is checked against the size of the first frame by a second method. Both frames use the same search index, so repositories that the index misses are missed by both. An exploratory comparison shows how the missed repositories differ.
+
+**Is the Zephyr population complete?**
+Less so than ESP-IDF. The design weighted coverage of Zephyr is about four in five, so the Zephyr results describe the repositories that the first frame found. For ESP-IDF, the repositories that the first frame missed more often hold only build files that many repositories share, which the search returns only in part.
+
+**Code search results change over time. Can anyone repeat the collection?**
+Not the search itself. The public repository lists every collected repository with the commit that was analysed, so the analysis can be repeated from that list, and every script runs from pinned versions in the container.
+
+## Process
+
+**What changed after the data had been seen?**
+Every change is dated in the change logs of the two method parts, with its reason. The main ones are the correlate models of H5 (both versions are reported), the exploratory analyses (labelled), the corrections found by two independent reviews, and the corrected coverage estimate.
+
+**Who checked the pipeline's reading of the repositories?**
+A hand check sample was read by an independent AI agent that had no access to the pipeline or its answers and recorded the file behind every answer. The owner then checked the answers of 20 random rows against the repositories and confirmed all 68 of them. The paper names the reader as an AI agent.
+
+**Does the study expose vulnerable projects?**
+The paper names no repository. The public data hold aggregate results and the list of collected repositories and commits, not their configurations. Values of credential like symbols were replaced before anything was stored, and credentials are outside the scope of the study.
+
+**How was AI used?**
+Claude Opus 5.5, a large language model made by Anthropic, wrote the software, the tests and the documentation, ran the collection and the analysis, classified the catalogue candidates and drafted the paper, under the owner's direction. The owner chose the topic and the scope, made the decisions about the study and what to publish, was the blind second rater of the catalogue and checked a random sample of the hand check. Separate Claude agents carried out the two independent reviews and read the hand check sample. The README states this in the owner's name, and the paper declares it in its Acknowledgment and cites the AI system in every section whose text it generated, as IEEE Access asks. The risk that one system shares its own blind spots is a threat to validity in the paper. Planted ground truth, the framework's own tools, reference statistics libraries and the two human checks do not depend on it.

@@ -1,0 +1,44 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install pinned tools
+        run: python -m pip install -r requirements.txt -c constraints.txt
+      - name: Python lint
+        run: python -m ruff check src tools
+      - name: Shell lint
+        run: shellcheck scripts/*.sh tools/*.sh
+      - name: Prose style
+        run: scripts/check_prose.sh
+      - name: Parser selftest with planted ground truth
+        run: python3 -I tools/selftest_parser.py
+      - name: Redaction selftest with planted secrets
+        run: python3 -I tools/selftest_redact.py
+      - name: Statistics code against reference libraries
+        run: python3 -I tools/selftest_stats.py
+      - name: Clone retry rule
+        run: python3 -I tools/selftest_retry_rule.py
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the pinned container from scratch, without cache
+        run: docker build --no-cache --pull -t census:ci .
+      - name: Selftests inside the container as the unprivileged user
+        run: |
+          docker run --rm census:ci bash -c 'id -u && python3 -I tools/selftest_parser.py && python3 -I tools/selftest_redact.py && python3 -I tools/selftest_stats.py'
+      - name: The resolver library is installed in its own environment
+        run: docker run --rm census:ci /opt/census-venv/bin/python -I -c "import importlib.metadata as m; print(m.version('esp-idf-kconfig'))"
+

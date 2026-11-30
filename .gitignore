@@ -1,0 +1,24 @@
+# downloaded third party trees (rebuilt by scripts/fetch_third_party.sh)
+third_party/*/
+# raw collected data and scratch output (rebuilt by the pipeline)
+data/
+out/
+# private working files
+.agent/
+__pycache__/
+*.pyc
+.ruff_cache/
+# paper build products. numbers.tex is committed only when it is built from the final data
+paper/numbers.tex
+paper/figures/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.pdf
+# the official IEEE Access LaTeX template (fonts licensed to IEEE, not redistributed). Download it from
+# https://ieeeaccess.ieee.org/authors/submission-guidelines/ and unpack it here, see paper/README-template.md
+paper/template/

@@ -1,0 +1,1538 @@
+{
+ "framework": "esp-idf",
+ "rules": "See catalogue/README.md",
+ "items": [
+  {
+   "id": "B1",
+   "group": "boot",
+   "name": "Hardware secure boot",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT",
+    "SECURE_BOOT_ENABLED"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT",
+    "text": "Once enabled, Secure Boot will not boot a modified bootloader."
+   }
+  },
+  {
+   "id": "B2",
+   "group": "boot",
+   "name": "Signed application images without hardware secure boot",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_SIGNED_APPS_NO_SECURE_BOOT"
+   ],
+   "evidence": {
+    "symbol": "SECURE_SIGNED_APPS_NO_SECURE_BOOT",
+    "text": "Require apps to be signed to verify their integrity."
+   }
+  },
+  {
+   "id": "B2a",
+   "group": "boot",
+   "name": "Bootloader verifies the application signature",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_SIGNED_ON_BOOT_NO_SECURE_BOOT"
+   ],
+   "evidence": {
+    "symbol": "SECURE_SIGNED_ON_BOOT_NO_SECURE_BOOT",
+    "text": "verify that an app is signed before booting it"
+   },
+   "given": "B2"
+  },
+  {
+   "id": "B2b",
+   "group": "boot",
+   "name": "Application signature verified on update",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT"
+   ],
+   "evidence": {
+    "symbol": "SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT",
+    "text": "adds significant security against network-based attackers by preventing spoofing of OTA updates"
+   },
+   "given": "B2"
+  },
+  {
+   "id": "B3",
+   "group": "boot",
+   "name": "Insecure secure boot options unlocked",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_INSECURE"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_INSECURE",
+    "text": "Allow potentially insecure options"
+   },
+   "given": "B1"
+  },
+  {
+   "id": "B3a",
+   "group": "boot",
+   "name": "JTAG left enabled with insecure secure boot or development mode flash encryption",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A,B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_ALLOW_JTAG"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_ALLOW_JTAG",
+    "text": "negates all protections of flash encryption and some of the protections of secure boot"
+   }
+  },
+  {
+   "id": "B3b",
+   "group": "boot",
+   "name": "ROM BASIC interpreter left available",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_ALLOW_ROM_BASIC"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_ALLOW_ROM_BASIC",
+    "text": "Only set this option in testing environments."
+   }
+  },
+  {
+   "id": "B3c",
+   "group": "boot",
+   "name": "Unused key digest slots not revoked",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A,B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_ALLOW_UNUSED_DIGEST_SLOTS"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_ALLOW_UNUSED_DIGEST_SLOTS",
+    "text": "no trusted keys can be added later by an attacker"
+   }
+  },
+  {
+   "id": "B3d",
+   "group": "boot",
+   "name": "Further eFuse read protection left possible",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A,B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_V2_ALLOW_EFUSE_RD_DIS"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_V2_ALLOW_EFUSE_RD_DIS",
+    "text": "This may allow an attacker to read-protect"
+   }
+  },
+  {
+   "id": "B3e",
+   "group": "boot",
+   "name": "Secure boot test mode",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_TEST_MODE"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_TEST_MODE",
+    "text": "Secure boot test mode: don't permanently set any efuses"
+   }
+  },
+  {
+   "id": "B3f",
+   "group": "boot",
+   "name": "Aggressive key revocation",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A,C",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_ENABLE_AGGRESSIVE_KEY_REVOKE"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_ENABLE_AGGRESSIVE_KEY_REVOKE",
+    "text": "This feature provides a strong resistance against physical attacks on the device."
+   },
+   "given": "B1"
+  },
+  {
+   "id": "B3g",
+   "group": "boot",
+   "name": "ECDSA secure boot forced on an affected chip",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A,B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_V2_FORCE_ENABLE_ECDSA"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_V2_FORCE_ENABLE_ECDSA",
+    "text": "despite the known vulnerability"
+   }
+  },
+  {
+   "id": "B3h",
+   "group": "boot",
+   "name": "Write protection of the side channel strength eFuses skipped",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_SKIP_WRITE_PROTECTION_SCA"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_SKIP_WRITE_PROTECTION_SCA",
+    "text": "If not set (default, recommended)"
+   }
+  },
+  {
+   "id": "B3i",
+   "group": "boot",
+   "name": "Application partition length not aligned",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A,B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_ALLOW_SHORT_APP_PARTITION"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_ALLOW_SHORT_APP_PARTITION",
+    "text": "This prevents an attacker from appending unverified data after the app image in the flash"
+   }
+  },
+  {
+   "id": "B3j",
+   "group": "boot",
+   "name": "Secure boot must already be enabled (test aid)",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_BOOT_REQUIRE_ALREADY_ENABLED"
+   ],
+   "evidence": {
+    "symbol": "SECURE_BOOT_REQUIRE_ALREADY_ENABLED",
+    "text": "Only use this option in testing environments"
+   },
+   "note": "Listed by the framework in the menu of potentially insecure options. The text describes a test aid."
+  },
+  {
+   "id": "B4",
+   "group": "boot",
+   "name": "Anti-rollback of the application",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "BOOTLOADER_APP_ANTI_ROLLBACK",
+    "APP_ANTI_ROLLBACK"
+   ],
+   "evidence": {
+    "symbol": "BOOTLOADER_APP_ANTI_ROLLBACK",
+    "text": "This option prevents rollback to previous firmware/application image with lower security version."
+   }
+  },
+  {
+   "id": "B4b",
+   "group": "boot",
+   "name": "Anti-rollback of the bootloader",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "BOOTLOADER_ANTI_ROLLBACK_ENABLE"
+   ],
+   "evidence": {
+    "symbol": "BOOTLOADER_ANTI_ROLLBACK_ENABLE",
+    "text": "This option prevents rollback to previous bootloader image with lower security version."
+   }
+  },
+  {
+   "id": "B5",
+   "group": "boot",
+   "name": "Image validation skipped after deep sleep",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A,B",
+   "kind": "bool",
+   "symbols": [
+    "BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP"
+   ],
+   "evidence": {
+    "symbol": "BOOTLOADER_SKIP_VALIDATE_IN_DEEP_SLEEP",
+    "text": "it may allow a Secure Boot bypass"
+   }
+  },
+  {
+   "id": "B6",
+   "group": "boot",
+   "name": "Firmware update over plain HTTP allowed",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "ESP_HTTPS_OTA_ALLOW_HTTP",
+    "OTA_ALLOW_HTTP"
+   ],
+   "evidence": {
+    "symbol": "ESP_HTTPS_OTA_ALLOW_HTTP",
+    "text": "It is highly recommended to keep HTTPS (along with server certificate validation) enabled."
+   }
+  },
+  {
+   "id": "B7",
+   "group": "boot",
+   "name": "Signed data partition images",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_SIGNED_DATA_PARTITION"
+   ],
+   "evidence": {
+    "symbol": "SECURE_SIGNED_DATA_PARTITION",
+    "text": "the Data partition images will be verified during OTA updates"
+   }
+  },
+  {
+   "id": "B8a",
+   "group": "boot",
+   "name": "Virtual eFuses (test only)",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "EFUSE_VIRTUAL"
+   ],
+   "evidence": {
+    "symbol": "EFUSE_VIRTUAL",
+    "text": "the EFUSE VIRT mode is for testing only"
+   }
+  },
+  {
+   "id": "B8b",
+   "group": "boot",
+   "name": "Emulated secure version eFuse (test only)",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "BOOTLOADER_EFUSE_SECURE_VERSION_EMULATE",
+    "EFUSE_SECURE_VERSION_EMULATE"
+   ],
+   "evidence": {
+    "symbol": "BOOTLOADER_EFUSE_SECURE_VERSION_EMULATE",
+    "text": "Emulate operations with efuse secure version(only test)"
+   }
+  },
+  {
+   "id": "S1",
+   "group": "storage",
+   "name": "Flash encryption",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_FLASH_ENC_ENABLED",
+    "FLASH_ENCRYPTION_ENABLED"
+   ],
+   "evidence": {
+    "symbol": "SECURE_FLASH_ENC_ENABLED",
+    "text": "flash contents will be encrypted by the bootloader on first boot"
+   }
+  },
+  {
+   "id": "S2",
+   "group": "storage",
+   "name": "Flash encryption mode",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "B,C",
+   "kind": "choice",
+   "levels": {
+    "development": [
+     "SECURE_FLASH_ENCRYPTION_MODE_DEVELOPMENT"
+    ],
+    "release": [
+     "SECURE_FLASH_ENCRYPTION_MODE_RELEASE"
+    ]
+   },
+   "secure_levels": [
+    "release"
+   ],
+   "evidence": {
+    "symbol": "SECURE_FLASH_ENCRYPTION_MODE_DEVELOPMENT",
+    "text": "Development (NOT SECURE)"
+   },
+   "given": "S1",
+   "bool_alias": {
+    "FLASH_ENCRYPTION_INSECURE": {
+     "y": "development",
+     "n": "release"
+    }
+   },
+   "note": "Before release 4.0 the mode was a single switch that unlocked the insecure options. The official rename table maps it to the development mode.",
+   "choice": [
+    "SECURE_FLASH_ENCRYPTION_MODE"
+   ]
+  },
+  {
+   "id": "S3a",
+   "group": "storage",
+   "name": "UART bootloader encryption access left enabled",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_FLASH_UART_BOOTLOADER_ALLOW_ENC",
+    "FLASH_ENCRYPTION_UART_BOOTLOADER_ALLOW_ENCRYPT"
+   ],
+   "evidence": {
+    "symbol": "SECURE_FLASH_UART_BOOTLOADER_ALLOW_ENC",
+    "text": "It is recommended to only set this option in testing environments."
+   }
+  },
+  {
+   "id": "S3b",
+   "group": "storage",
+   "name": "UART bootloader decryption access left enabled",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A,B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_FLASH_UART_BOOTLOADER_ALLOW_DEC",
+    "FLASH_ENCRYPTION_UART_BOOTLOADER_ALLOW_DECRYPT"
+   ],
+   "evidence": {
+    "symbol": "SECURE_FLASH_UART_BOOTLOADER_ALLOW_DEC",
+    "text": "Setting this option allows complete bypass of flash encryption."
+   }
+  },
+  {
+   "id": "S3c",
+   "group": "storage",
+   "name": "UART bootloader flash cache access left enabled",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_FLASH_UART_BOOTLOADER_ALLOW_CACHE",
+    "FLASH_ENCRYPTION_UART_BOOTLOADER_ALLOW_CACHE"
+   ],
+   "evidence": {
+    "symbol": "SECURE_FLASH_UART_BOOTLOADER_ALLOW_CACHE",
+    "text": "Only set this option in testing environments."
+   }
+  },
+  {
+   "id": "S3e",
+   "group": "storage",
+   "name": "Write protection of the cache disable eFuses skipped",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_FLASH_SKIP_WRITE_PROTECTION_CACHE"
+   ],
+   "evidence": {
+    "symbol": "SECURE_FLASH_SKIP_WRITE_PROTECTION_CACHE",
+    "text": "If not set (default, recommended)"
+   }
+  },
+  {
+   "id": "S3f",
+   "group": "storage",
+   "name": "PSRAM region exempt from encryption",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "SPIRAM_ENC_EXEMPT"
+   ],
+   "evidence": {
+    "symbol": "SPIRAM_ENC_EXEMPT",
+    "text": "!!! SECURITY WARNING !!!"
+   }
+  },
+  {
+   "id": "S3g",
+   "group": "storage",
+   "name": "Serial reflashing of plaintext firmware disabled (old releases)",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A,C",
+   "kind": "bool",
+   "symbols": [
+    "FLASH_ENCRYPTION_DISABLE_PLAINTEXT"
+   ],
+   "evidence": {
+    "symbol": "FLASH_ENCRYPTION_DISABLE_PLAINTEXT",
+    "text": "This is the recommended configuration for a secure production system."
+   },
+   "given": "S1"
+  },
+  {
+   "id": "S3h",
+   "group": "storage",
+   "name": "Flash encryption must already be enabled (test aid)",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_FLASH_REQUIRE_ALREADY_ENABLED"
+   ],
+   "evidence": {
+    "symbol": "SECURE_FLASH_REQUIRE_ALREADY_ENABLED",
+    "text": "Only use this option in testing environments"
+   },
+   "note": "Listed by the framework in the menu of potentially insecure options. The text describes a test aid."
+  },
+  {
+   "id": "S4",
+   "group": "storage",
+   "name": "NVS encryption",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "NVS_ENCRYPTION"
+   ],
+   "evidence": {
+    "symbol": "NVS_ENCRYPTION",
+    "text": "This option enables encryption for NVS."
+   }
+  },
+  {
+   "id": "S5",
+   "group": "storage",
+   "name": "Application checks that flash encryption is on",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_FLASH_CHECK_ENC_EN_IN_APP"
+   ],
+   "evidence": {
+    "symbol": "SECURE_FLASH_CHECK_ENC_EN_IN_APP",
+    "text": "there is a check of the flash encryption eFuse bit is on"
+   },
+   "given": "S1"
+  },
+  {
+   "id": "D1",
+   "group": "interfaces",
+   "name": "UART ROM download mode",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "B,C",
+   "kind": "choice",
+   "levels": {
+    "disabled": [
+     "SECURE_DISABLE_ROM_DL_MODE"
+    ],
+    "secure_mode": [
+     "SECURE_ENABLE_SECURE_ROM_DL_MODE"
+    ],
+    "enabled": [
+     "SECURE_INSECURE_ALLOW_DL_MODE"
+    ]
+   },
+   "secure_levels": [
+    "disabled",
+    "secure_mode"
+   ],
+   "evidence": {
+    "symbol": "SECURE_INSECURE_ALLOW_DL_MODE",
+    "text": "This is a potentially insecure option."
+   },
+   "choice": [
+    "SECURE_UART_ROM_DL_MODE"
+   ]
+  },
+  {
+   "id": "M1",
+   "group": "memory",
+   "name": "Compiler stack protector",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "choice",
+   "levels": {
+    "none": [
+     "COMPILER_STACK_CHECK_MODE_NONE",
+     "STACK_CHECK_NONE"
+    ],
+    "normal": [
+     "COMPILER_STACK_CHECK_MODE_NORM",
+     "STACK_CHECK_NORM"
+    ],
+    "strong": [
+     "COMPILER_STACK_CHECK_MODE_STRONG",
+     "STACK_CHECK_STRONG"
+    ],
+    "all": [
+     "COMPILER_STACK_CHECK_MODE_ALL",
+     "STACK_CHECK_ALL"
+    ]
+   },
+   "secure_levels": [
+    "normal",
+    "strong",
+    "all"
+   ],
+   "evidence": {
+    "symbol": "COMPILER_STACK_CHECK_MODE",
+    "text": "Emit extra code to check for buffer overflows, such as stack smashing attacks."
+   },
+   "choice": [
+    "COMPILER_STACK_CHECK_MODE",
+    "STACK_CHECK_MODE"
+   ]
+  },
+  {
+   "id": "M2",
+   "group": "memory",
+   "name": "Memory protection (permission control or PMP)",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "ESP_SYSTEM_MEMPROT_FEATURE",
+    "ESP32S2_MEMPROT_FEATURE",
+    "ESP_SYSTEM_MEMPROT"
+   ],
+   "evidence": {
+    "symbol": "ESP_SYSTEM_MEMPROT_FEATURE",
+    "text": "fires the panic handler if a permission violation is detected"
+   }
+  },
+  {
+   "id": "M2b",
+   "group": "memory",
+   "name": "Memory protection settings locked",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "ESP_SYSTEM_MEMPROT_FEATURE_LOCK",
+    "ESP32S2_MEMPROT_FEATURE_LOCK",
+    "ESP_SYSTEM_MEMPROT_PMS_LOCK"
+   ],
+   "evidence": {
+    "symbol": "ESP_SYSTEM_MEMPROT_FEATURE_LOCK",
+    "text": "Once locked, memory protection settings cannot be changed anymore."
+   },
+   "given": "M2"
+  },
+  {
+   "id": "M3",
+   "group": "memory",
+   "name": "IRAM and DRAM split protection with PMP",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "ESP_SYSTEM_PMP_IDRAM_SPLIT"
+   ],
+   "evidence": {
+    "symbol": "ESP_SYSTEM_PMP_IDRAM_SPLIT",
+    "text": "raises an exception in case of any memory violation"
+   }
+  },
+  {
+   "id": "M6",
+   "group": "memory",
+   "name": "Reserved low power core memory made executable",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "ESP_SYSTEM_MEMPROT_PMP_LP_CORE_RESERVE_MEM_EXEC",
+    "ESP_SYSTEM_PMP_LP_CORE_RESERVE_MEM_EXECUTABLE"
+   ],
+   "evidence": {
+    "symbol": "ESP_SYSTEM_MEMPROT_PMP_LP_CORE_RESERVE_MEM_EXEC",
+    "text": "If you consider this a security risk then do not activate this option."
+   }
+  },
+  {
+   "id": "N1",
+   "group": "network",
+   "name": "Insecure TLS options unlocked",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "ESP_TLS_INSECURE"
+   ],
+   "evidence": {
+    "symbol": "ESP_TLS_INSECURE",
+    "text": "These options should only be used for testing purposes."
+   }
+  },
+  {
+   "id": "N2",
+   "group": "network",
+   "name": "Server certificate verification skipped by default",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "ESP_TLS_SKIP_SERVER_CERT_VERIFY"
+   ],
+   "evidence": {
+    "symbol": "ESP_TLS_SKIP_SERVER_CERT_VERIFY",
+    "text": "the esp-tls client will skip the server certificate verification by default"
+   }
+  },
+  {
+   "id": "N3a",
+   "group": "network",
+   "name": "Weak certificate verification allowed",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_ALLOW_WEAK_CERTIFICATE_VERIFICATION"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_ALLOW_WEAK_CERTIFICATE_VERIFICATION",
+    "text": "It is not recommended to use this option."
+   }
+  },
+  {
+   "id": "N3b",
+   "group": "network",
+   "name": "Certificates with unsupported critical extensions accepted",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "B",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_ALLOW_UNSUPPORTED_CRITICAL_EXT"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_ALLOW_UNSUPPORTED_CRITICAL_EXT",
+    "text": "Allow the X.509 certificate parser to load certificates with unsupported critical extensions"
+   },
+   "note": "Only reachable through the official switch that shows configurations with potential security risks."
+  },
+  {
+   "id": "N3c",
+   "group": "network",
+   "name": "wolfSSL small certificate verification",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "ESP_WOLFSSL_SMALL_CERT_VERIFY"
+   ],
+   "evidence": {
+    "symbol": "ESP_WOLFSSL_SMALL_CERT_VERIFY",
+    "text": "does not authenticate full chain of trust upto the root CA cert"
+   }
+  },
+  {
+   "id": "N3d",
+   "group": "network",
+   "name": "Deprecated root certificates kept in the bundle",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_CERTIFICATE_BUNDLE_DEPRECATED_LIST"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_CERTIFICATE_BUNDLE_DEPRECATED_LIST",
+    "text": "it may pose a security risk"
+   }
+  },
+  {
+   "id": "N4",
+   "group": "network",
+   "name": "Certificate expiry check",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_HAVE_TIME_DATE"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_HAVE_TIME_DATE",
+    "text": "Enables X.509 certificate expiry checks in mbedTLS."
+   }
+  },
+  {
+   "id": "N5a",
+   "group": "network",
+   "name": "DES and 3DES cipher enabled",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_DES_C"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_DES_C",
+    "text": "3DES is vulnerable to the Sweet32 attack"
+   }
+  },
+  {
+   "id": "N5b",
+   "group": "network",
+   "name": "RC4 cipher",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "B",
+   "kind": "choice",
+   "levels": {
+    "disabled": [
+     "MBEDTLS_RC4_DISABLED"
+    ],
+    "enabled_not_default": [
+     "MBEDTLS_RC4_ENABLED_NO_DEFAULT"
+    ],
+    "enabled": [
+     "MBEDTLS_RC4_ENABLED"
+    ]
+   },
+   "secure_levels": [
+    "disabled"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_RC4_MODE",
+    "text": "RC4 Stream Cipher (legacy, insecure)"
+   },
+   "choice": [
+    "MBEDTLS_RC4_MODE"
+   ]
+  },
+  {
+   "id": "N5c",
+   "group": "network",
+   "name": "SHA-1 enabled",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_SHA1_C"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_SHA1_C",
+    "text": "SHA-1 is considered a weak message digest and its use constitutes a security risk."
+   }
+  },
+  {
+   "id": "N5e",
+   "group": "network",
+   "name": "MD5 enabled",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_MD5_C"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_MD5_C",
+    "text": "MD5 is considered a weak message digest and its use constitutes a security risk."
+   }
+  },
+  {
+   "id": "N6a",
+   "group": "network",
+   "name": "X.509 key usage check",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_X509_CHECK_KEY_USAGE"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_X509_CHECK_KEY_USAGE",
+    "text": "disabling this can be a security risk"
+   }
+  },
+  {
+   "id": "N6b",
+   "group": "network",
+   "name": "X.509 extended key usage check",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_X509_CHECK_EXTENDED_KEY_USAGE"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_X509_CHECK_EXTENDED_KEY_USAGE",
+    "text": "disabling this can be a security risk"
+   }
+  },
+  {
+   "id": "N7a",
+   "group": "network",
+   "name": "HTTP basic authentication support",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "ESP_HTTP_CLIENT_ENABLE_BASIC_AUTH"
+   ],
+   "evidence": {
+    "symbol": "ESP_HTTP_CLIENT_ENABLE_BASIC_AUTH",
+    "text": "Basic auth uses unencrypted encoding, so it introduces a vulnerability"
+   }
+  },
+  {
+   "id": "N7b",
+   "group": "network",
+   "name": "HTTP digest authentication support",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "ESP_HTTP_CLIENT_ENABLE_DIGEST_AUTH"
+   ],
+   "evidence": {
+    "symbol": "ESP_HTTP_CLIENT_ENABLE_DIGEST_AUTH",
+    "text": "it introduces a vulnerability when not using TLS"
+   }
+  },
+  {
+   "id": "N8",
+   "group": "network",
+   "name": "Provisioning without security (protocomm security 0)",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A,B",
+   "kind": "bool",
+   "symbols": [
+    "ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_0"
+   ],
+   "evidence": {
+    "symbol": "ESP_PROTOCOMM_SUPPORT_SECURITY_VERSION_0",
+    "text": "This version provides no encryption or authentication and should not be used in production."
+   }
+  },
+  {
+   "id": "N9",
+   "group": "network",
+   "name": "TLS renegotiation supported",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_SSL_RENEGOTIATION"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_SSL_RENEGOTIATION",
+    "text": "reduce the possibility of abuse/vulnerability"
+   }
+  },
+  {
+   "id": "N10",
+   "group": "network",
+   "name": "Deterministic ECDSA",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_ECDSA_DETERMINISTIC"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_ECDSA_DETERMINISTIC",
+    "text": "may result in a compromise of the long-term signing key"
+   }
+  },
+  {
+   "id": "N11",
+   "group": "network",
+   "name": "TCP initial sequence number randomisation",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "choice",
+   "levels": {
+    "none": [
+     "LWIP_HOOK_TCP_ISN_NONE"
+    ],
+    "default": [
+     "LWIP_HOOK_TCP_ISN_DEFAULT"
+    ],
+    "custom": [
+     "LWIP_HOOK_TCP_ISN_CUSTOM"
+    ]
+   },
+   "secure_levels": [
+    "default",
+    "custom"
+   ],
+   "evidence": {
+    "symbol": "LWIP_HOOK_TCP_ISN",
+    "text": "is not very strong"
+   },
+   "bool_alias": {
+    "LWIP_TCP_ISN_HOOK": {
+     "y": "default",
+     "n": "none"
+    }
+   },
+   "choice": [
+    "LWIP_HOOK_TCP_ISN"
+   ]
+  },
+  {
+   "id": "L1",
+   "group": "bluetooth",
+   "name": "Legacy authentication vendor event (BIAS protection)",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "BTDM_CTRL_LEGACY_AUTH_VENDOR_EVT",
+    "BT_CTRL_BR_EDR_LEGACY_AUTH_VENDOR_EVT"
+   ],
+   "evidence": {
+    "symbol": "BTDM_CTRL_LEGACY_AUTH_VENDOR_EVT",
+    "text": "To protect from BIAS attack during Legacy authentication"
+   }
+  },
+  {
+   "id": "L2",
+   "group": "bluetooth",
+   "name": "Enhanced access address check in CONNECT_IND",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "BTDM_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS",
+    "BT_LE_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS",
+    "BT_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS"
+   ],
+   "evidence": {
+    "symbol": "BT_CTRL_CHECK_CONNECT_IND_ACCESS_ADDRESS",
+    "text": "This improves security"
+   }
+  },
+  {
+   "id": "L3",
+   "group": "bluetooth",
+   "name": "Specification sample keys used (test only)",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A,B",
+   "kind": "bool",
+   "symbols": [
+    "BT_CSIP_SET_MEMBER_TEST_SAMPLE_DATA",
+    "BT_CSIP_SET_COORDINATOR_TEST_SAMPLE_DATA"
+   ],
+   "evidence": {
+    "symbol": "BT_CSIP_SET_MEMBER_TEST_SAMPLE_DATA",
+    "text": "WARNING: This option enables anyone to track and decrypt the SIRK"
+   }
+  },
+  {
+   "id": "L4",
+   "group": "bluetooth",
+   "name": "Pairing that weakens an existing bond rejected",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "BT_NIMBLE_SMP_HARDENED_REPAIRING",
+    "BT_BLE_SMP_HARDENED_REPAIRING"
+   ],
+   "evidence": {
+    "symbol": "BT_NIMBLE_SMP_HARDENED_REPAIRING",
+    "text": "refuse a new pairing that would lower MITM protection"
+   }
+  },
+  {
+   "id": "L4b",
+   "group": "bluetooth",
+   "name": "Encryption required before pairing again with a bonded peer",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "BT_NIMBLE_SMP_REQUIRE_ENC_BEFORE_REPAIR"
+   ],
+   "evidence": {
+    "symbol": "BT_NIMBLE_SMP_REQUIRE_ENC_BEFORE_REPAIR",
+    "text": "Enable for maximum hardening against unauthenticated re-pairing"
+   }
+  },
+  {
+   "id": "L5",
+   "group": "bluetooth",
+   "name": "Predefined debug key pair for pairing",
+   "polarity": "weakening",
+   "tier": 1,
+   "rule": "A,B",
+   "kind": "bool",
+   "symbols": [
+    "BT_NIMBLE_SM_SC_DEBUG_KEYS",
+    "BT_LE_SM_SC_DEBUG_KEYS",
+    "NIMBLE_SM_SC_DEBUG_KEYS"
+   ],
+   "evidence": {
+    "symbol": "BT_NIMBLE_SM_SC_DEBUG_KEYS",
+    "text": "This allows to decrypt air traffic easily and thus should only be used for debugging."
+   }
+  },
+  {
+   "id": "H1",
+   "group": "sidechannel",
+   "name": "DPA protection of crypto peripherals at startup",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "ESP_CRYPTO_DPA_PROTECTION_AT_STARTUP"
+   ],
+   "evidence": {
+    "symbol": "ESP_CRYPTO_DPA_PROTECTION_AT_STARTUP",
+    "text": "helps to make it difficult to perform SCA attacks on the crypto peripherals"
+   }
+  },
+  {
+   "id": "H2a",
+   "group": "sidechannel",
+   "name": "AES pseudo round function",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_AES_USE_PSEUDO_ROUND_FUNC"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_AES_USE_PSEUDO_ROUND_FUNC",
+    "text": "Enables the pseudo round function of the AES peripheral."
+   }
+  },
+  {
+   "id": "H2b",
+   "group": "sidechannel",
+   "name": "XTS-AES pseudo round function for flash encryption",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_FLASH_PSEUDO_ROUND_FUNC"
+   ],
+   "evidence": {
+    "symbol": "SECURE_FLASH_PSEUDO_ROUND_FUNC",
+    "text": "permanently enable the XTS-AES peripheral's pseudo rounds function"
+   },
+   "given": "S1"
+  },
+  {
+   "id": "H3a",
+   "group": "sidechannel",
+   "name": "ECDSA sign masking countermeasure",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_HARDWARE_ECDSA_SIGN_MASKING_CM",
+    "HAL_ECDSA_GEN_SIG_CM"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_HARDWARE_ECDSA_SIGN_MASKING_CM",
+    "text": "making the ECDSA private key vulnerable to side-channel timing attacks"
+   }
+  },
+  {
+   "id": "H3b",
+   "group": "sidechannel",
+   "name": "ECDSA sign pseudo constant time countermeasure",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_HARDWARE_ECDSA_SIGN_CONSTANT_TIME_CM"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_HARDWARE_ECDSA_SIGN_CONSTANT_TIME_CM",
+    "text": "protecting the device only in case of remote timing attack"
+   }
+  },
+  {
+   "id": "H3c",
+   "group": "sidechannel",
+   "name": "ECC constant time point multiplication forced",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "ESP_CRYPTO_FORCE_ECC_CONSTANT_TIME_POINT_MUL"
+   ],
+   "evidence": {
+    "symbol": "ESP_CRYPTO_FORCE_ECC_CONSTANT_TIME_POINT_MUL",
+    "text": "would provide security enhancement"
+   }
+  },
+  {
+   "id": "H3d",
+   "group": "sidechannel",
+   "name": "Constant time prime generation",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "A",
+   "kind": "bool",
+   "symbols": [
+    "MBEDTLS_CONSTANT_TIME_PRIME_GEN"
+   ],
+   "evidence": {
+    "symbol": "MBEDTLS_CONSTANT_TIME_PRIME_GEN",
+    "text": "avoids a timing side channel in prime generation"
+   }
+  },
+  {
+   "id": "I1",
+   "group": "isolation",
+   "name": "Trusted execution environment (ESP-TEE)",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_ENABLE_TEE"
+   ],
+   "evidence": {
+    "symbol": "SECURE_ENABLE_TEE",
+    "text": "This configuration enables the Trusted Execution Environment (TEE) feature."
+   }
+  },
+  {
+   "id": "I2",
+   "group": "isolation",
+   "name": "TEE secure storage mode",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "choice",
+   "levels": {
+    "development": [
+     "SECURE_TEE_SEC_STG_MODE_DEVELOPMENT"
+    ],
+    "release": [
+     "SECURE_TEE_SEC_STG_MODE_RELEASE"
+    ]
+   },
+   "secure_levels": [
+    "release"
+   ],
+   "evidence": {
+    "symbol": "SECURE_TEE_SEC_STG_MODE_DEVELOPMENT",
+    "text": "Secure storage will be encrypted by a constant key embedded in the TEE firmware"
+   },
+   "given": "I1",
+   "choice": [
+    "SECURE_TEE_SEC_STG_MODE"
+   ]
+  },
+  {
+   "id": "I3",
+   "group": "isolation",
+   "name": "TEE flash regions isolated over SPI1",
+   "polarity": "protection",
+   "tier": 1,
+   "rule": "C",
+   "kind": "bool",
+   "symbols": [
+    "SECURE_TEE_EXT_FLASH_MEMPROT_SPI1"
+   ],
+   "evidence": {
+    "symbol": "SECURE_TEE_EXT_FLASH_MEMPROT_SPI1",
+    "text": "restricts access to TEE-reserved regions in external flash"
+   },
+   "given": "I1"
+  },
+  {
+   "id": "T1",
+   "group": "diagnostics",
+   "name": "Panic handler behaviour",
+   "polarity": "protection",
+   "tier": 2,
+   "rule": "T2",
+   "kind": "choice",
+   "levels": {
+    "print_halt": [
+     "ESP_SYSTEM_PANIC_PRINT_HALT",
+     "ESP32_PANIC_PRINT_HALT"
+    ],
+    "print_reboot": [
+     "ESP_SYSTEM_PANIC_PRINT_REBOOT",
+     "ESP32_PANIC_PRINT_REBOOT"
+    ],
+    "silent_reboot": [
+     "ESP_SYSTEM_PANIC_SILENT_REBOOT",
+     "ESP32_PANIC_SILENT_REBOOT"
+    ],
+    "gdbstub": [
+     "ESP_SYSTEM_PANIC_GDBSTUB",
+     "ESP32_PANIC_GDBSTUB",
+     "ESP32S2_PANIC_GDBSTUB"
+    ]
+   },
+   "secure_levels": [
+    "print_halt",
+    "print_reboot",
+    "silent_reboot"
+   ],
+   "evidence": {
+    "symbol": "ESP_SYSTEM_PANIC_GDBSTUB",
+    "text": "Invoke gdbstub on the serial port"
+   },
+   "mirrors": "GDBSTUB",
+   "choice": [
+    "ESP_SYSTEM_PANIC",
+    "ESP32_PANIC"
+   ]
+  },
+  {
+   "id": "T2",
+   "group": "diagnostics",
+   "name": "GDB stub at run time",
+   "polarity": "weakening",
+   "tier": 2,
+   "rule": "T2",
+   "kind": "bool",
+   "symbols": [
+    "ESP_SYSTEM_GDBSTUB_RUNTIME"
+   ],
+   "evidence": {
+    "symbol": "ESP_SYSTEM_GDBSTUB_RUNTIME",
+    "text": "This allows to debug the target device using serial port"
+   },
+   "mirrors": "GDBSTUB"
+  },
+  {
+   "id": "T3",
+   "group": "diagnostics",
+   "name": "Core dump destination",
+   "polarity": "protection",
+   "tier": 2,
+   "rule": "T2",
+   "kind": "choice",
+   "levels": {
+    "none": [
+     "ESP_COREDUMP_ENABLE_TO_NONE",
+     "ESP32_ENABLE_COREDUMP_TO_NONE"
+    ],
+    "flash": [
+     "ESP_COREDUMP_ENABLE_TO_FLASH",
+     "ESP32_ENABLE_COREDUMP_TO_FLASH"
+    ],
+    "uart": [
+     "ESP_COREDUMP_ENABLE_TO_UART",
+     "ESP32_ENABLE_COREDUMP_TO_UART"
+    ]
+   },
+   "secure_levels": [
+    "none"
+   ],
+   "evidence": {
+    "symbol": "ESP_COREDUMP_TO_FLASH_OR_UART",
+    "text": "Select place to store core dump: flash, uart or none"
+   },
+   "mirrors": "DEBUG_COREDUMP",
+   "choice": [
+    "ESP_COREDUMP_TO_FLASH_OR_UART",
+    "ESP32_COREDUMP_TO_FLASH_OR_UART"
+   ]
+  },
+  {
+   "id": "T4",
+   "group": "diagnostics",
+   "name": "Hardware stack guard",
+   "polarity": "protection",
+   "tier": 2,
+   "rule": "T2",
+   "kind": "bool",
+   "symbols": [
+    "ESP_SYSTEM_HW_STACK_GUARD"
+   ],
+   "evidence": {
+    "symbol": "ESP_SYSTEM_HW_STACK_GUARD",
+    "text": "trigger a panic interrupt when Stack Pointer register goes out of allocated stack memory bounds"
+   },
+   "mirrors": "HW_STACK_PROTECTION"
+  },
+  {
+   "id": "T5",
+   "group": "diagnostics",
+   "name": "FreeRTOS stack overflow check",
+   "polarity": "protection",
+   "tier": 2,
+   "rule": "T2",
+   "kind": "choice",
+   "levels": {
+    "none": [
+     "FREERTOS_CHECK_STACKOVERFLOW_NONE"
+    ],
+    "pointer": [
+     "FREERTOS_CHECK_STACKOVERFLOW_PTRVAL"
+    ],
+    "canary": [
+     "FREERTOS_CHECK_STACKOVERFLOW_CANARY"
+    ]
+   },
+   "secure_levels": [
+    "pointer",
+    "canary"
+   ],
+   "evidence": {
+    "symbol": "FREERTOS_CHECK_STACKOVERFLOW",
+    "text": "Enables FreeRTOS to check for stack overflows"
+   },
+   "mirrors": "STACK_SENTINEL",
+   "choice": [
+    "FREERTOS_CHECK_STACKOVERFLOW"
+   ]
+  },
+  {
+   "id": "T6",
+   "group": "diagnostics",
+   "name": "Watchpoint at the end of the task stack",
+   "polarity": "protection",
+   "tier": 2,
+   "rule": "T2",
+   "kind": "bool",
+   "symbols": [
+    "FREERTOS_WATCHPOINT_END_OF_STACK"
+   ],
+   "evidence": {
+    "symbol": "FREERTOS_WATCHPOINT_END_OF_STACK",
+    "text": "as soon as any of the last 32 bytes on the stack of a task are overwritten"
+   },
+   "mirrors": "MPU_STACK_GUARD"
+  },
+  {
+   "id": "T7",
+   "group": "diagnostics",
+   "name": "Application tracing module",
+   "polarity": "weakening",
+   "tier": 2,
+   "rule": "T2",
+   "kind": "bool",
+   "symbols": [
+    "APPTRACE_ENABLE",
+    "ESP32_APPTRACE_ENABLE",
+    "ESP_TRACE_TRANSPORT_APPTRACE"
+   ],
+   "evidence": {
+    "symbol": "APPTRACE_ENABLE",
+    "text": "application tracing module"
+   },
+   "mirrors": "TRACING",
+   "derived_switch": true,
+   "note": "The switch has no prompt in most releases. It follows from the trace destination, so it counts as applicable whenever it exists."
+  },
+  {
+   "id": "T8",
+   "group": "diagnostics",
+   "name": "Static passkey support for pairing",
+   "polarity": "weakening",
+   "tier": 2,
+   "rule": "T2",
+   "kind": "bool",
+   "symbols": [
+    "BT_NIMBLE_STATIC_PASSKEY"
+   ],
+   "evidence": {
+    "symbol": "BT_NIMBLE_STATIC_PASSKEY",
+    "text": "Enable support for user defined static passkey for SMP"
+   },
+   "mirrors": "BT_FIXED_PASSKEY"
+  }
+ ],
+ "rename_exceptions": [
+  [
+   "ESP_SYSTEM_PMP_IDRAM_SPLIT",
+   "ESP_SYSTEM_MEMPROT",
+   "Release 6 merged the PMP split switch (item M3) into the general memory protection switch (item M2)."
+  ],
+  [
+   "SECURE_BOOT_ENABLED",
+   "SECURE_BOOT_V1_ENABLED",
+   "The old switch maps to the version 1 scheme. That scheme can only be selected when the secure boot switch of item B1 is on, so the old name stays an alias of B1."
+  ]
+ ]
+}
