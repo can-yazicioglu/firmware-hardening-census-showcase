@@ -367,3 +367,16 @@ Run as `scripts/gate.sh 4` at commit `99d70ec`.
 - PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
 - PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
 - PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 99d70ec4f320, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-11-30 20:40 GMT release of the showcase repository (rules 7.10 and 7.11): PASS
+
+Released `can-yazicioglu/firmware-hardening-census-showcase` at commit `7797c11`, built by `scripts/make_showcase.sh` from private commit `be54991`.
+
+- PASS no file over 5 MB in any commit. Command: `git ls-tree -r -l` over every commit. Output: none above 5 MB
+- PASS no secret in any commit. Command: the pattern of `scripts/pre-commit.sh` over every file of every commit, plus extra token formats over `git log -p`. Output: only the allowlisted selftest values and the scanner's own pattern
+- PASS no private path in any commit. Command: `git ls-tree -r --name-only` against `.agent`, `paper/`, `data/`, `out/` and the planning documents. Output: none
+- PASS check of the public copy. Command: `python3 -I tools/showcase_sanitise.py --check`. Output: exit 0 on the new copy, exit 1 on the old one
+- PASS licence present. Output: `LICENSE NOTICE`
+- PASS links. Output: the public documents hold no hyperlink, and every markdown link target exists
+- PASS CI on the released commit. Command: `gh run list`. Output: run 46507486351 completed success
+- PASS anonymous view. Command: `curl` without login. Output: the public page shows Public and 1 Commit, its README equals the pushed README byte for byte, the private repository returns 404. The old showcase shows Private in the owner's view
