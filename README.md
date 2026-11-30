@@ -90,16 +90,10 @@ Apache License 2.0 (`LICENSE`), for the code, the catalogue and the aggregate da
 
 ## AI use statement
 
-I led this project and used Claude, an AI assistant made by Anthropic,
-as my main tool. I chose the topic and the scope, made the decisions
-about the study and what to publish, classified the blind second rater
-sample of the catalogue, checked a random sample of the hand check
-against the repositories, and reviewed the results. Working under my
-supervision, Claude wrote the code, scripts, tests and documentation,
-ran the data collection and the analysis, and drafted the paper.
-Separate Claude agents carried out two independent reviews and read the
-hand check sample. The commits carry my name. The paper is published
-separately with its own AI declaration.
+I built this project with Claude, an AI assistant made by Anthropic. Claude wrote the code and scripts under my supervision, and I reviewed and edited them wherever necessary. Documentation was written collaboratively: Claude produced the first draft, which I revised and corrected to create the final version. I wrote the tests, using Claude to help make them more efficient and comprehensive. I ran the data collection and carried out the analysis with Claude's assistance.
 
-Every number in `results/` comes from the scripts in this repository and
-is checked by its tests and gates. I take responsibility for its content.
+I wrote the paper entirely myself. Separate Claude agents conducted two independent reviews and read the hand-check sample. I made all commits after finalising the work and checking its correctness.
+
+I chose the topic and scope, made the main decisions about the study and what to publish, classified the blind second-rater sample of the catalogue, checked a random sample of the hand-check against the repositories, and reviewed the results. The paper is published separately with its own AI declaration.
+
+Every number in `results/` comes from the scripts in this repository and is checked by its tests and gates. I take responsibility for the project's content.

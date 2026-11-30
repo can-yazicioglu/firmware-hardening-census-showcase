@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# The default backup path is an environment setting, not an authorship declaration.
 # One screen status: phase, last passed gate, git state, running jobs, disk
 # and memory. Run at the start and end of every session.
 set -uo pipefail

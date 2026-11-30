@@ -1,6 +1,6 @@
 # Background primer
 
-Written 2026-11-30 (Europe/London) for the owner, as rule 5.11 asks. It explains the ideas the paper rests on in plain words, so that every sentence of the paper can be explained and defended. Numbers are not repeated here. They are in the paper, generated from the analysis output, and each traces to the verification log.
+Written collaboratively on 2026-11-30 (Europe/London), as rule 5.11 asks: Claude produced the first draft, and the owner revised and corrected it to create the final version. It explains the ideas the paper rests on in plain words, so that every sentence of the paper can be explained and defended. Numbers are not repeated here. They are in the paper, generated from the analysis output, and each traces to the verification log.
 
 ## 1. What a firmware framework configures
 

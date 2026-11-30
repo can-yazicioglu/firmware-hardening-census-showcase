@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# The default backup path is an environment setting, not an authorship declaration.
 # Back up the private working data to the branch "data" of the private repository.
 # The branch only ever grows: finished chunks are never rewritten, so no history is rewritten.
 #   enum      enumeration hits (in closed chunks of 200 result pages), leaves and state

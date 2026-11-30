@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Commit message check. The owner's rule: no AI co-author or session lines,
 # and the prose style rule (no em dash, en dash or semicolon).
+# This formatting check does not establish authorship. See the README AI use statement.
 set -uo pipefail
 msg="$(grep -v '^#' "$1")"
 rc=0
