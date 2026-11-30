@@ -92,7 +92,7 @@ Apache License 2.0 (`LICENSE`), for the code, the catalogue and the aggregate da
 
 I built this project with Claude, an AI assistant made by Anthropic. Claude wrote the code and scripts under my supervision, and I reviewed and edited them wherever necessary. Documentation was written collaboratively: Claude produced the first draft, which I revised and corrected to create the final version. I wrote the tests, using Claude to help make them more efficient and comprehensive. I ran the data collection and carried out the analysis with Claude's assistance.
 
-I wrote the paper entirely myself. Separate Claude agents conducted two independent reviews and read the hand-check sample. I made all commits after finalising the work and checking its correctness.
+I wrote the paper entirely myself. A separate Claude agent conducted both independent reviews. A Claude agent read the hand-check sample. I made all commits after finalising the work and checking its correctness.
 
 I chose the topic and scope, made the main decisions about the study and what to publish, classified the blind second-rater sample of the catalogue, checked a random sample of the hand-check against the repositories, and reviewed the results. The paper is published separately with its own AI declaration.
 
