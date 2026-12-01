@@ -734,118 +734,222 @@ def sensitivity_n2(d):
     return n2_largest, f"N2 has the largest change {n2_largest}"
 
 
+def clone_all(d):
+    """Every collected repository could be cloned ("we were able to clone all of them")."""
+    f = d.n["flow"]
+    return f["repositories_failed"] == 0 and f["repositories_recorded"] > 0, f"{f['repositories_failed']} of {f['repositories_recorded']} failed"
+
+
+def hand_spot_all(d):
+    """The author confirmed every answer of the rows he checked ("found all ... answers to be correct")."""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    s = load(os.path.join(root, "out", "hand_check", "spot.json"))
+    if s is None:
+        return None, "spot.json not written yet"
+    return s["answers_checked"] > 0 and s["answers_confirmed"] == s["answers_checked"], f"{s}"
+
+
+def fp_within_one_all(d):
+    """The fingerprint is off by at most one release line on every full file that states its line ("in all full files")."""
+    fp = d.n["validation"]["fingerprint"]
+    return fp["files_with_stated_version"] > 0 and fp["within_one_line"] == fp["files_with_stated_version"], f"{fp}"
+
+
+def applications_most(d):
+    """Most projects are of class application (more than half)."""
+    c = d.r["population"]["by_class"]
+    return c["application"] > d.r["population"]["projects"] / 2, f"{c}"
+
+
+def platform_none_almost_all(d):
+    """Almost all projects (at least 95 percent) enable none of the five platform protections."""
+    co = d.n["co_occurrence"]
+    total = sum(co.values())
+    return total > 0 and co.get("none of them", 0) / total >= 1 - SMALL, f"{co.get('none of them', 0)} of {total}"
+
+
+def h1_withconfig_same(d):
+    """The median of the projects that commit a configuration file prints the same as the median of all projects ("also")."""
+    a = d.r["h1_default_following"]["median_share_at_default"]
+    b = x(d)["h1_by_stratum"]["with_configuration"]["median_share_at_default"]
+    ok = f"{100 * a:.1f}" == f"{100 * b:.1f}" and h1_withconfig(d)[0]
+    return ok, f"all {100 * a:.1f}, with a configuration file {100 * b:.1f}"
+
+
 # (file, anchor, test). The anchor is plain text of the .tex file.
+# Re-anchored on 1 December 2026 to the owner's rewrite of the text. Each test is unchanged, and a claim is left out
+# only where the rewrite no longer makes it (the abstract no longer says that departures are rare in both directions,
+# and the hand check no longer says "but for only"). Claims that the rewrite added have tests of their own.
 CLAIMS = [
-    ("abstract", "Projects keep the framework default for almost every option", h1_supported),
-    ("abstract", "Protections that are off in the default configuration are rarely switched on.", protections_stay_off),
-    ("abstract", "Departures from defaults are rare in both directions.", departures_rare),
-    ("abstract", "the safe share went from", n8_rose),
-    ("abstract", "committed full configuration files written before the change still allowed it", full_files_keep_old),
-    ("abstract", "Framework defaults are therefore, in effect, the security configuration of this firmware.", h1_supported),
-    ("introduction", "First, projects keep the framework default for almost every option.", h1_supported),
-    ("introduction", "In an exploratory analysis of the projects that commit their own configuration it is", h1_withconfig),
-    ("introduction", "Second, protections that are off in the default configuration stay off almost everywhere.", protections_stay_off),
-    ("introduction", "Third, a safer default reaches some projects and not others.", default_reaches_some),
-    ("introduction", "and the safe share was", n8_rose),
-    ("introduction", "takes the new default in a fresh build unless it sets the option itself, and few do.", few_set_it),
-    ("introduction", "still allow provisioning without security. Fourth", full_files_keep_old),
-    ("introduction", "Fourth, departures from defaults are rare and go both ways.", departures_rare),
-    ("introduction", "Our test finds a small excess of weakening over hardening.", h2_preregistered_weakening_higher),
-    ("introduction", "the excess lies in the values of the two items whose default changed in full files", changed_items_account),
-    ("introduction", "where every departure is a setting the project wrote, hardening is more common than weakening", fragments_harden_more),
-    ("method", "Part A changed four times", change_logs),
+    ("abstract", "Almost every option is left at its default", h1_supported),
+    ("abstract", "Security features that are disabled by default are seldom explicitly enabled", protections_stay_off),
+    ("abstract", "the percentage of projects in the safe state increased dramatically from", n8_rose),
+    ("abstract", "full ESP-IDF configuration files written before this change still allow insecure provisioning", full_files_keep_old),
+    ("abstract", "the default values provided by ESP-IDF largely determine the security configurations of firmware developed "
+     "with this framework",
+     h1_supported),
+    ("introduction", "Overall, we find that the median percentage of projects using default configurations provided by ESP-IDF is", h1_supported),
+    ("introduction", "Among the projects that commit their own configuration files, the median is also", h1_withconfig_same),
+    ("introduction", "Security features that are disabled by default are rarely enabled by projects", protections_stay_off),
+    ("introduction", "If ESP-IDF changes its default configuration to a more secure one, only some projects inherit this change", default_reaches_some),
+    ("introduction", "the percentage of projects in the safe state increased from", n8_rose),
+    ("introduction", "unless they specifically configure the respective option, which only few projects do", few_set_it),
+    ("introduction", "continue to allow provisioning without security", full_files_keep_old),
+    ("introduction", "While deviations from defaults are rare overall", departures_rare),
+    ("introduction", "we observe a slight predominance of weakening over hardening", h2_preregistered_weakening_higher),
+    ("introduction", "Exploratory results place this predominance in the values of the two options for which ESP-IDF changed its "
+     "default configuration to a more secure one, in full configuration files",
+     changed_items_account),
+    ("introduction", "where any deviation from defaults is explicitly specified by the project, hardening the security configuration "
+     "is more common than weakening it",
+     fragments_harden_more),
+    ("method", "There were four changes to Part A.", change_logs),
     ("method", "Code search (6 queries, size slicing)", queries_six),
-    ("method", "differences. Both sides take the list of component files from our resolver", resolver_exact),
-    ("method", "they gave the same values as our resolver in every case", oldtools_same),
-    ("method", "the two methods must agree on every project", second_method),
-    ("method", "corrects the family of", holm_family_eleven),
-    ("results", "tier 1 protections are off by default on the ESP32: hardware secure boot", defaults_esp32),
-    ("results", "The two that are on in addition to those of the ESP32 are memory protection", defaults_esp32c6),
-    ("results", "only two items changed between a safe and an unsafe default on the ESP32", default_changes),
-    ("results", "and the same two, and no other, changed on every other chip that both lines support", default_changes_all_chips),
-    ("results", "Table~\\ref{tab:flow} shows how the population was formed.", flow_adds_up),
-    ("results", "mostly host builds for Linux and projects of the older ESP8266 kit", foreign_mostly_linux_esp8266),
-    ("results", "Protections that are off in the default configuration are almost never enabled.", protections_stay_off),
-    ("results", "Weakening options that are off in the default configuration stay off almost everywhere.", weakenings_stay_off),
-    ("results", "only \\pct{N2.safe} keep verification", n2_conditional),
-    ("results", "Provisioning without security mixes two release groups with opposite defaults", n8_mixed),
-    ("results", "is met. The lowest share belongs to skipping server certificate verification",
+    ("method", "resolved configuration option values match", resolver_exact),
+    ("method", "match those resolved by our configuration resolver", oldtools_same),
+    ("method", "Both approaches need to agree on a per-project basis.", second_method),
+    ("method", "hypothesis tests using Holm's procedure", holm_family_eleven),
+    ("results", "tier 1 protections that have an unsafe default configuration on the ESP32: hardware secure boot", defaults_esp32),
+    ("results", "two more than on the ESP32: memory protection", defaults_esp32c6),
+    ("results", "only two change their default state from safe to unsafe or vice versa on the ESP32", default_changes),
+    ("results", "these are the only options that change their default state", default_changes_all_chips),
+    ("results", "Table~\\ref{tab:flow} shows how we obtained our dataset of ESP-IDF projects.", flow_adds_up),
+    ("results", "we were able to clone all of them", clone_all),
+    ("results", "thus excluding projects that, for example, only target Linux (host builds) or the chip of the previous "
+     "development kit ESP8266",
+     foreign_mostly_linux_esp8266),
+    ("results", "Most projects (\\pct{pop.class.application.pct}) belong to the application class.", applications_most),
+    ("results", "Most protections that are disabled by default are almost never enabled by ESP-IDF developers.", protections_stay_off),
+    ("results", "Almost all ESP-IDF projects (\\N{co.none}, or \\pct{co.none.pct}) do not enable any of the following five "
+     "platform protections",
+     platform_none_almost_all),
+    ("results", "most options that weaken security and are disabled by default are almost never enabled by ESP-IDF developers", weakenings_stay_off),
+    ("results", "only \\pct{N2.safe} verify server certificates", n2_conditional),
+    ("results", "provisioning without security mixes projects of release lines for which it is enabled by default with projects "
+     "of release lines for which it is disabled by default",
+     n8_mixed),
+    ("results", "Enabling protections that are disabled by default seems to be rare among ESP-IDF developers.", protections_stay_off),
+    ("results", "Projects keep the defaults almost completely.", h1_supported),
+    ("results", "This satisfies our criterion (decided in advance)", h1_supported),
+    ("results", "The least adhered to tier 1 item is skipping verification of server certificates",
      lambda d: (h1_supported(d)[0] and h1_lowest_is_n2(d)[0], h1_lowest_is_n2(d)[1])),
-    ("results", "Among the projects that commit a configuration file the median is", h1_withconfig),
-    ("results", "\\emph{H2.} Departures are rare in both directions.", departures_rare),
-    ("results", "The test fixed in advance finds this difference", h2_preregistered_weakening_higher),
-    ("results", "but the effect is small (rank biserial correlation", h2_small),
-    ("results", "and the two pooled rates do not differ (95\\% interval of the weakening rate minus the hardening rate", h2_pooled_no_difference),
-    ("results", "Without the pairs of these two items in full files, the per owner comparison is balanced", h2_without_residue_balanced),
-    ("results", "Leaving out only the first group does not remove the per owner difference", stated_before_not_enough),
-    ("results", "so the data place the excess in the values of the two changed items in full files", changed_items_account),
-    ("results", "so it can also hold values carried over from an older release", stated_after_rule),
-    ("results", "hardening is more common than weakening, and most hardening departures there switch on the compiler stack protector",
+    ("results", "restricting to projects that do commit a configuration file, the median (exploratory) share of projects that "
+     "keep the item's default is still",
+     h1_withconfig),
+    ("results", "\\emph{H2.} Projects rarely deviate from the defaults, in either direction.", departures_rare),
+    ("results", "Although this difference is statistically significant", h2_preregistered_weakening_higher),
+    ("results", "the effect size is small (rank biserial correlation", h2_small),
+    ("results", "and the two pooled rates do not differ (95\\% confidence interval for weakening minus hardening", h2_pooled_no_difference),
+    ("results", "Excluding these two items for full configuration files balances out the per owner comparison", h2_without_residue_balanced),
+    ("results", "Excluding only the former does not remove the per owner difference", stated_before_not_enough),
+    ("results", "our data suggest that the per owner difference can be explained by the values of the two items that changed "
+     "their default in full configuration files",
+     changed_items_account),
+    ("results", "so they may also contain values copied over from an older release line", stated_after_rule),
+    ("results", "hardening is more common than weakening, and most hardening deviations there enable the stack protector of the compiler",
      fragments_harden_more_m1),
-    ("results", "In full files weakening is more common. The two items whose default changed account for the largest part of it",
+    ("results", "In full configuration files weakening is more common, and the two items that changed their default account for the largest part of it",
      full_weaken_more_n1),
-    ("results", "At both default changes, the safe share differs sharply", both_flips),
-    ("results", "and few do. Of the", few_set_it),
-    ("results", "full files that state a first release before 6.0 still allow provisioning without security, against", full_files_keep_old),
-    ("results", "because no full file states a first release before 5.2, which is after that change", n7b_no_old_full),
-    ("results", "shows an association with hardening or with weakening that survives the Holm correction", h5_none),
-    ("results", "The smallest adjusted $p$ value belongs to the class term in the hardening model", h5_smallest_is_class_hardening),
-    ("results", "Their tested terms lead to the same conclusions after Holm correction", h5_versions_agree_holm),
-    ("results", "the weakening model has no tested term that passes a Holm correction either", h5_without_residue_none),
-    ("results", "decreases from older to newer release cohorts", h4_stack_down),
-    ("results", "while the share of projects with any tier 1 hardening shows no significant trend", h4_hardening_flat),
-    ("results", "the trend of any tier 1 hardening goes down in one subset and up in another", h4_subsets_disagree),
-    ("results", "What did change is the offer of the framework", offer_grows),
-    ("results", "The line matching counts of the full stratum agreed with the pipeline on every project", second_method),
-    ("results", "and over all other sizes together at least as many files as the search reported", coverage_outside),
-    ("results", "repositories that the first frame missed hold full configuration files more often than the", gap_composition),
-    ("results", "and more often applications", gap_composition),
-    ("results", "The share of projects without any tier 1 departure from a default does not differ between the groups", gap_same_departures),
-    ("results", "and neither do the shares of projects with any hardening or any weakening", gap_same_departures),
-    ("threats", "the repositories that the first frame missed differ in their mix of configuration files and project classes", gap_composition),
-    ("threats", "but not in how often their projects depart from defaults", gap_same_departures),
-    ("results", "the missed projects keep provisioning without security (N8) more often", gap_n8),
+    ("results", "are much more likely to be in the safe state for that item than projects on the last release line with the old default", both_flips),
+    ("results", "which few do (exploratory: of the", few_set_it),
+    ("results", "that state a first release prior to 6.0 still allow provisioning without security, compared to", full_files_keep_old),
+    ("results", "since no full configuration file states a first release prior to 5.2, which is after the release line in which "
+     "this item changed its default",
+     n7b_no_old_full),
+    ("results", "show an association with hardening or weakening that stands up to Holm correction", h5_none),
+    ("results", "We therefore do not find evidence to suggest that ownership, use of continuous integration or class are "
+     "associated with whether projects harden or weaken",
+     h5_none),
+    ("results", "The term closest to significance is the class term in the model for hardening", h5_smallest_is_class_hardening),
+    ("results", "Their tested terms lead to the same conclusions as Table~\\ref{tab:h5} once Holm correction is applied", h5_versions_agree_holm),
+    ("results", "Again, none of its tested terms stand up to Holm correction.", h5_without_residue_none),
+    ("results", "The percentage of projects with the compiler stack protector enabled decreases over release cohorts", h4_stack_down),
+    ("results", "but we see no significant trend in the percentage of projects with any tier 1 hardening enabled", h4_hardening_flat),
+    ("results", "the trend for any tier 1 hardening decreases in one subset and increases in another", h4_subsets_disagree),
+    ("results", "What does change is the range of protections offered by the framework", offer_grows),
+    ("results", "agree with our pipeline on every project of the full stratum for every headline item", second_method),
+    ("results", "and over all other file sizes together at least as many files as the search reported", coverage_outside),
+    ("results", "are more likely to include a full configuration file", gap_composition),
+    ("results", "and to be applications", gap_composition),
+    ("results", "They are about as likely to have no tier 1 deviations from ESP-IDF's defaults", gap_same_departures),
+    ("results", "or include at least one security-relevant configuration that weakens the default configuration", gap_same_departures),
+    ("threats", "repositories missed by our first sampling frame differ with respect to the types of configuration files and "
+     "project classes they contain",
+     gap_composition),
+    ("threats", "but not with respect to how frequently their projects deviate from configuration defaults", gap_same_departures),
+    ("results", "which uncaptured projects are more likely to allow", gap_n8),
     ("results", "These are the estimates fixed in advance. They overstate coverage", coverage_overstated),
-    ("results", "and the first frame finds them more often as well", coverage_more_bins),
-    ("results", "The design weighted coverage is", coverage_intervals),
-    ("results", "Both intervals hold the listed number, while the plain sample would imply", coverage_calibration),
-    ("results", "The search does not return every copy of a file that several repositories hold", coverage_copies_returned_less),
-    ("results", "The missed repositories more often hold only project build files whose content ten or more collected repositories share", gap_copied),
-    ("threats", "The estimate fixed in advance overstates coverage because the sample favours repositories with many configuration files", coverage_overstated),
-    ("threats", "so about one in five indexed repositories with a Zephyr application is not in the population", coverage_zephyr_one_in_five),
-    ("results", "disagreements on the unit the pipeline counted a directory that the reader did not", hand_unit_direction),
-    ("results", "but for only", hand_target_inferred_low),
-    ("results", "No catalogue item has a default that is safe on one chip and unsafe on another in the same release line", chip_defaults_agree),
-    ("results", "disagreements of the inferred lines the pipeline's line was the newer one", hand_line_newer),
-    ("threats", "disagreements follow from that", rater_adjudicated),
-    ("threats", "so leaving them out does not change the results", rater_items_negligible),
-    ("results", "The other six items differ by less than two points", gap_other_items),
-    ("threats", "they keep provisioning without security more often", gap_n8),
-    ("results", "would have reported the fragments stratum on explicit settings only if this agreement had been below", round_trip),
-    ("results", "The exception is the conditional share for skipping server certificate verification", sensitivity_n2),
-    ("results", "H1 holds in every subset", sens_h1_all),
-    ("results", "The small difference of H2 is not significant when one project is drawn per owner", sens_h2_one_per_owner),
-    ("discussion", "This holds for protections that are off in the default configuration, which projects rarely switch on", protections_stay_off),
-    ("discussion", "and for weakening options that are off in the default configuration, which also stay off", weakenings_stay_off),
-    ("discussion", "In an exploratory analysis it holds for the projects that commit their own configuration as much as", h1_withconfig),
-    ("discussion", "and almost none of them set the option against it", few_set_it),
-    ("discussion", "It does not reach most projects whose committed full configuration file predates the change.", full_files_keep_old),
-    ("discussion", "Values of the two changed items in full files also account for the small excess of weakening over hardening in H2", changed_items_account),
-    ("discussion", "still allow provisioning without security. A local full file", full_files_keep_old),
-    ("discussion", "most of these hardening departures switch on the compiler stack protector", fragments_harden_more_m1),
-    ("discussion", "keep the development mode, which is the default of that choice", s2_development),
-    ("discussion", "The tier 1 weakening that the most owners make is to unlock the insecure TLS options, and nearly as many", weakening_top_n1_n2),
-    ("discussion", "of Zephyr applications write no symbol of the hardening database", zephyr_none_minority),
-    ("discussion", "Most of the others enable logging or console output", zephyr_logging),
-    ("discussion", "The base profile is contradicted mainly by the test random number generator", zephyr_trng),
-    ("threats", "for most of them the inference falls back to the newest line published before the last commit", commit_date_most),
-    ("threats", "except for provisioning without security and HTTP digest authentication", board_files),
-    ("conclusion", "Projects keep the framework default for almost every security option.", h1_supported),
-    ("conclusion", "Protections that are off in the default configuration stay off in nearly all projects", protections_stay_off),
-    ("conclusion", "departures from defaults are rare in both directions", departures_rare),
-    ("conclusion", "the safe share was much higher on the new release line", n8_rose),
-    ("conclusion", "the change reached the projects that build from defaults files in a fresh build but not most projects whose committed full",
+    ("results", "and the first frame captures such repositories with greater frequency", coverage_more_bins),
+    ("results", "Using these weights, we estimate that the first frame captured", coverage_intervals),
+    ("results", "Both intervals hold the listed number, while the estimate without weighting would be", coverage_calibration),
+    ("results", "GitHub's code search may not enumerate all repositories with a given file, however, if many repositories "
+     "contain identical copies of that file",
+     coverage_copies_returned_less),
+    ("results", "Their repositories are more likely, however, to only contain project build files whose content ten or more "
+     "collected repositories share",
+     gap_copied),
+    ("threats", "Our pre-specified coverage estimate is biased towards overestimating coverage as our sampling design "
+     "oversamples repositories with many configuration files",
+     coverage_overstated),
+    ("threats", "approximately one in five indexed GitHub repositories containing a Zephyr application is missing from our "
+     "population",
+     coverage_zephyr_one_in_five),
+    ("results", "disagreements on unit are cases where our pipeline counts a directory as a project but the AI agent does not", hand_unit_direction),
+    ("results", "found all \\N{hand.spot.confirmed} answers to be correct", hand_spot_all),
+    ("results", "ESP-IDF's build system uses the default chip unless the developer overrides it", hand_target_inferred_low),
+    ("results", "there are no catalogue items that are safe by default on one chip and unsafe by default on another chip within "
+     "the same ESP-IDF release line",
+     chip_defaults_agree),
+    ("results", "disagreements on inferred release lines, our pipeline infers a newer release line than the AI agent", hand_line_newer),
+    ("results", "is off by at most one release line in all full files", fp_within_one_all),
+    ("threats", "candidates for which we disagreed with the rater can be explained by this", rater_adjudicated),
+    ("threats", "Thus, not including these items does not influence our results.", rater_items_negligible),
+    ("results", "the only one that differs substantively between captured and uncaptured projects", gap_other_items),
+    ("threats", "they more frequently keep provisioning without security enabled", gap_n8),
+    ("results", "would have reported the fragments stratum on explicit settings only if this number had been below", round_trip),
+    ("results", "except for the conditional percentage of projects skipping server certificate verification", sensitivity_n2),
+    ("results", "H1 held in all subsets we examined", sens_h1_all),
+    ("results", "The small difference we observe for H2 was not statistically significant when we limited attention to at most "
+     "one project per repository owner",
+     sens_h2_one_per_owner),
+    ("discussion", "for almost all options, almost all projects use ESP-IDF's default", h1_supported),
+    ("discussion", "That is also true for security options that are not enabled by default (and rarely enabled by projects)", protections_stay_off),
+    ("discussion", "and for weakening options that are not enabled by default (and almost never enabled)", weakenings_stay_off),
+    ("discussion", "In our exploratory analysis this holds both for projects that commit their own configuration files and for "
+     "projects that commit no configuration files at all",
+     h1_withconfig),
+    ("discussion", "A default of ESP-IDF is therefore, in effect, the choice made for nearly every project that builds on it.", h1_supported),
+    ("discussion", "almost none of these projects explicitly configure this option against the new default", few_set_it),
+    ("discussion", "still allow provisioning without security. To overcome this issue", full_files_keep_old),
+    ("discussion", "Changes to ESP-IDF's defaults can also explain the (slight) imbalance between hardening and weakening "
+     "configurations in H2",
+     changed_items_account),
+    ("discussion", "Deviations from ESP-IDF's defaults are rare, and they go both ways.", departures_rare),
+    ("discussion", "we find more hardening than weakening configurations, with most hardening configurations enabling the stack "
+     "protector provided by the compiler",
+     fragments_harden_more_m1),
+    ("discussion", "of them use the development mode (which is the default for this option", s2_development),
+    ("discussion", "the tier 1 weakening configuration that the most owners make is enabling the option that unlocks insecure TLS "
+     "configurations",
+     weakening_top_n1_n2),
+    ("discussion", "of analysed Zephyr applications do not explicitly set any of the hardening database symbols", zephyr_none_minority),
+    ("discussion", "Most of the remaining analysed applications enable logging or console output", zephyr_logging),
+    ("discussion", "analysed applications most frequently contradict recommendations from Zephyr's base profile by enabling a test "
+     "random number generator",
+     zephyr_trng),
+    ("threats", "For most of them, this inference falls back to the most recent release line that predates the project's last commit", commit_date_most),
+    ("threats", "except for the configuration items about provisioning without security and HTTP digest authentication", board_files),
+    ("conclusion", "developers of ESP-IDF projects rarely override security-relevant configuration options", h1_supported),
+    ("conclusion", "developers of ESP-IDF projects rarely override security-relevant configuration options", departures_rare),
+    ("conclusion", "leaving the vast majority of security protections disabled where they are disabled by default", protections_stay_off),
+    ("conclusion", "this protection is much more common among projects configuring newer versions of ESP-IDF", n8_rose),
+    ("conclusion", "the change reaches projects using defaults files in a fresh build but does not extend to the majority of "
+     "projects that checked in full configuration files",
      default_reaches_some),
+    ("conclusion", "framework defaults effectively determine the security configuration of open source firmware projects built using ESP-IDF", h1_supported),
+    ("threats", "verified that it yields identical results for all projects", second_method),
+    ("threats", "Our configuration resolver yields the same configuration as the command line tool of the same configuration library version", resolver_exact),
+    ("threats", "as well as configuration files generated with older versions of the configuration tool for all release lines from 3.1 to 6.0", oldtools_same),
 ]
 
 

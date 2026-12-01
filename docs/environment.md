@@ -4,7 +4,7 @@ Recorded 2026-11-29 (Europe/London). Rule 2.2. All values below were printed by 
 
 ## Where the work runs
 
-The study used an isolated cloud workspace, separate from the owner's computer. The owner ran the data collection and carried out the analysis with Claude's assistance. The session user is root by default, so a dedicated unprivileged user named `census` runs every step that touches downloaded content. Scripts that read downloaded content refuse to run as root. `scripts/as_census.sh` is the only entry point for such steps.
+An isolated cloud workspace that belongs to the assistant session. It is not the owner's computer, and the owner cannot run commands in it. Claude ran the data collection and the analysis here. The session user is root by default, so a dedicated unprivileged user named `census` runs every step that touches downloaded content. Scripts that read downloaded content refuse to run as root. `scripts/as_census.sh` is the only entry point for such steps.
 
 ## Machine
 

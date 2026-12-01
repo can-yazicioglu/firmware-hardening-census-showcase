@@ -90,10 +90,12 @@ Apache License 2.0 (`LICENSE`), for the code, the catalogue and the aggregate da
 
 ## AI use statement
 
-I built this project with Claude, an AI assistant made by Anthropic. Claude wrote the code and scripts under my supervision, and I reviewed and edited them wherever necessary. Documentation was written collaboratively: Claude produced the first draft, which I revised and corrected to create the final version. I wrote the tests, using Claude to help make them more efficient and comprehensive. I ran the data collection and carried out the analysis with Claude's assistance.
+I built this project with Claude (Claude Opus 5.5), an AI assistant made by Anthropic, which I used through the Claude app with its agent tools in a cloud workspace. Claude wrote the code, the scripts, the tests and the documentation under my direction, ran the data collection and the analysis, classified the catalogue candidates and adjudicated the disagreements with the second rater. A separate Claude agent that had not seen the build process carried out both independent reviews, and a Claude agent read the hand check sample.
 
-I wrote the paper entirely myself. A separate Claude agent conducted both independent reviews. A Claude agent read the hand-check sample. I made all commits after finalising the work and checking its correctness.
+I chose the topic and the scope, made the main decisions about the study and about what to publish, classified the blind second rater sample of the catalogue, checked 20 random rows of the hand check against the repositories, and reviewed the results.
 
-I chose the topic and scope, made the main decisions about the study and what to publish, classified the blind second-rater sample of the catalogue, checked a random sample of the hand-check against the repositories, and reviewed the results. The paper is published separately with its own AI declaration.
+Claude wrote the first draft of the paper. I rewrote the abstract and every section in my own words, and Claude then checked my rewrite against the data and the sources and corrected it. The paper is published separately, and its Acknowledgment and a line at the end of every section declare this use of AI.
+
+The commits carry my name as author and committer, as I asked. Claude made most of them in its working sessions.
 
 Every number in `results/` comes from the scripts in this repository and is checked by its tests and gates. I take responsibility for the project's content.

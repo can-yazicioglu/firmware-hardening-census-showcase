@@ -380,3 +380,53 @@ Released `can-yazicioglu/firmware-hardening-census-showcase` at commit `7797c11`
 - PASS links. Output: the public documents hold no hyperlink, and every markdown link target exists
 - PASS CI on the released commit. Command: `gh run list`. Output: run 46507486351 completed success
 - PASS anonymous view. Command: `curl` without login. Output: the public page shows Public and 1 Commit, its README equals the pushed README byte for byte, the private repository returns 404. The old showcase shows Private in the owner's view
+
+## 2026-12-01 00:43 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `75d5245`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 75d524583f7b, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-01 00:50 GMT readback of the rewritten paper: PASS
+
+Run at commit `75d5245`, after `scripts/build_paper.sh out/report`.
+
+- PASS the built paper reads back as the accepted text. Command: every unit of `paper/sections/*.tex` converted to plain text by `tools/rewrite_chunks.py` (numbers from `paper/numbers.tex`, labels from `paper/main.aux`) and compared word for word with `paper/rewrite/accepted-text.txt`, where the two passages that wait for the AI use declaration carry the current wording of the paper. Output: `PASS the built paper reads back as the accepted text: 14724 words, 130 units`
+- PASS citations. Command: count of `\cite` keys per chunk against the original chunks. Output: `52 citations, the same keys in every chunk`
+
+## 2026-12-01 00:53 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `5ae849f`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 5ae849fcffdb, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-01 01:10 GMT readback of the rewritten paper after the rebase: PASS
+
+Run at commit `5ae849f`, after `scripts/check_paper.sh out/report results.json`. The four local commits were rebased onto `cff439d` of the remote (the rewrite in the LaTeX is now `02787ea`, earlier `75d5245`), and the Reliability sentence on the review agents takes that commit's wording.
+
+- PASS the built paper reads back as the accepted text. Command: the same readback as at 00:50. Output: `PASS the built paper reads back as the accepted text: 14733 words, 130 units`
+- PASS pre-commit checks over the rebased commits. Command: secrets pattern and size limit of `scripts/pre-commit.sh` on the 55 changed files, `ruff` on the changed Python files, commit messages without trailers, dashes or semicolons. Output: no hit, `All checks passed!`
+
+## 2026-12-01 01:30 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `728d900`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 728d90038fc8, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-01 01:31 GMT wording of the owner's rewrite against the draft: MEASURED
+
+Run at commit `728d900`. It supports the AI use declaration agreed with the owner on 2026-12-01: the owner rewrote the text in his own words, and some sentences keep the draft's wording.
+
+- MEASURED words of the accepted rewrite in runs of six or more words shared with the same chunk of the draft, and sentences identical to a draft sentence. Command: `python3 -I tools/rewrite_overlap.py paper/rewrite/rewrite-chunks.txt paper/rewrite/accepted-text.txt`. Output: `total: 15164 words, 1927 in shared runs of 6 words (12.7 %), 22 of 534 sentences identical to the draft`
