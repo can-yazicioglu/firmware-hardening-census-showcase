@@ -480,3 +480,64 @@ Run as `scripts/gate.sh 4` at commit `2196b20`.
 - PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
 - PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
 - PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 2196b20d52ce, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-01 03:14 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `253f6e7`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 253f6e7d87b9, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-01 04:43 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `e4853a1`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+- PASS Zephyr file selection selftest: replacement, merge order, negative test. Command: `scripts/as_census.sh python3 -I tools/selftest_zephyr_files.py`. Output: `zephyr file selection selftest: PASS (0 failing)`
+
+## 2026-12-01 04:48 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `30789f4`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+- PASS Zephyr file selection selftest: replacement, merge order, negative test. Command: `scripts/as_census.sh python3 -I tools/selftest_zephyr_files.py`. Output: `zephyr file selection selftest: PASS (0 failing)`
+
+## 2026-12-01 04:48 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `30789f4`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 30789f4a5f59, results.json b0978eec63f82694, numbers.json 33c0907f3b17f780, numbers.tex af57cbb3a0fee1a4, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-01 04:50 GMT re-run of the affected stages from the restored collection (feedback round): PASS
+
+Run in a fresh workspace from the archives of the branch `data` (restored with a script that rebuilds `data/census` from them: 195,111 of 195,111 listed files) and the reference data rebuilt with `scripts/build_reference_data.sh`.
+
+- PASS reference data reproduce the recorded ones. Output: `decision record reproduces the committed one`, `Zephyr reference list reproduces the committed one`, the rebuilt `out/baselines` equal the restored ones byte for byte (`diff -r`), `out/analysis/release_dates.json` equal, the tags of the four upstream repositories equal `reference/upstream`.
+- PASS stage 1 reproduces its inputs of stage 2. Command: `scripts/as_census.sh python3 -I src/tables.py data/census data/upstream out/analysis`. Output: `projects.jsonl` sha256 ed5dd494697c5b18..., `repos.jsonl` sha256 d250b8d02c731ffe..., equal to `stage2.json` inputs, `stage1.json` identical.
+- PASS stage 2 spot check. Command: `EFFECTIVE_LIMIT=1500 EFFECTIVE_SUFFIX=_check /opt/census-venv/bin/python -I src/effective.py ...`. Output: `spot check rows identical 1500 different 0`, inputs equal.
+- PASS stage 2 one line older, run again. Command: `EFFECTIVE_LINE_SHIFT=1 EFFECTIVE_SUFFIX=_shifted /opt/census-venv/bin/python -I src/effective.py ...`. Output: `stage2_shifted.json` identical to the recorded one, inputs equal to `stage2.json`.
+- PASS Zephyr step with the corrected file rule. Command: `scripts/as_census.sh python3 -I src/zephyr_explicit.py data/census out/analysis catalogue/zephyr.json`. Output: the frozen rule's summary and markers equal the earlier `zephyr_results.json` exactly. Selection {"applications_setting_conf_file": 603, "applications_conf_file_unresolved": 363, "applications_whose_files_change": 208, "applications_whose_files_change_resolved": 21, "applications_whose_verdicts_change": 28}. Largest change of any Zephyr share 0.109 points (no rule symbol written), with the frozen rule 25.50 %, corrected 25.61 %.
+- PASS stage 3. Command: `scripts/as_census.sh python3 -I src/estimate.py out/analysis out/catalogue/esp-idf.resolved.json out/baselines/esp-idf results.json`. Output: every key of `results.json` equals the earlier file except `sensitivity`, whose earlier items are unchanged and which adds N8 and N7b (safe share, percent): {"full_stratum_only": {"N8": 12.08, "N7b": 87.73}, "application_class_only": {"N8": 37.52, "N7b": 93.77}, "at_least_ten_commits": {"N8": 42.61, "N7b": 94.31}, "release_line_from_stated_evidence": {"N8": 21.21, "N7b": 97.41}, "previous_release_line_for_strata_without_full_file": {"N8": 24.54, "N7b": 94.46}, "one_project_per_owner": {"N8": 39.8, "N7b": 94.45}}.
+- PASS exploratory validation breakdown. Command: `scripts/as_census.sh python3 -I tools/explore_validation.py ...`. Output: file and tree 19349 projects, kinds omitted 48771, file value with tree not applicable 1863 (top H3a 1496), both apply and differ 7 (tier 1 0), tier 1 pairs without departure 1862, round trip B1 4 of 5, M1 33 of 75 missed by fragments, H1 median bound [0.99879, 0.99900].
+- Files: results.json b0978eec63f82694, zephyr_results.json 991d70dde0088547, explore_validation.json 4edd610813f535b4, numbers.tex af57cbb3a0fee1a4.

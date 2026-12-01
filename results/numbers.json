@@ -1742,6 +1742,32 @@
      0.003317968687042594
     ],
     "ci_method": "owner_bootstrap"
+   },
+   "N7b": {
+    "share": 0.8772891530073899,
+    "projects": 17874,
+    "projects_with_event": 15602,
+    "repositories": 9092,
+    "owners": 7432,
+    "owners_with_event": 6663,
+    "ci": [
+     0.868472695350647,
+     0.8859506249427795
+    ],
+    "ci_method": "owner_bootstrap"
+   },
+   "N8": {
+    "share": 0.12081925191616252,
+    "projects": 15631,
+    "projects_with_event": 1694,
+    "repositories": 8016,
+    "owners": 6637,
+    "owners_with_event": 925,
+    "ci": [
+     0.11299324780702591,
+     0.12853412330150604
+    ],
+    "ci_method": "owner_bootstrap"
    }
   },
   "application_class_only": {
@@ -1820,6 +1846,32 @@
     "ci": [
      0.0025357957929372787,
      0.003852825378999114
+    ],
+    "ci_method": "owner_bootstrap"
+   },
+   "N7b": {
+    "share": 0.9377074005268018,
+    "projects": 43783,
+    "projects_with_event": 41076,
+    "repositories": 24121,
+    "owners": 18862,
+    "owners_with_event": 17904,
+    "ci": [
+     0.9339209198951721,
+     0.9418434500694275
+    ],
+    "ci_method": "owner_bootstrap"
+   },
+   "N8": {
+    "share": 0.37522811646404286,
+    "projects": 41175,
+    "projects_with_event": 15954,
+    "repositories": 22718,
+    "owners": 17905,
+    "owners_with_event": 7451,
+    "ci": [
+     0.3671577274799347,
+     0.38361456990242004
     ],
     "ci_method": "owner_bootstrap"
    }
@@ -1902,6 +1954,32 @@
      0.004419452045112848
     ],
     "ci_method": "owner_bootstrap"
+   },
+   "N7b": {
+    "share": 0.9430913407526783,
+    "projects": 54332,
+    "projects_with_event": 51505,
+    "repositories": 15917,
+    "owners": 12794,
+    "owners_with_event": 12181,
+    "ci": [
+     0.9388844966888428,
+     0.9469553232192993
+    ],
+    "ci_method": "owner_bootstrap"
+   },
+   "N8": {
+    "share": 0.42606063932633814,
+    "projects": 51659,
+    "projects_with_event": 25349,
+    "repositories": 15120,
+    "owners": 12190,
+    "owners_with_event": 5545,
+    "ci": [
+     0.414167582988739,
+     0.43768519163131714
+    ],
+    "ci_method": "owner_bootstrap"
    }
   },
   "release_line_from_stated_evidence": {
@@ -1980,6 +2058,32 @@
     "ci": [
      0.002759263850748539,
      0.004749227315187454
+    ],
+    "ci_method": "owner_bootstrap"
+   },
+   "N7b": {
+    "share": 0.9740500339994307,
+    "projects": 25137,
+    "projects_with_event": 24652,
+    "repositories": 13286,
+    "owners": 10826,
+    "owners_with_event": 10595,
+    "ci": [
+     0.9710139632225037,
+     0.9769281148910522
+    ],
+    "ci_method": "owner_bootstrap"
+   },
+   "N8": {
+    "share": 0.21214417769757815,
+    "projects": 24780,
+    "projects_with_event": 5899,
+    "repositories": 13032,
+    "owners": 10632,
+    "owners_with_event": 2461,
+    "ci": [
+     0.20434196293354034,
+     0.22081786394119263
     ],
     "ci_method": "owner_bootstrap"
    }
@@ -2062,6 +2166,32 @@
      0.0035253234673291445
     ],
     "ci_method": "owner_bootstrap"
+   },
+   "N7b": {
+    "share": 0.9445629297477197,
+    "projects": 75836,
+    "projects_with_event": 71888,
+    "repositories": 25827,
+    "owners": 19614,
+    "owners_with_event": 18730,
+    "ci": [
+     0.9408528804779053,
+     0.9479315876960754
+    ],
+    "ci_method": "owner_bootstrap"
+   },
+   "N8": {
+    "share": 0.24536125209214155,
+    "projects": 72048,
+    "projects_with_event": 20341,
+    "repositories": 24515,
+    "owners": 18729,
+    "owners_with_event": 5203,
+    "ci": [
+     0.23701009154319763,
+     0.25398215651512146
+    ],
+    "ci_method": "owner_bootstrap"
    }
   },
   "one_project_per_owner": {
@@ -2140,6 +2270,32 @@
     "ci": [
      0.0022944200318306684,
      0.003716627834364772
+    ],
+    "ci_method": "owner_bootstrap"
+   },
+   "N7b": {
+    "share": 0.9445068409230141,
+    "projects": 19588,
+    "projects_with_event": 18501,
+    "repositories": 19588,
+    "owners": 19588,
+    "owners_with_event": 18501,
+    "ci": [
+     0.9413716197013855,
+     0.9477264285087585
+    ],
+    "ci_method": "owner_bootstrap"
+   },
+   "N8": {
+    "share": 0.39797184314148554,
+    "projects": 18539,
+    "projects_with_event": 7378,
+    "repositories": 18539,
+    "owners": 18539,
+    "owners_with_event": 7378,
+    "ci": [
+     0.39110034704208374,
+     0.40524226427078247
     ],
     "ci_method": "owner_bootstrap"
    }
@@ -8125,85 +8281,85 @@
     "application": 12307,
     "example_or_test": 17451
    },
-   "with_a_configuration_fragment": 28937,
+   "with_a_configuration_fragment": 28901,
    "with_board_files": 5954
   },
   "summary": {
    "any_base_rule_against": {
-    "share": 0.11737184067445589,
+    "share": 0.11707359855834915,
     "projects": 29758,
-    "projects_with_event": 2744,
+    "projects_with_event": 2739,
     "repositories": 5732,
     "owners": 4257,
-    "owners_with_event": 888,
+    "owners_with_event": 886,
     "ci": [
-     0.10927005857229233,
-     0.1259412318468094
+     0.10889293253421783,
+     0.1257276087999344
     ],
     "ci_method": "owner_bootstrap"
    },
    "any_base_rule_in_line": {
-    "share": 0.08978578588795165,
+    "share": 0.08961132671139896,
     "projects": 29758,
-    "projects_with_event": 2312,
+    "projects_with_event": 2311,
     "repositories": 5732,
     "owners": 4257,
     "owners_with_event": 690,
     "ci": [
-     0.08245043456554413,
-     0.09703630954027176
+     0.08227808773517609,
+     0.09675377607345581
     ],
     "ci_method": "owner_bootstrap"
    },
    "any_strict_only_rule_against": {
-    "share": 0.7029083055546195,
+    "share": 0.7018854763252306,
     "projects": 29758,
-    "projects_with_event": 20701,
+    "projects_with_event": 20679,
     "repositories": 5732,
     "owners": 4257,
-    "owners_with_event": 3382,
+    "owners_with_event": 3379,
     "ci": [
-     0.6903645396232605,
-     0.7155997157096863
+     0.6894081234931946,
+     0.7145272493362427
     ],
     "ci_method": "owner_bootstrap"
    },
    "any_strict_only_rule_in_line": {
-    "share": 0.07176635310303263,
+    "share": 0.0717314612677221,
     "projects": 29758,
-    "projects_with_event": 1734,
+    "projects_with_event": 1733,
     "repositories": 5732,
     "owners": 4257,
     "owners_with_event": 607,
     "ci": [
-     0.06537001579999924,
-     0.07850544154644012
+     0.06530432403087616,
+     0.07847876101732254
     ],
     "ci_method": "owner_bootstrap"
    },
    "any_not_secure_marker_on": {
-    "share": 0.07492035779851361,
+    "share": 0.07462211568240687,
     "projects": 29758,
-    "projects_with_event": 1857,
+    "projects_with_event": 1852,
     "repositories": 5732,
     "owners": 4257,
-    "owners_with_event": 599,
+    "owners_with_event": 597,
     "ci": [
-     0.06807556748390198,
-     0.08214203268289566
+     0.0677521675825119,
+     0.08184443414211273
     ],
     "ci_method": "owner_bootstrap"
    },
    "no_rule_symbol_written_at_all": {
-    "share": 0.2549586406253783,
+    "share": 0.2560512535253883,
     "projects": 29758,
-    "projects_with_event": 8065,
+    "projects_with_event": 8089,
     "repositories": 5732,
     "owners": 4257,
-    "owners_with_event": 1650,
+    "owners_with_event": 1658,
     "ci": [
-     0.2427525818347931,
-     0.26708027720451355
+     0.24392613768577576,
+     0.2683176100254059
     ],
     "ci_method": "owner_bootstrap"
    }
@@ -8211,28 +8367,28 @@
   "summary_application_class": {
    "applications": 12307,
    "any_base_rule_against": {
-    "share": 0.11361034821288783,
+    "share": 0.11347699772199074,
     "projects": 12307,
-    "projects_with_event": 1231,
+    "projects_with_event": 1228,
     "repositories": 4540,
     "owners": 3543,
-    "owners_with_event": 613,
+    "owners_with_event": 611,
     "ci": [
-     0.10375416278839111,
-     0.12353862076997757
+     0.10367927700281143,
+     0.12341126054525375
     ],
     "ci_method": "owner_bootstrap"
    },
    "any_base_rule_in_line": {
-    "share": 0.09801330448303368,
+    "share": 0.09777798008733292,
     "projects": 12307,
-    "projects_with_event": 1001,
+    "projects_with_event": 1000,
     "repositories": 4540,
     "owners": 3543,
     "owners_with_event": 515,
     "ci": [
-     0.08895020931959152,
-     0.1072825938463211
+     0.0885050967335701,
+     0.1068205013871193
     ],
     "ci_method": "owner_bootstrap"
    }
@@ -8358,15 +8514,15 @@
     "ci_method": "clopper_pearson_on_owners"
    },
    "TEST_RANDOM_GENERATOR": {
-    "share": 0.07470679302222562,
+    "share": 0.07440855090611888,
     "projects": 29758,
-    "projects_with_event": 1849,
+    "projects_with_event": 1844,
     "repositories": 5732,
     "owners": 4257,
-    "owners_with_event": 596,
+    "owners_with_event": 594,
     "ci": [
-     0.06785228103399277,
-     0.08189192414283752
+     0.0676012933254242,
+     0.08150317519903183
     ],
     "ci_method": "owner_bootstrap"
    },
@@ -8415,29 +8571,29 @@
     "profile": "strict",
     "recommended": "n",
     "in_line": {
-     "share": 0.010815530518383304,
+     "share": 0.010780638683072765,
      "projects": 29758,
-     "projects_with_event": 195,
+     "projects_with_event": 194,
      "repositories": 5732,
      "owners": 4257,
      "owners_with_event": 112,
      "ci": [
-      0.008406098000705242,
-      0.01342451199889183
+      0.008400682359933853,
+      0.013387402519583702
      ],
      "ci_method": "owner_bootstrap"
     },
     "board_file_in_line": 44,
     "against": {
-     "share": 0.09893892605192899,
+     "share": 0.09824108934571824,
      "projects": 29758,
-     "projects_with_event": 2866,
+     "projects_with_event": 2862,
      "repositories": 5732,
      "owners": 4257,
-     "owners_with_event": 716,
+     "owners_with_event": 713,
      "ci": [
-      0.09044422954320908,
-      0.10783799737691879
+      0.08968645334243774,
+      0.10718479752540588
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -8877,15 +9033,15 @@
     },
     "board_file_in_line": 36,
     "against": {
-     "share": 0.041315765799032414,
+     "share": 0.041054077034203384,
      "projects": 29758,
-     "projects_with_event": 721,
+     "projects_with_event": 719,
      "repositories": 5732,
      "owners": 4257,
-     "owners_with_event": 302,
+     "owners_with_event": 301,
      "ci": [
-      0.03512577712535858,
-      0.047949910163879395
+      0.0348544716835022,
+      0.047726064920425415
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -9005,15 +9161,15 @@
     },
     "board_file_in_line": 40,
     "against": {
-     "share": 0.011322305473455243,
+     "share": 0.011297382733947715,
      "projects": 29758,
-     "projects_with_event": 162,
+     "projects_with_event": 161,
      "repositories": 5732,
      "owners": 4257,
-     "owners_with_event": 95,
+     "owners_with_event": 94,
      "ci": [
-      0.00847712904214859,
-      0.014208744280040264
+      0.008429951965808868,
+      0.014169786125421524
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -9311,15 +9467,15 @@
     "profile": "base",
     "recommended": "y",
     "in_line": {
-     "share": 0.01822249940494964,
+     "share": 0.018048040228396955,
      "projects": 29758,
-     "projects_with_event": 286,
+     "projects_with_event": 285,
      "repositories": 5732,
      "owners": 4257,
      "owners_with_event": 159,
      "ci": [
-      0.014765758998692036,
-      0.021725697442889214
+      0.014628014527261257,
+      0.02150905318558216
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -9357,15 +9513,15 @@
     },
     "board_file_in_line": 1,
     "against": {
-     "share": 0.07097515042104126,
+     "share": 0.07056641749311782,
      "projects": 29758,
-     "projects_with_event": 1441,
+     "projects_with_event": 1437,
      "repositories": 5732,
      "owners": 4257,
-     "owners_with_event": 586,
+     "owners_with_event": 584,
      "ci": [
-      0.06457601487636566,
-      0.07746688276529312
+      0.06433247774839401,
+      0.077077716588974
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -9375,29 +9531,29 @@
     "profile": "strict",
     "recommended": "n",
     "in_line": {
-     "share": 0.04208421587983345,
+     "share": 0.04204932404452291,
      "projects": 29758,
-     "projects_with_event": 973,
+     "projects_with_event": 972,
      "repositories": 5732,
      "owners": 4257,
      "owners_with_event": 367,
      "ci": [
-      0.037010010331869125,
+      0.03699294105172157,
       0.04759673774242401
      ],
      "ci_method": "owner_bootstrap"
     },
     "board_file_in_line": 89,
     "against": {
-     "share": 0.509512227097427,
+     "share": 0.5088992938571386,
      "projects": 29758,
-     "projects_with_event": 11850,
+     "projects_with_event": 11832,
      "repositories": 5732,
      "owners": 4257,
-     "owners_with_event": 2697,
+     "owners_with_event": 2696,
      "ci": [
-      0.4949089288711548,
-      0.5244773626327515
+      0.49429216980934143,
+      0.5238609910011292
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -9773,15 +9929,15 @@
     },
     "board_file_in_line": 44,
     "against": {
-     "share": 0.19983807111022153,
+     "share": 0.19962174173129618,
      "projects": 29758,
-     "projects_with_event": 4891,
+     "projects_with_event": 4888,
      "repositories": 5732,
      "owners": 4257,
-     "owners_with_event": 1348,
+     "owners_with_event": 1347,
      "ci": [
-      0.1883232295513153,
-      0.21109957993030548
+      0.188120037317276,
+      0.21098875999450684
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -9901,15 +10057,15 @@
     },
     "board_file_in_line": 83,
     "against": {
-     "share": 0.12531269001307332,
+     "share": 0.12472418105750227,
      "projects": 29758,
-     "projects_with_event": 2554,
+     "projects_with_event": 2549,
      "repositories": 5732,
      "owners": 4257,
-     "owners_with_event": 881,
+     "owners_with_event": 878,
      "ci": [
-      0.11652033030986786,
-      0.1350625902414322
+      0.1157674640417099,
+      0.13441553711891174
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -10081,15 +10237,15 @@
     "profile": "base",
     "recommended": "y",
     "in_line": {
-     "share": 0.029030036228412527,
+     "share": 0.028855577051859843,
      "projects": 29758,
-     "projects_with_event": 798,
+     "projects_with_event": 797,
      "repositories": 5732,
      "owners": 4257,
      "owners_with_event": 246,
      "ci": [
-      0.024703416973352432,
-      0.033689748495817184
+      0.024517981335520744,
+      0.033534616231918335
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -10191,15 +10347,15 @@
     },
     "board_file_in_line": 35,
     "against": {
-     "share": 0.07488550730064544,
+     "share": 0.0745872651845387,
      "projects": 29758,
-     "projects_with_event": 1851,
+     "projects_with_event": 1846,
      "repositories": 5732,
      "owners": 4257,
-     "owners_with_event": 597,
+     "owners_with_event": 595,
      "ci": [
-      0.06801657378673553,
-      0.08207972347736359
+      0.06779687851667404,
+      0.08167579025030136
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -10415,15 +10571,15 @@
     },
     "board_file_in_line": 1,
     "against": {
-     "share": 0.028762463911571952,
+     "share": 0.028413545558466577,
      "projects": 29758,
-     "projects_with_event": 587,
+     "projects_with_event": 585,
      "repositories": 5732,
      "owners": 4257,
-     "owners_with_event": 254,
+     "owners_with_event": 253,
      "ci": [
-      0.024776192381978035,
-      0.033019520342350006
+      0.02443549782037735,
+      0.032584354281425476
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -10433,29 +10589,29 @@
     "profile": "strict",
     "recommended": "n",
     "in_line": {
-     "share": 0.0036010122926710907,
+     "share": 0.0035661204573605543,
      "projects": 29758,
-     "projects_with_event": 66,
+     "projects_with_event": 65,
      "repositories": 5732,
      "owners": 4257,
-     "owners_with_event": 28,
+     "owners_with_event": 27,
      "ci": [
-      0.0020918231457471848,
-      0.005285070277750492
+      0.002073417417705059,
+      0.005245809443295002
      ],
      "ci_method": "owner_bootstrap"
     },
     "board_file_in_line": 2,
     "against": {
-     "share": 0.0884790853909506,
+     "share": 0.08830462621439791,
      "projects": 29758,
-     "projects_with_event": 1815,
+     "projects_with_event": 1814,
      "repositories": 5732,
      "owners": 4257,
      "owners_with_event": 655,
      "ci": [
-      0.08060455322265625,
-      0.0966147780418396
+      0.08044537156820297,
+      0.09649365395307541
      ],
      "ci_method": "owner_bootstrap"
     },
@@ -10652,6 +10808,416 @@
      "ci_method": "owner_bootstrap"
     },
     "board_file_against": 5
+   }
+  },
+  "selection": {
+   "applications_setting_conf_file": 603,
+   "applications_conf_file_unresolved": 363,
+   "applications_whose_files_change": 208,
+   "applications_whose_files_change_resolved": 21,
+   "applications_whose_verdicts_change": 28
+  },
+  "frozen_rule": {
+   "summary": {
+    "any_base_rule_against": {
+     "share": 0.11737184067445589,
+     "projects": 29758,
+     "projects_with_event": 2744,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 888,
+     "ci": [
+      0.10927005857229233,
+      0.1259412318468094
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "any_base_rule_in_line": {
+     "share": 0.08978578588795165,
+     "projects": 29758,
+     "projects_with_event": 2312,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 690,
+     "ci": [
+      0.08245043456554413,
+      0.09703630954027176
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "any_strict_only_rule_against": {
+     "share": 0.7029083055546195,
+     "projects": 29758,
+     "projects_with_event": 20701,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 3382,
+     "ci": [
+      0.6903645396232605,
+      0.7155997157096863
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "any_strict_only_rule_in_line": {
+     "share": 0.07176635310303263,
+     "projects": 29758,
+     "projects_with_event": 1734,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 607,
+     "ci": [
+      0.06537001579999924,
+      0.07850544154644012
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "any_not_secure_marker_on": {
+     "share": 0.07492035779851361,
+     "projects": 29758,
+     "projects_with_event": 1857,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 599,
+     "ci": [
+      0.06807556748390198,
+      0.08214203268289566
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "no_rule_symbol_written_at_all": {
+     "share": 0.2549586406253783,
+     "projects": 29758,
+     "projects_with_event": 8065,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 1650,
+     "ci": [
+      0.2427525818347931,
+      0.26708027720451355
+     ],
+     "ci_method": "owner_bootstrap"
+    }
+   },
+   "markers": {
+    "FIDO2_UP_ALWAYS": {
+     "share": 0.0,
+     "projects": 29758,
+     "projects_with_event": 0,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 0,
+     "ci": [
+      0.0,
+      0.0008661690455214089
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG_ALLOW_NON_CSPRNG": {
+     "share": 0.00026678659791011495,
+     "projects": 29758,
+     "projects_with_event": 10,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 4,
+     "ci": [
+      0.0002560746962765618,
+      0.002404059828509199
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "PSA_WANT_ALG_MD5": {
+     "share": 0.0,
+     "projects": 29758,
+     "projects_with_event": 0,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 0,
+     "ci": [
+      0.0,
+      0.0008661690455214089
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "SECURE_STORAGE_ITS_TRANSFORM_AEAD_KEY_PROVIDER_DEVICE_ID_HASH": {
+     "share": 8.27203938734664e-05,
+     "projects": 29758,
+     "projects_with_event": 6,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 2,
+     "ci": [
+      5.690177122426195e-05,
+      0.0016960900955060216
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "SECURE_STORAGE_ITS_TRANSFORM_AEAD_KEY_PROVIDER_ENTRY_UID_HASH": {
+     "share": 0.0,
+     "projects": 29758,
+     "projects_with_event": 0,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 0,
+     "ci": [
+      0.0,
+      0.0008661690455214089
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "TEST_RANDOM_GENERATOR": {
+     "share": 0.07470679302222562,
+     "projects": 29758,
+     "projects_with_event": 1849,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 596,
+     "ci": [
+      0.06785228103399277,
+      0.08189192414283752
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "WIFI_NM_WPA_SUPPLICANT_CRYPTO_ENTERPRISE": {
+     "share": 0.00013084438241451498,
+     "projects": 29758,
+     "projects_with_event": 3,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 1,
+     "ci": [
+      5.947317993349251e-06,
+      0.0013081166512228953
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "WIFI_NM_WPA_SUPPLICANT_LEGACY_CRYPTO": {
+     "share": 0.0,
+     "projects": 29758,
+     "projects_with_event": 0,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 0,
+     "ci": [
+      0.0,
+      0.0008661690455214089
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "WIFI_NM_WPA_SUPPLICANT_WEP": {
+     "share": 0.00017445917655268663,
+     "projects": 29758,
+     "projects_with_event": 1,
+     "repositories": 5732,
+     "owners": 4257,
+     "owners_with_event": 1,
+     "ci": [
+      5.947317993349251e-06,
+      0.0013081166512228953
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    }
+   }
+  },
+  "without_unresolved_selection": {
+   "applications": 29395,
+   "summary": {
+    "any_base_rule_against": {
+     "share": 0.11749565577361185,
+     "projects": 29395,
+     "projects_with_event": 2734,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 883,
+     "ci": [
+      0.10955877602100372,
+      0.12608449161052704
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "any_base_rule_in_line": {
+     "share": 0.09058208100261286,
+     "projects": 29395,
+     "projects_with_event": 2306,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 688,
+     "ci": [
+      0.08300787210464478,
+      0.09814979135990143
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "any_strict_only_rule_against": {
+     "share": 0.7048754403141686,
+     "projects": 29395,
+     "projects_with_event": 20498,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 3372,
+     "ci": [
+      0.6919889450073242,
+      0.7170519232749939
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "any_strict_only_rule_in_line": {
+     "share": 0.07225418814710272,
+     "projects": 29395,
+     "projects_with_event": 1726,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 603,
+     "ci": [
+      0.06581328809261322,
+      0.07881086319684982
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "any_not_secure_marker_on": {
+     "share": 0.07475983594426767,
+     "projects": 29395,
+     "projects_with_event": 1849,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 594,
+     "ci": [
+      0.06797494739294052,
+      0.08171045780181885
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "no_rule_symbol_written_at_all": {
+     "share": 0.2528331458502517,
+     "projects": 29395,
+     "projects_with_event": 7909,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 1629,
+     "ci": [
+      0.24106144905090332,
+      0.2654916048049927
+     ],
+     "ci_method": "owner_bootstrap"
+    }
+   },
+   "markers": {
+    "FIDO2_UP_ALWAYS": {
+     "share": 0.0,
+     "projects": 29395,
+     "projects_with_event": 0,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 0,
+     "ci": [
+      0.0,
+      0.000868616516199397
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG_ALLOW_NON_CSPRNG": {
+     "share": 0.0002677676027352091,
+     "projects": 29395,
+     "projects_with_event": 10,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 4,
+     "ci": [
+      0.0002567987452981309,
+      0.0024108507603211146
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "PSA_WANT_ALG_MD5": {
+     "share": 0.0,
+     "projects": 29395,
+     "projects_with_event": 0,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 0,
+     "ci": [
+      0.0,
+      0.000868616516199397
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "SECURE_STORAGE_ITS_TRANSFORM_AEAD_KEY_PROVIDER_DEVICE_ID_HASH": {
+     "share": 8.302456622005069e-05,
+     "projects": 29395,
+     "projects_with_event": 6,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 2,
+     "ci": [
+      5.7062638648635966e-05,
+      0.0017008817459195713
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "SECURE_STORAGE_ITS_TRANSFORM_AEAD_KEY_PROVIDER_ENTRY_UID_HASH": {
+     "share": 0.0,
+     "projects": 29395,
+     "projects_with_event": 0,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 0,
+     "ci": [
+      0.0,
+      0.000868616516199397
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "TEST_RANDOM_GENERATOR": {
+     "share": 0.07454548586587813,
+     "projects": 29395,
+     "projects_with_event": 1841,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 591,
+     "ci": [
+      0.067734494805336,
+      0.08145362883806229
+     ],
+     "ci_method": "owner_bootstrap"
+    },
+    "WIFI_NM_WPA_SUPPLICANT_CRYPTO_ENTERPRISE": {
+     "share": 0.00013132551216949747,
+     "projects": 29395,
+     "projects_with_event": 3,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 1,
+     "ci": [
+      5.964130149555682e-06,
+      0.0013118125164400566
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "WIFI_NM_WPA_SUPPLICANT_LEGACY_CRYPTO": {
+     "share": 0.0,
+     "projects": 29395,
+     "projects_with_event": 0,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 0,
+     "ci": [
+      0.0,
+      0.000868616516199397
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    },
+    "WIFI_NM_WPA_SUPPLICANT_WEP": {
+     "share": 0.0001751006828926633,
+     "projects": 29395,
+     "projects_with_event": 1,
+     "repositories": 5711,
+     "owners": 4245,
+     "owners_with_event": 1,
+     "ci": [
+      5.964130149555682e-06,
+      0.0013118125164400566
+     ],
+     "ci_method": "clopper_pearson_on_owners"
+    }
    }
   }
  },

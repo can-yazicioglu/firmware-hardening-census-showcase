@@ -40,9 +40,11 @@ step stage1 python3 -I src/tables.py data/census data/upstream "$A"
 # sizes of the matching files of the second frame's sample (network, resumable: repositories already done are skipped)
 step sizes python3 -I tools/fetch_sizes.py data/census "$A" 10
 step coverage python3 -I src/coverage.py data/census "$A" data/upstream
-step stage2 python3 -I src/effective.py data/census "$A" data/kconfig-history/esp-idf out/baselines/esp-idf "$CAT" out/catalogue/esp-idf.renames.json
+# stage 2 runs with the framework's own configuration library, which lives in the resolver environment
+# (docs/environment.md). A fresh workspace has it only there (found on 2026-12-01).
+step stage2 "$VENV" -I src/effective.py data/census "$A" data/kconfig-history/esp-idf out/baselines/esp-idf "$CAT" out/catalogue/esp-idf.renames.json
 step stage2_shifted env EFFECTIVE_LINE_SHIFT=1 EFFECTIVE_SUFFIX=_shifted \
-  python3 -I src/effective.py data/census "$A" data/kconfig-history/esp-idf out/baselines/esp-idf "$CAT" out/catalogue/esp-idf.renames.json
+  "$VENV" -I src/effective.py data/census "$A" data/kconfig-history/esp-idf out/baselines/esp-idf "$CAT" out/catalogue/esp-idf.renames.json
 step zephyr python3 -I src/zephyr_explicit.py data/census "$A" catalogue/zephyr.json
 step resolver_selftest env RESOLVER_SELFTEST_SUMMARY="$A/resolver_selftest.json" \
   "$VENV" -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf
@@ -59,6 +61,9 @@ step stage3 python3 -I src/estimate.py "$A" "$CAT" out/baselines/esp-idf "$resul
 step second_method python3 -I tools/second_method_counts.py data/census "$A" "$A/second_method.json"
 step board_files python3 -I tools/explore_board_files.py data/census "$A" "$CAT" "$A/explore_board_files.json"
 step rater_items python3 -I tools/explore_rater_items.py data/census "$A/explore_rater_items.json"
+# exploratory breakdowns of the validation (added 2026-12-01 after a pre-submission review)
+step validation_breakdown python3 -I tools/explore_validation.py "$A/esp_items.jsonl" "$A/$results" catalogue/esp-idf.json \
+  "$A/explore_rater_items.json" "$A/explore_validation.json"
 step frame_gap python3 -I tools/explore_frame_gap.py data/census "$A" data/kconfig-history/esp-idf out/baselines/esp-idf "$CAT" \
   out/catalogue/esp-idf.renames.json "$A/explore_frame_gap.json"
 step report python3 -I src/report.py "$A" "$CAT" out/baselines/esp-idf "$report" "$results"

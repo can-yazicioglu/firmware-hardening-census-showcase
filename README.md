@@ -94,7 +94,7 @@ I built this project with Claude (Claude Opus 5.5), an AI assistant made by Anth
 
 I chose the topic and the scope, made the main decisions about the study and about what to publish, classified the blind second rater sample of the catalogue, checked 20 random rows of the hand check against the repositories, and reviewed the results.
 
-Claude wrote the first draft of the paper. I rewrote the abstract and every section in my own words, and Claude then checked my rewrite against the data and the sources and corrected it. With my approval, Claude later shortened the paper to the journal's recommended length and changed its spelling to American English. I also ran the free check of Paperpal Preflight, an AI language tool, and took no text from it. The paper is published separately, and its Acknowledgment and a line at the end of every section declare this use of AI.
+Claude wrote the first draft of the paper. I rewrote the abstract and every section in my own words, and Claude then checked my rewrite against the data and the sources and corrected it. With my approval, Claude later shortened the paper to the journal's recommended length and changed its spelling to American English. In a later revision, Claude corrected the Zephyr file rule, re-ran the affected analyses, added exploratory checks and revised the paper, and I approved these changes. I also ran the free check of Paperpal Preflight, an AI language tool, and took no text from it. The paper is published separately, and its Acknowledgment and a line at the end of every section declare this use of AI.
 
 The commits carry my name as author and committer, as I asked. Claude made most of them in its working sessions.
 

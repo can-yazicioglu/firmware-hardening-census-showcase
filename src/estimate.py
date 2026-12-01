@@ -641,8 +641,10 @@ def main():
     res["explicit_choices_esp"] = {"projects": len(frag),
                                    "any_tier1_item_set_to_safe": frame.share((r, True, explicit_side(r, True)) for r in frag),
                                    "any_tier1_item_set_to_unsafe": frame.share((r, True, explicit_side(r, False)) for r in frag)}
-    # sensitivity analyses on the headline items
-    head = ("B1", "S1", "M1", "N2", "B6", "N4")
+    # sensitivity analyses on the headline items. N8 and N7b, whose defaults depend on the release line, were added
+    # on 2026-12-01 after the analysis (method part B change log), so that the sensitivity covers every item of Table 3
+    # whose share depends on the inferred release line
+    head = ("B1", "S1", "M1", "N2", "B6", "N4", "N8", "N7b")
     sens = {"full_stratum_only": lambda r: r["stratum"] == "full", "application_class_only": lambda r: r["class"] == "application",
             "at_least_ten_commits": lambda r: (repos[r["repo"]].get("n_commits") or 0) >= 10,
             "release_line_from_stated_evidence": lambda r: r["line_rule"] in EVIDENCE_RULES}

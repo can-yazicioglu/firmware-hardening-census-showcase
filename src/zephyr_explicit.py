@@ -7,6 +7,11 @@ configuration fragments and compares them with the rules of the project's
 hardening database. Effective values are not computed for Zephyr, so every
 number here is a statement about explicit choices only. Writes
 <analysis_dir>/zephyr_results.json and <analysis_dir>/zephyr_apps.jsonl.
+
+The files are selected as Zephyr's build selects them (select_files, a correction
+of 2026-12-01 in the change log of method part B): the files that CONF_FILE names
+replace prj.conf. The rule frozen before the analysis read prj.conf in every case
+(select_files_frozen). Its results are kept under "frozen_rule" for comparison.
 """
 import collections
 import json
@@ -36,14 +41,62 @@ def read_blob(census, sha):
         return f.read()
 
 
-def names_in(value):
+def parts_of(value):
+    """The file names of a CMake list value, with the application directory variables removed."""
     out = []
     for part in re.split(r"[;\s]+", value.replace('"', " ")):
-        name = DIR_VARIABLE.sub("", part.strip())
-        name = name.removeprefix("./")
-        if name and "$" not in name and not name.startswith(("/", "..")):
+        name = DIR_VARIABLE.sub("", part.strip()).removeprefix("./")
+        if name:
             out.append(name)
     return out
+
+
+def names_in(value):
+    """The names of a CMake list value that a stored build file resolves: no variable, no path outside the application."""
+    return [n for n in parts_of(value) if "$" not in n and not n.startswith(("/", ".."))]
+
+
+def select_files_frozen(conf, sets):
+    """The rule frozen before the analysis: prj.conf, then the files that the three build variables name."""
+    used = ["prj.conf"] if "prj.conf" in conf else []
+    for var in BUILD_VARS:
+        used += [n for n in names_in(sets.get(var, "")) if n in conf and n not in used]
+    return used
+
+
+def select_files(conf, sets):
+    """The application's own configuration files in merge order, as Zephyr's build reads them.
+
+    A set CONF_FILE replaces prj.conf: the files it names are the application configuration, and prj.conf
+    is read only when CONF_FILE names it. Without CONF_FILE the application configuration is prj.conf.
+    The files that EXTRA_CONF_FILE and OVERLAY_CONFIG name are merged after it. Checked in the pinned
+    Zephyr 4.5.0: cmake/modules/configuration_files.cmake looks for prj.conf only if CONF_FILE is not
+    defined and merges OVERLAY_CONFIG into EXTRA_CONF_FILE, and cmake/modules/kconfig.cmake merges
+    CONF_FILE before EXTRA_CONF_FILE. Between the two extra variables the frozen rule's order is kept.
+    A later file overrides an earlier one.
+    Returns the files and whether the selection is unresolved: CONF_FILE holds a variable, a path outside
+    the application directory or a name that the repository does not hold, so the stored files cannot show
+    what the build reads."""
+    if "CONF_FILE" in sets:
+        parts = parts_of(sets["CONF_FILE"])
+        used = [n for n in names_in(sets["CONF_FILE"]) if n in conf]
+        unresolved = not parts or len(used) != len(parts)
+    else:
+        used = ["prj.conf"] if "prj.conf" in conf else []
+        unresolved = False
+    for var in ("EXTRA_CONF_FILE", "OVERLAY_CONFIG"):
+        used += [n for n in names_in(sets.get(var, "")) if n in conf and n not in used]
+    return used, unresolved
+
+
+def read_values(census, conf, names):
+    """The values the named files set, merged in order (a later file overrides an earlier one)."""
+    values = {}
+    for name in names:
+        t = read_blob(census, conf[name])
+        if t is not None:
+            values.update(kcfg.parse_text(t)[0])
+    return values
 
 
 def verdict(rule, value):
@@ -87,14 +140,11 @@ def main():
             sets = {}
             for name, value in facts.get(other.get("CMakeLists.txt", ""), {}).get("sets", []):
                 sets.setdefault(name, value)
-            used = ["prj.conf"] if "prj.conf" in conf else []
-            for var in BUILD_VARS:
-                used += [n for n in names_in(sets.get(var, "")) if n in conf and n not in used]
-            values, sysbuild_mcuboot = {}, False
-            for name in used:
-                t = read_blob(census, conf[name])
-                if t is not None:
-                    values.update(kcfg.parse_text(t)[0])
+            used, unresolved = select_files(conf, sets)
+            used_frozen = select_files_frozen(conf, sets)
+            values = read_values(census, conf, used)
+            values_frozen = values if used_frozen == used else read_values(census, conf, used_frozen)
+            sysbuild_mcuboot = False
             if "sysbuild.conf" in conf:
                 t = read_blob(census, conf["sysbuild.conf"])
                 sysbuild_mcuboot = bool(t and SB_MCUBOOT.search(t))
@@ -106,9 +156,12 @@ def main():
                         board_values.update(kcfg.parse_text(t)[0])
             app = {"repo": p["repo"], "owner": p["owner"], "dir": d, "class": p["class"], "n_fragments": len(used), "n_board_files": sum(
                        1 for n in conf if n.startswith("boards/") and n.count("/") == 1),
+                   "conf_file_set": "CONF_FILE" in sets, "conf_file_unresolved": unresolved, "files_differ_from_frozen_rule": used != used_frozen,
                    "rules": {s: verdict(r, values.get(s)) for s, r in rules.items() if s in values},
+                   "rules_frozen": {s: verdict(r, values_frozen.get(s)) for s, r in rules.items() if s in values_frozen},
                    "board_rules": {s: verdict(r, board_values.get(s)) for s, r in rules.items() if s in board_values},
                    "markers_on": sorted(m for m in markers if values.get(m) == "y"),
+                   "markers_on_frozen": sorted(m for m in markers if values_frozen.get(m) == "y"),
                    "context": {k: any(values.get(s) == "y" for s in syms) for k, syms in CONTEXT.items()}}
             app["context"]["mcuboot"] = app["context"]["mcuboot"] or sysbuild_mcuboot
             apps.append(app)
@@ -131,14 +184,35 @@ def main():
                 entry[v] = frame.share((a, True, a["rules"].get(s) == v) for a in apps)
                 entry["board_file_" + v] = sum(1 for a in apps if a["board_rules"].get(s) == v)
             res["rules"][s] = entry
-        res["summary"] = {
-            "any_base_rule_against": frame.share((a, True, any(v == "against" and s in base for s, v in a["rules"].items())) for a in apps),
-            "any_base_rule_in_line": frame.share((a, True, any(v == "in_line" and s in base for s, v in a["rules"].items())) for a in apps),
-            "any_strict_only_rule_against": frame.share((a, True, any(v == "against" and s not in base for s, v in a["rules"].items())) for a in apps),
-            "any_strict_only_rule_in_line": frame.share((a, True, any(v == "in_line" and s not in base for s, v in a["rules"].items())) for a in apps),
-            "any_not_secure_marker_on": frame.share((a, True, bool(a["markers_on"])) for a in apps),
-            "no_rule_symbol_written_at_all": frame.share((a, True, not a["rules"]) for a in apps)}
+
+        def summary(fr, group, key="rules", mkey="markers_on"):
+            return {
+                "any_base_rule_against": fr.share((a, True, any(v == "against" and s in base for s, v in a[key].items())) for a in group),
+                "any_base_rule_in_line": fr.share((a, True, any(v == "in_line" and s in base for s, v in a[key].items())) for a in group),
+                "any_strict_only_rule_against": fr.share((a, True, any(v == "against" and s not in base for s, v in a[key].items())) for a in group),
+                "any_strict_only_rule_in_line": fr.share((a, True, any(v == "in_line" and s not in base for s, v in a[key].items())) for a in group),
+                "any_not_secure_marker_on": fr.share((a, True, bool(a[mkey])) for a in group),
+                "no_rule_symbol_written_at_all": fr.share((a, True, not a[key]) for a in group)}
+        res["summary"] = summary(frame, apps)
         res["markers"] = {m: frame.share((a, True, m in a["markers_on"]) for a in apps) for m in markers}
+        # the correction of 2026-12-01 (method part B change log): which applications it touches, what the frozen
+        # rule gave, and the results without the applications whose selection the stored files cannot show
+        resolved = [a for a in apps if not a["conf_file_unresolved"]]
+        res["selection"] = {
+            "applications_setting_conf_file": sum(1 for a in apps if a["conf_file_set"]),
+            "applications_conf_file_unresolved": len(apps) - len(resolved),
+            "applications_whose_files_change": sum(1 for a in apps if a["files_differ_from_frozen_rule"]),
+            "applications_whose_files_change_resolved": sum(1 for a in resolved if a["files_differ_from_frozen_rule"]),
+            "applications_whose_verdicts_change": sum(1 for a in apps if a["rules"] != a["rules_frozen"] or a["markers_on"] != a["markers_on_frozen"])}
+        res["frozen_rule"] = {"summary": summary(frame, apps, "rules_frozen", "markers_on_frozen"),
+                              "markers": {m: frame.share((a, True, m in a["markers_on_frozen"]) for a in apps) for m in markers}}
+        if resolved:
+            # weights recomputed within the subset, so that every repository again counts once
+            per = collections.Counter(a["repo"] for a in resolved)
+            sub = [{**a, "w": 1.0 / per[a["repo"]]} for a in resolved]
+            fr = Frame(sub)
+            res["without_unresolved_selection"] = {"applications": len(sub), "summary": summary(fr, sub),
+                                                   "markers": {m: fr.share((a, True, m in a["markers_on"]) for a in sub) for m in markers}}
         res["context"] = {k: frame.share((a, True, a["context"][k]) for a in apps) for k in CONTEXT}
         applications = [a for a in apps if a["class"] == "application"]
         if applications:

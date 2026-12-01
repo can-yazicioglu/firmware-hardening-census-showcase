@@ -29,6 +29,8 @@ jobs:
         run: python3 -I tools/selftest_stats.py
       - name: Clone retry rule
         run: python3 -I tools/selftest_retry_rule.py
+      - name: Zephyr file selection with planted applications
+        run: python3 -I tools/selftest_zephyr_files.py
   container:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

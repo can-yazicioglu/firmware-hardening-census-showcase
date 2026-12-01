@@ -267,6 +267,21 @@ def main():
         for sym, rule in (z.get("rules") or {}).items():
             share(f"z.rule.{sym}.against", rule.get("against"), 1)
             share(f"z.rule.{sym}.inline", rule.get("in_line"), 1)
+        # the file rule corrected on 2026-12-01: the applications it touches and the results of the frozen rule
+        for k, val in (z.get("selection") or {}).items():
+            v["z.sel." + k] = num(val)
+            v["z.sel." + k + ".pct"] = pct(val / z["population"]["applications"], 1)
+        frozen = z.get("frozen_rule") or {}
+        for k, e in (frozen.get("summary") or {}).items():
+            share("z.frozen." + k, e)
+        share("z.frozen.marker.TEST_RANDOM_GENERATOR", (frozen.get("markers") or {}).get("TEST_RANDOM_GENERATOR"))
+        wu = z.get("without_unresolved_selection") or {}
+        if wu:
+            v["z.resolved.applications"] = num(wu["applications"])
+            for k, e in (wu.get("summary") or {}).items():
+                share("z.resolved." + k, e)
+            share("z.resolved.marker.TEST_RANDOM_GENERATOR", (wu.get("markers") or {}).get("TEST_RANDOM_GENERATOR"))
+        share("z.marker.TEST_RANDOM_GENERATOR", (z.get("markers") or {}).get("TEST_RANDOM_GENERATOR"))
     args = sys.argv[3:]
 
     def flatten(prefix, val, depth=0):
@@ -372,6 +387,26 @@ def main():
                     v["rater2adj.tiertwo"], v["rater2adj.exclusion"] = num(adj.get("tier2_rule_not_on_sheet", 0)), num(adj.get("exclusion_not_on_sheet", 0))
                     v["rater2adj.explained"] = num(adj.get("tier2_rule_not_on_sheet", 0) + adj.get("exclusion_not_on_sheet", 0))
             continue
+        if name == "xval":
+            # exploratory breakdowns of the validation (tools/explore_validation.py, added 2026-12-01)
+            ft = extra["file_and_tree"]
+            v["xval.ft.projects"], v["xval.ft.fullprojects"] = num(ft["projects"]), num(ft["full_file_projects_evaluated"])
+            v["xval.ft.omits.pairs"] = num(ft["file_omits_item_tree_applies"]["pairs"])
+            tna = ft["file_value_tree_does_not_apply"]
+            v["xval.ft.treena.pairs"], v["xval.ft.treena.top"], v["xval.ft.treena.toppairs"] = num(tna["pairs"]), tna["top_item"], num(tna["top_item_pairs"])
+            differ = ft["both_apply_values_differ"]
+            v["xval.ft.differ.pairs"], v["xval.ft.differ.tier1"] = num(differ["pairs"]), num(differ["tier1_pairs"])
+            ex2 = extra["departure_exclusions"]
+            v["xval.excl.pairs"], v["xval.excl.share"] = num(ex2["tier1_pairs_with_state_without_departure"]), pct(ex2["share_of_departure_pairs"], 2)
+            for iid, c in extra["round_trip_by_item"].items():
+                v[f"xval.rt.{iid}.safe"], v[f"xval.rt.{iid}.missed"] = num(c.get("full_file_safe", 0)), num(c.get("full_safe_fragments_unsafe", 0))
+                v[f"xval.rt.{iid}.unsafe.missed"] = num(c.get("full_unsafe_fragments_safe", 0))
+            for g, c in extra["round_trip_by_own_kconfig"].items():
+                v[f"xval.rt.{g}.agreement"] = pct(c["agreement"], 2)
+            b = extra["catalogue_bound"]
+            v["xval.bound.down"], v["xval.bound.up"] = pct(b["h1_median_one_rank_down"], 2), pct(b["h1_median_one_rank_up"], 2)
+            v["xval.bound.repos"], v["xval.bound.maxchange"] = num(b["repositories_departing"]), pct(b["weighted_share_max_change"], 3)
+            continue
         if name == "cat":
             v["cat.releases"] = num(len(extra["releases_scanned"]))
         if name == "cov":
@@ -420,8 +455,14 @@ def main():
             if e and n["items"].get(iid, {}).get("safe"):
                 devs.setdefault(iid, []).append(abs(e["share"] - n["items"][iid]["safe"]["share"]))
     if devs:
-        v["sens.maxdev"] = f"{100 * max(max(x) for iid, x in devs.items() if iid != 'N2'):.1f}"
+        # the items whose default does not depend on the release line (N2 is reported apart, as its base is small)
+        v["sens.maxdev"] = f"{100 * max(max(x) for iid, x in devs.items() if iid not in ('N2', 'N8', 'N7b')):.1f}"
         v["sens.maxdev.N2"] = f"{100 * max(devs.get('N2', [0])):.1f}"
+    for name_s, d in sens.items():
+        # N8 and N7b, whose defaults depend on the release line, are given per subset (added 2026-12-01)
+        for iid in ("N8", "N7b"):
+            if (d or {}).get(iid):
+                v[f"sens.{name_s}.{iid}"] = pct(d[iid]["share"], 1)
     ex = n.get("explicit_choices_esp") or {}
     if ex.get("projects"):
         v["exp.esp.projects"] = num(ex["projects"])

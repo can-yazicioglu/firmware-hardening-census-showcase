@@ -43,6 +43,7 @@ class Data:
         self.rater = load(os.path.join(root, "out", "second_rater", "agreement.json"))
         self.rater_items = load(os.path.join(adir, "explore_rater_items.json"))
         self.stage2 = load(os.path.join(adir, "stage2.json"))
+        self.xval = load(os.path.join(adir, "explore_validation.json"))
         self.adir = adir
 
     def holm(self, key):
@@ -730,8 +731,8 @@ def sensitivity_n2(d):
         for iid, e in v.items():
             if e:
                 devs.setdefault(iid, []).append(abs(e["share"] - main[iid]["safe"]["share"]))
-    n2_largest = max(devs.get("N2", [0])) >= max(max(v) for i, v in devs.items() if i != "N2")
-    return n2_largest, f"N2 has the largest change {n2_largest}"
+    n2_largest = max(devs.get("N2", [0])) >= max(max(v) for i, v in devs.items() if i not in ("N2", "N8", "N7b"))
+    return n2_largest, f"N2 has the largest change of the items whose default does not depend on the release line {n2_largest}"
 
 
 def clone_all(d):
@@ -776,24 +777,123 @@ def h1_withconfig_same(d):
     return ok, f"all {100 * a:.1f}, with a configuration file {100 * b:.1f}"
 
 
+def catalogue_items():
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    with open(os.path.join(root, "catalogue", "esp-idf.json")) as f:
+        return {it["id"]: it for it in json.load(f)["items"]}
+
+
+def sensitivity_changes(d):
+    main = d.r["items"]
+    devs = {}
+    for _name, v in d.r["sensitivity"].items():
+        for iid, e in v.items():
+            if e:
+                devs.setdefault(iid, []).append(abs(e["share"] - main[iid]["safe"]["share"]))
+    return devs
+
+
+def sens_others_small(d):
+    """The headline items whose default does not depend on the release line move by at most one percentage point."""
+    devs = sensitivity_changes(d)
+    worst = max(max(devs[i]) for i in ("B1", "S1", "M1", "B6", "N4"))
+    return worst <= 0.01, f"largest change {100 * worst:.2f} points"
+
+
+def sens_flips_depend(d):
+    """N8, whose default depends on the release line, moves by at least five percentage points in some subset."""
+    devs = sensitivity_changes(d)
+    return max(devs["N8"]) >= 0.05 and "N7b" in devs, f"largest change of N8 {100 * max(devs['N8']):.1f} points"
+
+
+def h1_value_is_state(d):
+    """No H1 item shows two observed values of the same safety where its default can have that safety, so keeping
+    the default state is keeping the default value. The stack protector has three safe levels, but its default is
+    unsafe for every project."""
+    cat = catalogue_items()
+    bad = []
+    for iid in d.r["h1_default_following"]["item_ids"]:
+        it = cat[iid]
+        if it["kind"] != "choice":
+            continue
+        states = d.item(iid).get("states") or {}
+        secure = set(it.get("secure_levels", []))
+        dsafe = d.item(iid)["default_safe"]["share"]
+        if (len([s for s in states if s in secure]) > 1 and dsafe > 0) or (len([s for s in states if s not in secure]) > 1 and dsafe < 1):
+            bad.append(iid)
+    return not bad, f"items where a value change could keep the state: {bad}"
+
+
+def h3_p_at_floor(d):
+    h3 = d.r["h3_default_changes"]
+    ok = all(h3[i]["all_strata"]["p"] == h3[i]["all_strata"]["p_floor"] for i in ("N8", "N7b"))
+    return ok, f"raw p {[h3[i]['all_strata']['p'] for i in ('N8', 'N7b')]}"
+
+
+def h3_cohort_sizes(d):
+    h3 = d.r["h3_default_changes"]
+    n8 = min(h3["N8"]["all_strata"][k]["projects"] for k in ("before", "after"))
+    n7 = max(h3["N7b"]["all_strata"][k]["projects"] for k in ("before", "after"))
+    return n8 >= 1000 and n7 < 300, f"smallest N8 cohort {n8}, largest N7b cohort {n7}"
+
+
+def bootstrap_floor(d):
+    floor = d.r["h3_default_changes"]["N8"]["all_strata"]["p_floor"]
+    return d.r["bootstrap_resamples"] == 2000 and floor == 1 / 2000, f"resamples {d.r['bootstrap_resamples']}, floor {floor}"
+
+
+def rt_rare_lower(d):
+    """Fragments miss positive full files of rare protections far more often than they disagree overall."""
+    x = d.xval["round_trip_by_item"]
+    overall = 1 - d.r["validation"]["round_trip"]["agreement"]
+    rates = {i: x[i]["full_safe_fragments_unsafe"] / x[i]["full_file_safe"] for i in ("B1", "M1")}
+    return all(r > 10 * overall for r in rates.values()), f"missed shares {rates}, overall disagreement {overall:.4f}"
+
+
+def rt_own_kconfig_same(d):
+    a = d.xval["round_trip_by_own_kconfig"]
+    diff = abs(a["with_own_kconfig"]["agreement"] - a["without_own_kconfig"]["agreement"])
+    return diff < 0.005, f"difference {100 * diff:.2f} points"
+
+
+def file_tree_mostly_omitted(d):
+    ft = d.xval["file_and_tree"]
+    kinds = ("file_omits_item_tree_applies", "file_value_tree_does_not_apply", "both_apply_values_differ")
+    share = ft["file_omits_item_tree_applies"]["pairs"] / sum(ft[k]["pairs"] for k in kinds)
+    return share >= 0.95, f"share of omitted items {share:.3f}"
+
+
+def file_tree_no_tier1_value_difference(d):
+    return d.xval["file_and_tree"]["both_apply_values_differ"]["tier1_pairs"] == 0, "no tier 1 pair with two applicable values"
+
+
+def catalogue_bound(d):
+    """Two more items move a median of item shares by at most one rank, and only one repository departs."""
+    b = d.xval["catalogue_bound"]
+    med = d.r["h1_default_following"]["median_share_at_default"]
+    ok = (b["repositories_departing"] <= 1 and b["h1_median_one_rank_down"] <= med <= b["h1_median_one_rank_up"]
+          and abs(b["h1_median_recomputed"] - med) < 1e-12 and b["h1_items"] == d.r["h1_default_following"]["items"])
+    return ok, f"median {med:.5f} within [{b['h1_median_one_rank_down']:.5f}, {b['h1_median_one_rank_up']:.5f}]"
+
+
 # (file, anchor, test). The anchor is plain text of the .tex file.
 # Re-anchored on 1 December 2026 to the owner's rewrite of the text. Each test is unchanged, and a claim is left out
 # only where the rewrite no longer makes it (the abstract no longer says that departures are rare in both directions,
 # and the hand check no longer says "but for only"). Claims that the rewrite added have tests of their own.
 CLAIMS = [
     ("abstract", "Almost every option is left at its default", h1_supported),
-    ("abstract", "Security features that are disabled by default are seldom explicitly enabled", protections_stay_off),
-    ("abstract", "the percentage of projects in the safe state increased dramatically from", n8_rose),
-    ("abstract", "full ESP-IDF configuration files written before this change still allow insecure provisioning", full_files_keep_old),
+    ("abstract", "Security features that are disabled by default are seldom enabled", protections_stay_off),
+    ("abstract", "the percentage of projects with stated release evidence in the safe state was", n8_rose),
+    ("abstract", "full configuration files first written before this change still allow insecure provisioning on the new release", full_files_keep_old),
     ("abstract", "the default values provided by ESP-IDF largely determine the security configurations of firmware developed "
      "with this framework",
      h1_supported),
-    ("introduction", "Overall, we find that the median percentage of projects using default configurations provided by ESP-IDF is", h1_supported),
+    ("introduction", "Overall, we find that the median percentage of projects that keep ESP-IDF's default state is", h1_supported),
     ("results", "when we restrict the analysis to projects that do commit a configuration file, the median (exploratory) share of projects that "
      "keep the item's default is still", h1_withconfig_same),
     ("introduction", "Security features that are disabled by default are rarely enabled by projects", protections_stay_off),
     ("introduction", "If ESP-IDF changes its default configuration to a more secure one, only some projects inherit this change", default_reaches_some),
-    ("introduction", "the percentage of projects in the safe state increased from", n8_rose),
+    ("introduction", "the percentage of projects in the safe state was", n8_rose),
     ("introduction", "unless they specifically configure the respective option, which only a few projects do", few_set_it),
     ("introduction", "continue to allow provisioning without security", full_files_keep_old),
     ("introduction", "While deviations from defaults are rare overall", departures_rare),
@@ -805,7 +905,8 @@ CLAIMS = [
     ("method", "resolved configuration option values match", resolver_exact),
     ("method", "match those resolved by our configuration resolver", oldtools_same),
     ("method", "Both approaches need to agree on a per-project basis.", second_method),
-    ("method", "hypothesis tests using Holm's procedure", holm_family_eleven),
+    ("method", "the three tested terms of each H5 model) using Holm's procedure", holm_family_eleven),
+    ("method", "with 2,000 resamples the smallest value it can take is 1/2,000", bootstrap_floor),
     ("results", "tier 1 protections that have an unsafe default configuration on the ESP32: hardware secure boot", defaults_esp32),
     ("results", "two more than on the ESP32: memory protection", defaults_esp32c6),
     ("results", "only two change their default state from safe to unsafe or vice versa on the ESP32", default_changes),
@@ -833,7 +934,15 @@ CLAIMS = [
     ("results", "\\emph{H2.} Projects rarely deviate from the defaults, in either direction.", departures_rare),
     ("results", "Although this difference is statistically significant", h2_preregistered_weakening_higher),
     ("results", "the effect size is small (rank-biserial correlation", h2_small),
-    ("results", "and the two pooled rates do not differ (95\\% confidence interval for weakening minus hardening", h2_pooled_no_difference),
+    ("results", "the difference between the two pooled rates is not statistically distinguishable from zero", h2_pooled_no_difference),
+    ("results", "In our data, no project changes the value of one of these items without changing its state", h1_value_is_state),
+    ("results", "Both adjusted $p$-values are the smallest that our bootstrap can give", h3_p_at_floor),
+    ("results", "The cohorts are large for provisioning", h3_cohort_sizes),
+    ("results", "Agreement is lower for rare protections (exploratory)", rt_rare_lower),
+    ("results", "so for projects that commit only fragments, our shares of such protections may be too low", rt_rare_lower),
+    ("results", "Agreement is about the same with", rt_own_kconfig_same),
+    ("results", "Almost all such pairs are items that the file omits but its release defines", file_tree_mostly_omitted),
+    ("results", "none of them tier 1, both apply with different values", file_tree_no_tier1_value_difference),
     ("results", "Excluding these two items for full configuration files balances out the per-owner comparison", h2_without_residue_balanced),
     ("results", "Excluding only the former does not remove the per-owner difference", stated_before_not_enough),
     ("results", "our data suggest that the per-owner difference can be explained by the values of the two items that changed "
@@ -893,10 +1002,14 @@ CLAIMS = [
     ("results", "disagreements on inferred release lines, our pipeline infers a newer release line than the AI agent", hand_line_newer),
     ("results", "is off by at most one release line in all full files", fp_within_one_all),
     ("threats", "can be explained by this", rater_adjudicated),
-    ("threats", "Thus, not including these items does not influence our results.", rater_items_negligible),
+    ("threats", "keep its default value. Thus, adding them could move the H1 median by at most one rank", rater_items_negligible),
+    ("threats", "Thus, adding them could move the H1 median by at most one rank", catalogue_bound),
     ("results", "the only one that differs substantively between captured and uncaptured projects", gap_other_items),
     ("results", "would have reported the fragments stratum on explicit settings only if this number had been below", round_trip),
-    ("results", "except for the conditional percentage of projects skipping server certificate verification", sensitivity_n2),
+    ("results", "or for N2, skipping server certificate verification, which is based on few projects", sensitivity_n2),
+    ("results", "None of these choices substantively affected the percentage of projects in the safe state for the headline items B1, S1, M1, B6 and N4",
+     sens_others_small),
+    ("results", "The two items whose default depends on the release line do depend on these choices", sens_flips_depend),
     ("results", "H1 held in all subsets we examined", sens_h1_all),
     ("results", "The small difference we observe for H2 was not statistically significant when we limited attention to at most "
      "one project per repository owner",

@@ -56,8 +56,15 @@ SHORT = {"B2": "Signed apps without secure boot", "B2a": "Bootloader verifies ap
          "H3c": "ECC constant time forced", "I1": "Trusted execution environment", "T6": "Stack end watchpoint"}
 
 
+# the paper uses American spelling (IEEE's reference is Merriam-Webster), the catalogue British (2026-12-01)
+AMERICAN = {"randomisation": "randomization", "behaviour": "behavior"}
+
+
 def label(iid, name):
-    return f"{iid}  {SHORT.get(iid, name)}"
+    text = SHORT.get(iid, name)
+    for british, american in AMERICAN.items():
+        text = text.replace(british, american)
+    return f"{iid}  {text}"
 
 
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": AXIS, "axes.labelcolor": INK2, "xtick.color": INK2,
@@ -72,8 +79,13 @@ def pct(x, digits=1):
 def ci(entry, digits=1):
     if not entry:
         return "n/a"
-    mark = " (owners)" if entry.get("ci_method") == "clopper_pearson_on_owners" else ""
-    return f"{pct(entry['share'], digits)} [{pct(entry['ci'][0], digits)}, {pct(entry['ci'][1], digits)}]{mark}"
+    if entry.get("ci_method") == "clopper_pearson_on_owners":
+        # the exact interval of the small count rule describes the share of owners with the event, not the weighted
+        # share of projects, so it is given with its own point estimate and never as the interval of the share (2026-12-01)
+        k, n = entry["owners_with_event"], entry["owners"]
+        return (f"{pct(entry['share'], digits)} (no interval, owners with the event {k} of {n}: "
+                f"{pct(k / n, digits)} [{pct(entry['ci'][0], digits)}, {pct(entry['ci'][1], digits)}])")
+    return f"{pct(entry['share'], digits)} [{pct(entry['ci'][0], digits)}, {pct(entry['ci'][1], digits)}]"
 
 
 def version_key(tag):
@@ -106,7 +118,7 @@ def defaults_matrix(cat, baselines, target):
 def fig_defaults(cat, baselines, out_dir):
     matrix, lines = defaults_matrix(cat, baselines, "esp32")
     items = [it for it in cat["items"] if any(st[1] is not None for st in matrix[it["id"]].values())]
-    fig, ax = plt.subplots(figsize=(7.0, 0.19 * len(items) + 0.9))
+    fig, ax = plt.subplots(figsize=(7.0, 0.17 * len(items) + 0.9))   # rows 0.19 inch high until 2026-12-01, tighter to keep 19 pages
     colour = {True: BLUE, False: ORANGE}
     for y, it in enumerate(items):
         for x, line in enumerate(lines):
@@ -137,21 +149,22 @@ def fig_defaults(cat, baselines, out_dir):
 def fig_safe_share(res, out_dir):
     rows = [(iid, v) for iid, v in res["items"].items() if v["tier"] == 1 and "default_safe" in v and v["safe"]["owners"] >= 100]
     rows.sort(key=lambda kv: (list(GROUPS).index(kv[1]["group"]), kv[0]))
-    fig, ax = plt.subplots(figsize=(7.0, 0.2 * len(rows) + 0.9))
+    fig, ax = plt.subplots(figsize=(7.0, 0.17 * len(rows) + 0.9))   # rows 0.2 inch high until 2026-12-01, tighter to keep 19 pages
     for y, (_iid, v) in enumerate(rows):
         s = v["safe"]
         mostly_safe_default = (v["default_safe"]["share"] or 0) >= 0.5
-        ax.plot([100 * s["ci"][0], 100 * s["ci"][1]], [y, y], color=AXIS, linewidth=1.2, solid_capstyle="round", zorder=1)
+        # the exact interval of the small count rule describes owners, not the weighted share, so no bar is drawn (2026-12-01)
+        owner_level = s.get("ci_method") == "clopper_pearson_on_owners"
+        if not owner_level:
+            ax.plot([100 * s["ci"][0], 100 * s["ci"][1]], [y, y], color=AXIS, linewidth=1.2, solid_capstyle="round", zorder=1)
         ax.plot([100 * s["share"]], [y], marker="o" if mostly_safe_default else "s", markersize=5.2, color=BLUE if mostly_safe_default else ORANGE,
                 markeredgecolor="white", markeredgewidth=0.8, linestyle="none", zorder=2)
-        # the exact interval of the small count rule describes owners, not the weighted share, and is marked (part B 6)
-        owner_level = s.get("ci_method") == "clopper_pearson_on_owners"
         ax.text(103, y, f"{pct(s['share'])}{' †' if owner_level else ''}", va="center", ha="left", fontsize=6.3, color=INK2)
     ax.set_yticks(range(len(rows)), [label(iid, v["name"]) for iid, v in rows], fontsize=6.3)
     ax.set_ylim(len(rows) - 0.5, -0.5)
     ax.set_xlim(-2, 112)
     ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xlabel("Share of applicable projects in the safe state, percent (each repository counts once, 95% interval)")
+    ax.set_xlabel("Share of applicable projects in the safe state, percent (projects weighted by repository, 95% interval)")
     ax.grid(axis="x", color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
     ax.tick_params(axis="y", length=0)
@@ -220,10 +233,12 @@ def fig_natural_experiments(res, out_dir):
         lines = [line for line, e in by.items() if e and e["owners"] >= 5]
         xs = list(range(len(lines)))
         ys = [100 * by[line]["share"] for line in lines]
-        lo = [100 * by[line]["ci"][0] for line in lines]
-        hi = [100 * by[line]["ci"][1] for line in lines]
+        # no error bar where the small count rule gave an interval for the share of owners (2026-12-01)
+        bars = [i for i, line in enumerate(lines) if by[line].get("ci_method") != "clopper_pearson_on_owners"]
+        lo = [100 * by[lines[i]]["ci"][0] for i in bars]
+        hi = [100 * by[lines[i]]["ci"][1] for i in bars]
         colours = [BLUE if cohort_number(line) >= cohort_number(h3[iid]["after_line"]) else ORANGE for line in lines]
-        ax.vlines(xs, lo, hi, color=INK2, linewidth=0.8)
+        ax.vlines(bars, lo, hi, color=INK2, linewidth=0.8)
         ax.scatter(xs, ys, c=colours, s=18, zorder=3, edgecolors="white", linewidths=0.6)
         if h3[iid]["after_line"] in lines:
             ax.axvline(lines.index(h3[iid]["after_line"]) - 0.5, color=INK2, linewidth=0.8, linestyle=(0, (2, 2)))
@@ -249,21 +264,22 @@ def fig_zephyr(zres, out_dir):
     rules = rules[:14]
     if not rules:
         return
-    fig, ax = plt.subplots(figsize=(3.4, 0.24 * len(rules) + 0.8))
+    fig, ax = plt.subplots(figsize=(3.4, 0.27 * len(rules) + 0.9))
     for y, (_s, v) in enumerate(rules):
         a, b = 100 * (v["in_line"] or {}).get("share", 0), 100 * (v["against"] or {}).get("share", 0)
         ax.barh(y - 0.19, a, height=0.34, color=BLUE)
         ax.barh(y + 0.19, b, height=0.34, color=ORANGE)
-        ax.text(a + 0.3, y - 0.19, f"{a:.1f}", va="center", fontsize=5.8, color=INK2)
-        ax.text(b + 0.3, y + 0.19, f"{b:.1f}", va="center", fontsize=5.8, color=INK2)
-    ax.set_yticks(range(len(rules)), [s for s, _v in rules], fontsize=6)
+        ax.text(a + 0.3, y - 0.19, f"{a:.1f}", va="center", fontsize=6.6, color=INK2)
+        ax.text(b + 0.3, y + 0.19, f"{b:.1f}", va="center", fontsize=6.6, color=INK2)
+    ax.set_yticks(range(len(rules)), [s for s, _v in rules], fontsize=7)
     ax.set_ylim(len(rules) - 0.5, -0.5)
-    ax.set_xlabel("Share of applications that write the symbol, percent")
+    ax.set_xlabel("Share of applications that write the symbol, percent", fontsize=7.5)
+    ax.tick_params(axis="x", labelsize=7)
     ax.grid(axis="x", color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
     ax.tick_params(axis="y", length=0)
     handles = [plt.Rectangle((0, 0), 1, 1, facecolor=BLUE), plt.Rectangle((0, 0), 1, 1, facecolor=ORANGE)]
-    ax.legend(handles, ["set in line with the rule", "set against the rule"], frameon=False, fontsize=6.5, loc="lower right")
+    ax.legend(handles, ["set in line with the rule", "set against the rule"], frameon=False, fontsize=7, loc="lower right")
     save(fig, out_dir, "fig_zephyr_rules")
 
 
@@ -444,7 +460,8 @@ def main():
                "items": {iid: {"safe": v["safe"], "default_safe": v.get("default_safe"), "hardening": v.get("departure_hardening"),
                                "weakening": v.get("departure_weakening"), "states": v.get("states"),
                                "repositories_with_any_safe_project": v.get("repositories_with_any_safe_project")} for iid, v in res["items"].items()},
-               "zephyr": {k: zres.get(k) for k in ("population", "summary", "summary_application_class", "context", "markers", "rules")},
+               "zephyr": {k: zres.get(k) for k in ("population", "summary", "summary_application_class", "context", "markers", "rules",
+                                                    "selection", "frozen_rule", "without_unresolved_selection")},
                "defaults": defaults, "default_changes_esp32": changes, "default_changes_all_targets": changes_all,
                "protections_by_line_esp32": protections_by_line, "chip_defaults": chip_defaults,
                "unused_configuration_files_by_group": dict(unused)}
