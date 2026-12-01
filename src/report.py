@@ -282,7 +282,7 @@ def fig_zephyr(zres, out_dir):
         ax.text(b + 0.3, y + 0.19, f"{b:.1f}", va="center", fontsize=7, color=INK2)
     ax.set_yticks(range(len(rules)), [s for s, _v in rules], fontsize=7.5)
     ax.set_ylim(len(rules) - 0.5, -0.5)
-    # the denominator is every analyzed application, not only those that write the symbol (second revision round, 2026-12-01)
+    # the denominator is every analysed application, not only those that write the symbol (second revision round, 2026-12-01)
     ax.set_xlabel("Weighted share of all analyzed applications, percent", fontsize=7.5)
     ax.tick_params(axis="x", labelsize=7)
     ax.grid(axis="x", color=GRID, linewidth=0.6)

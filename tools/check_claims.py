@@ -923,6 +923,17 @@ def selection_esp_small(d):
 
 
 
+def zephyr_figure_top14(d):
+    """Fig. 6 draws the 14 base profile items that the most applications set (src/report.py), which needs at least 14
+    items with a nonzero share, and its shares are of all analysed applications."""
+    rules = d.n["zephyr"]["rules"]
+    set_items = [s for s, v in rules.items()
+                 if v["profile"] == "base" and ((v["in_line"] or {}).get("share", 0) > 0 or (v["against"] or {}).get("share", 0) > 0)]
+    any_rule = next(iter(rules.values()))["in_line"]
+    ok = len(set_items) >= 14 and any_rule["projects"] == d.n["zephyr"]["population"]["applications"]
+    return ok, f"{len(set_items)} base items set, denominator {any_rule['projects']}"
+
+
 # (file, anchor, test). The anchor is plain text of the .tex file.
 # Re-anchored on 1 December 2026 to the owner's rewrite of the text. Each test is unchanged, and a claim is left out
 # only where the rewrite no longer makes it (the abstract no longer says that departures are rare in both directions,
@@ -1100,6 +1111,8 @@ CLAIMS = [
     ("threats", "verified that it yields identical results for all projects", second_method),
     # claims added in the second revision round of 2026-12-01
     ("results", "A broader check also marks", zephyr_broad_consistent),
+    ("results", "Weighted shares of all analyzed Zephyr applications that set a base profile item", zephyr_figure_top14),
+    ("results", "(the 14 items set most often)", zephyr_figure_top14),
     ("threats", "the weight of that one repository among", catalogue_bound_upper),
     ("threats", "This bound covers only these two omissions", catalogue_bound_upper),
     ("results", "projects without one whose build file names unresolved defaults files). None of these choices substantively affected",
