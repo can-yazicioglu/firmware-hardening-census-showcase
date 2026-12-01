@@ -789,7 +789,8 @@ CLAIMS = [
      "with this framework",
      h1_supported),
     ("introduction", "Overall, we find that the median percentage of projects using default configurations provided by ESP-IDF is", h1_supported),
-    ("introduction", "Among the projects that commit their own configuration files, the median is also", h1_withconfig_same),
+    ("results", "when we restrict the analysis to projects that do commit a configuration file, the median (exploratory) share of projects that "
+     "keep the item's default is still", h1_withconfig_same),
     ("introduction", "Security features that are disabled by default are rarely enabled by projects", protections_stay_off),
     ("introduction", "If ESP-IDF changes its default configuration to a more secure one, only some projects inherit this change", default_reaches_some),
     ("introduction", "the percentage of projects in the safe state increased from", n8_rose),
@@ -797,13 +798,9 @@ CLAIMS = [
     ("introduction", "continue to allow provisioning without security", full_files_keep_old),
     ("introduction", "While deviations from defaults are rare overall", departures_rare),
     ("introduction", "we observe a slight predominance of weakening over hardening", h2_preregistered_weakening_higher),
-    ("introduction", "Exploratory results place this predominance in the values of the two options for which ESP-IDF changed its "
-     "default configuration to a more secure one, in full configuration files",
-     changed_items_account),
-    ("introduction", "where any deviation from defaults is explicitly specified by the project, hardening the security configuration "
-     "is more common than weakening it",
-     fragments_harden_more),
-    ("method", "There were four changes to Part A.", change_logs),
+    ("results", "In defaults files, in which every deviation from the defaults is a setting that the project wrote, hardening is more "
+     "common than weakening", fragments_harden_more),
+    ("method", "There were four changes to Part A:", change_logs),
     ("method", "Code search (6 queries, size slicing)", queries_six),
     ("method", "resolved configuration option values match", resolver_exact),
     ("method", "match those resolved by our configuration resolver", oldtools_same),
@@ -825,10 +822,7 @@ CLAIMS = [
      platform_none_almost_all),
     ("results", "most options that weaken security and are disabled by default are almost never enabled by ESP-IDF developers", weakenings_stay_off),
     ("results", "only \\pct{N2.safe} verify server certificates", n2_conditional),
-    ("results", "provisioning without security mixes projects of release lines for which it is enabled by default with projects "
-     "of release lines for which it is disabled by default",
-     n8_mixed),
-    ("results", "Enabling protections that are disabled by default seems to be rare among ESP-IDF developers.", protections_stay_off),
+    ("results", "Provisioning without security mixes release lines with either default", n8_mixed),
     ("results", "Projects keep the defaults almost completely.", h1_supported),
     ("results", "This satisfies our criterion (decided in advance)", h1_supported),
     ("results", "The least adhered-to tier 1 item is skipping verification of server certificates",
@@ -857,9 +851,6 @@ CLAIMS = [
      "this item changed its default",
      n7b_no_old_full),
     ("results", "show an association with hardening or weakening that stands up to Holm correction", h5_none),
-    ("results", "We therefore do not find evidence to suggest that ownership, use of continuous integration or class are "
-     "associated with whether projects harden or weaken",
-     h5_none),
     ("results", "The term closest to significance is the class term in the model for hardening", h5_smallest_is_class_hardening),
     ("results", "Their tested terms lead to the same conclusions as Table~\\ref{tab:h5} once Holm correction is applied", h5_versions_agree_holm),
     ("results", "Again, none of its tested terms stand up to Holm correction.", h5_without_residue_none),
@@ -873,10 +864,9 @@ CLAIMS = [
     ("results", "and to be applications", gap_composition),
     ("results", "They are about as likely to have no tier 1 deviations from ESP-IDF's defaults", gap_same_departures),
     ("results", "or include at least one security-relevant configuration that weakens the default configuration", gap_same_departures),
-    ("threats", "repositories missed by our first sampling frame differ with respect to the types of configuration files and "
-     "project classes they contain",
-     gap_composition),
-    ("threats", "but not with respect to how frequently their projects deviate from configuration defaults", gap_same_departures),
+    ("threats", "Repositories missed by our first sampling frame differ in the types of configuration files and project classes they "
+     "contain", gap_composition),
+    ("threats", "but not in how often their projects deviate from defaults", gap_same_departures),
     ("results", "which uncaptured projects are more likely to allow", gap_n8),
     ("results", "These are the estimates fixed in advance. They overstate coverage", coverage_overstated),
     ("results", "and the first frame captures such repositories with greater frequency", coverage_more_bins),
@@ -888,7 +878,7 @@ CLAIMS = [
     ("results", "Their repositories are more likely, however, to only contain project build files whose content ten or more "
      "collected repositories share",
      gap_copied),
-    ("threats", "Our pre-specified coverage estimate is biased towards overestimating coverage as our sampling design "
+    ("threats", "Our pre-specified coverage estimate is biased toward overestimating coverage as our sampling design "
      "oversamples repositories with many configuration files",
      coverage_overstated),
     ("threats", "approximately one in five indexed GitHub repositories containing a Zephyr application is missing from our "
@@ -897,7 +887,7 @@ CLAIMS = [
     ("results", "disagreements on unit are cases where our pipeline counts a directory as a project but the AI agent does not", hand_unit_direction),
     ("results", "found all \\N{hand.spot.confirmed} answers to be correct", hand_spot_all),
     ("results", "ESP-IDF's build system uses the default chip unless the developer overrides it", hand_target_inferred_low),
-    ("results", "there are no catalogue items that are safe by default on one chip and unsafe by default on another chip within "
+    ("results", "there are no catalog items that are safe by default on one chip and unsafe by default on another chip within "
      "the same ESP-IDF release line",
      chip_defaults_agree),
     ("results", "disagreements on inferred release lines, our pipeline infers a newer release line than the AI agent", hand_line_newer),
@@ -905,7 +895,6 @@ CLAIMS = [
     ("threats", "can be explained by this", rater_adjudicated),
     ("threats", "Thus, not including these items does not influence our results.", rater_items_negligible),
     ("results", "the only one that differs substantively between captured and uncaptured projects", gap_other_items),
-    ("threats", "they more frequently keep provisioning without security enabled", gap_n8),
     ("results", "would have reported the fragments stratum on explicit settings only if this number had been below", round_trip),
     ("results", "except for the conditional percentage of projects skipping server certificate verification", sensitivity_n2),
     ("results", "H1 held in all subsets we examined", sens_h1_all),
@@ -921,9 +910,6 @@ CLAIMS = [
     ("discussion", "A default of ESP-IDF is therefore, in effect, the choice made for nearly every project that builds on it.", h1_supported),
     ("discussion", "almost none of these projects explicitly configure this option against the new default", few_set_it),
     ("discussion", "still allow provisioning without security. To overcome this issue", full_files_keep_old),
-    ("discussion", "Changes to ESP-IDF's defaults can also explain the (slight) imbalance between hardening and weakening "
-     "configurations in H2",
-     changed_items_account),
     ("discussion", "Deviations from ESP-IDF's defaults are rare, and they go both ways.", departures_rare),
     ("discussion", "we find more hardening than weakening configurations, with most hardening configurations enabling the stack "
      "protector provided by the compiler",
@@ -932,9 +918,9 @@ CLAIMS = [
     ("discussion", "the tier 1 weakening configuration that the most owners make is enabling the option that unlocks insecure TLS "
      "configurations",
      weakening_top_n1_n2),
-    ("discussion", "of analysed Zephyr applications do not explicitly set any of the hardening database symbols", zephyr_none_minority),
-    ("discussion", "Most of the remaining analysed applications enable logging or console output", zephyr_logging),
-    ("discussion", "analysed applications most frequently contradict recommendations from Zephyr's base profile by enabling a test "
+    ("discussion", "of analyzed Zephyr applications do not explicitly set any of the hardening database symbols", zephyr_none_minority),
+    ("discussion", "Most of the remaining analyzed applications enable logging or console output", zephyr_logging),
+    ("discussion", "analyzed applications most frequently contradict recommendations from Zephyr's base profile by enabling a test "
      "random number generator",
      zephyr_trng),
     ("threats", "For most of them, this inference falls back to the most recent release line that predates the project's last commit", commit_date_most),
@@ -948,8 +934,6 @@ CLAIMS = [
      default_reaches_some),
     ("conclusion", "framework defaults effectively determine the security configuration of open source firmware projects built using ESP-IDF", h1_supported),
     ("threats", "verified that it yields identical results for all projects", second_method),
-    ("threats", "Our configuration resolver yields the same configuration as the command line tool of the same configuration library version", resolver_exact),
-    ("threats", "as well as configuration files generated with older versions of the configuration tool for all release lines from 3.1 to 6.0", oldtools_same),
 ]
 
 
