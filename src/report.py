@@ -272,24 +272,28 @@ def fig_zephyr(zres, out_dir):
     rules = rules[:14]
     if not rules:
         return
-    fig, ax = plt.subplots(figsize=(3.4, 0.27 * len(rules) + 0.9))
+    # Third revision round (2026-12-01): the long symbol names made the figure about 4.9 inches wide, so the paper
+    # scaled it to about 68 % of its size in one column and its labels printed at about 5 pt. A narrower bar area
+    # (3.4 to 2.4 inches), lower rows (0.27 to 0.2 inches) and a two-line axis title let it print at about 81 %, with
+    # the symbol names at about 6 pt and the same printed height.
+    fig, ax = plt.subplots(figsize=(2.4, 0.2 * len(rules) + 0.9))
     for y, (_s, v) in enumerate(rules):
         a, b = 100 * (v["in_line"] or {}).get("share", 0), 100 * (v["against"] or {}).get("share", 0)
         ax.barh(y - 0.19, a, height=0.34, color=BLUE)
         ax.barh(y + 0.19, b, height=0.34, color=ORANGE)
-        # labels one step larger in the second revision round (2026-12-01)
-        ax.text(a + 0.3, y - 0.19, f"{a:.1f}", va="center", fontsize=7, color=INK2)
-        ax.text(b + 0.3, y + 0.19, f"{b:.1f}", va="center", fontsize=7, color=INK2)
+        # labels one step larger in the second revision round (2026-12-01), 6.5 pt on the lower rows of the third
+        ax.text(a + 0.3, y - 0.19, f"{a:.1f}", va="center", fontsize=6.5, color=INK2)
+        ax.text(b + 0.3, y + 0.19, f"{b:.1f}", va="center", fontsize=6.5, color=INK2)
     ax.set_yticks(range(len(rules)), [s for s, _v in rules], fontsize=7.5)
     ax.set_ylim(len(rules) - 0.5, -0.5)
     # the denominator is every analysed application, not only those that write the symbol (second revision round, 2026-12-01)
-    ax.set_xlabel("Weighted share of all analyzed applications, percent", fontsize=7.5)
-    ax.tick_params(axis="x", labelsize=7)
+    ax.set_xlabel("Weighted share of all analyzed\napplications, percent", fontsize=7.5)
+    ax.tick_params(axis="x", labelsize=6.5)
     ax.grid(axis="x", color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
     ax.tick_params(axis="y", length=0)
     handles = [plt.Rectangle((0, 0), 1, 1, facecolor=BLUE), plt.Rectangle((0, 0), 1, 1, facecolor=ORANGE)]
-    ax.legend(handles, ["set in line with the rule", "set against the rule"], frameon=False, fontsize=7, loc="lower right")
+    ax.legend(handles, ["set in line with the rule", "set against the rule"], frameon=False, fontsize=6.5, loc="lower right")
     save(fig, out_dir, "fig_zephyr_rules")
 
 

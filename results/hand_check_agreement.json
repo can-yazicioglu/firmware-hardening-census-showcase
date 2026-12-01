@@ -1,0 +1,52 @@
+{
+ "unit": {
+  "rated": 150,
+  "agree": 144,
+  "agreement": 0.96,
+  "pipeline_yes_reader_no": 6,
+  "pipeline_no_reader_yes": 0
+ },
+ "class": {
+  "rated": 150,
+  "agree": 140,
+  "agreement": 0.9333333333333333
+ },
+ "target": {
+  "rated": 84,
+  "agree": 57,
+  "agreement": 0.6785714285714286,
+  "read_from_a_file": {
+   "rated": 34,
+   "agree": 34,
+   "agreement": 1.0
+  },
+  "inferred": {
+   "rated": 50,
+   "agree": 23,
+   "agreement": 0.46
+  }
+ },
+ "line": {
+  "rated": 75,
+  "agree": 43,
+  "agreement": 0.5733333333333334,
+  "read_from_a_file": {
+   "rated": 28,
+   "agree": 25,
+   "agreement": 0.8928571428571429,
+   "pipeline_newer": 2,
+   "pipeline_older": 1
+  },
+  "inferred": {
+   "rated": 47,
+   "agree": 18,
+   "agreement": 0.3829787234042553,
+   "pipeline_newer": 24,
+   "pipeline_older": 5
+  }
+ },
+ "sample": {
+  "esp_idf": 100,
+  "zephyr": 50
+ }
+}

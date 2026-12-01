@@ -868,6 +868,43 @@ def file_tree_no_tier1_value_difference(d):
     return d.xval["file_and_tree"]["both_apply_values_differ"]["tier1_pairs"] == 0, "no tier 1 pair with two applicable values"
 
 
+def file_tree_concentrated(d):
+    """Third revision round (2026-12-01): most pairs whose item the release does not apply belong to one catalogue item,
+    which the text names as H3a with the counts of explore_validation.json. Its pairs of the file and tree diagnostic are
+    exactly the pairs that its departures leave out, so its prevalence count minus them is its departure count."""
+    tna = d.xval["file_and_tree"]["file_value_tree_does_not_apply"]
+    top = tna["top_item"]
+    by_item = d.xval["departure_exclusions_by_item"].get(top, {})
+    ok = (top == "H3a" and tna["top_item_pairs"] > tna["pairs"] / 2 and by_item.get("excluded_pairs") == tna["top_item_pairs"]
+          and by_item.get("prevalence_projects", 0) - by_item.get("excluded_pairs", 0) == by_item.get("departure_projects"))
+    return ok, f"{top}: {tna['top_item_pairs']} of {tna['pairs']} pairs, {by_item}"
+
+
+def file_tree_tier1_subset(d):
+    """Third revision round (2026-12-01): the tier 1 pairs that the departures leave out are all among the pairs whose
+    full file holds a value for an item that the release does not apply, so the text can give them as "of them tier 1".
+    Read again from the items of stage 2, with the tiers of the catalogue."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "catalogue", "esp-idf.json")) as f:
+        tier = {it["id"]: it["tier"] for it in json.load(f)["items"]}
+    tna_tier1 = excluded = excluded_outside = 0
+    with open(os.path.join(d.adir, "esp_items.jsonl")) as f:
+        for line in f:
+            r = json.loads(line)
+            if r.get("foreign") or r.get("error") or "items" not in r:
+                continue
+            ftd = r.get("file_and_tree_differ") or {}
+            for i, (_st, safe, _dst, _dsafe, dep) in r["items"].items():
+                tna = ftd.get(i) in ("not_applicable", "absent") and safe is not None
+                tna_tier1 += tna and tier.get(i) == 1
+                if safe is not None and dep is None and tier.get(i) == 1:
+                    excluded += 1
+                    excluded_outside += not tna
+    ex = d.xval["departure_exclusions"]["tier1_pairs_with_state_without_departure"]
+    tna_all = d.xval["file_and_tree"]["file_value_tree_does_not_apply"]["pairs"]
+    ok = excluded_outside == 0 and excluded == tna_tier1 == ex <= tna_all
+    return ok, f"left out {excluded} (outside the diagnostic {excluded_outside}), tier 1 of the diagnostic {tna_tier1}, of {tna_all}"
+
+
 def catalogue_bound(d):
     """Two more items move a median of item shares by at most one rank, and only one repository departs."""
     b = d.xval["catalogue_bound"]
@@ -1004,6 +1041,8 @@ CLAIMS = [
     ("results", "Overall agreement, which common states dominate, is about the same with", rt_own_kconfig_same),
     ("results", "Almost all such pairs are items that the file omits but its release defines", file_tree_mostly_omitted),
     ("results", "none of them tier 1, both apply with different values", file_tree_no_tier1_value_difference),
+    ("results", "Most of them belong to catalog item", file_tree_concentrated),
+    ("results", "of them tier 1, \\pct{xval.excl.share} of the tier 1 pairs) the file holds a value", file_tree_tier1_subset),
     ("results", "Excluding these two items for full configuration files balances out the per-owner comparison", h2_without_residue_balanced),
     ("results", "Excluding only the former does not remove the per-owner difference", stated_before_not_enough),
     ("results", "our data suggest that the per-owner difference can be explained by the values of the two items that changed "

@@ -1,0 +1,23 @@
+{
+ "rated": 80,
+ "agree": 64,
+ "kappa": 0.6000000000000001,
+ "agreement": 0.8,
+ "first_include": {
+  "rated": 40,
+  "agree": 35,
+  "candidates": 124
+ },
+ "first_exclude": {
+  "rated": 40,
+  "agree": 29,
+  "candidates": 445
+ },
+ "weighted_agreement": 0.757688927943761,
+ "adjudication": {
+  "disagreements": 16,
+  "tier2_rule_not_on_sheet": 5,
+  "exclusion_not_on_sheet": 9,
+  "catalogue_missed_rule_a": 2
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "note": "exploratory, not part of the frozen method",
+ "counts": {
+  "projects_evaluated": 83973,
+  "projects_with_other_sdkconfig_files": 6451,
+  "projects_with_a_board_full_file": 4957,
+  "projects_where_a_tier1_item_differs": 1549
+ },
+ "board_full_file_by_pipeline_stratum": {
+  "none": 3445,
+  "full": 597,
+  "fragments": 915
+ },
+ "differences_by_item": {
+  "B1": {
+   "safe_in_board_file_only": 1
+  },
+  "B2": {
+   "safe_in_pipeline_only": 1,
+   "safe_in_board_file_only": 1
+  },
+  "B5": {
+   "safe_in_pipeline_only": 29,
+   "safe_in_board_file_only": 3
+  },
+  "B6": {
+   "safe_in_board_file_only": 8,
+   "safe_in_pipeline_only": 19
+  },
+  "B8a": {
+   "safe_in_board_file_only": 2
+  },
+  "D1": {
+   "safe_in_board_file_only": 2
+  },
+  "M1": {
+   "safe_in_board_file_only": 35,
+   "safe_in_pipeline_only": 7
+  },
+  "M2": {
+   "safe_in_board_file_only": 1
+  },
+  "N1": {
+   "safe_in_pipeline_only": 49,
+   "safe_in_board_file_only": 6
+  },
+  "N10": {
+   "safe_in_pipeline_only": 4
+  },
+  "N4": {
+   "safe_in_board_file_only": 3,
+   "safe_in_pipeline_only": 1
+  },
+  "N7a": {
+   "safe_in_pipeline_only": 14,
+   "safe_in_board_file_only": 2
+  },
+  "N7b": {
+   "safe_in_board_file_only": 46,
+   "safe_in_pipeline_only": 421
+  },
+  "N8": {
+   "safe_in_board_file_only": 14,
+   "safe_in_pipeline_only": 989
+  },
+  "N9": {
+   "safe_in_board_file_only": 3
+  },
+  "S1": {
+   "safe_in_board_file_only": 3
+  },
+  "S2": {
+   "safe_in_board_file_only": 2
+  }
+ },
+ "release_of_board_file_where_N7b_or_N8_differs": {
+  "N7b": {
+   "no_version_in_header": 375,
+   "file_release_newer": 8,
+   "same_line": 45,
+   "file_release_older": 39
+  },
+  "N8": {
+   "file_release_newer": 8,
+   "same_line": 24,
+   "file_release_older": 958,
+   "no_version_in_header": 13
+  }
+ }
+}
