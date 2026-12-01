@@ -932,7 +932,7 @@ CLAIMS = [
     ("conclusion", "the change reaches projects using defaults files in a fresh build but does not extend to the majority of "
      "projects that checked in full configuration files",
      default_reaches_some),
-    ("conclusion", "framework defaults effectively determine the security configuration of open source firmware projects built using ESP-IDF", h1_supported),
+    ("conclusion", "framework defaults effectively determine the security configuration of open-source firmware projects built using ESP-IDF", h1_supported),
     ("threats", "verified that it yields identical results for all projects", second_method),
 ]
 
