@@ -15,10 +15,15 @@ usage: explore_validation.py <esp_items.jsonl> <results.json> <catalogue.json> <
 4. A bound on what the two Bluetooth options that the catalogue left out (Threats) can change: the H1 median moves
    at most one rank, and a weighted share moves at most by the weight of the repositories that set them against the
    default.
+Added in the second revision round of 2026-12-01, so that the published aggregates show each item and not only the
+totals: the pairs left out of the departures per tier 1 item with the item's two denominators, the round trip of
+every tier 1 item in both directions (the eight items above keep their entries), how many of the 45 items of H1 keep
+the default in at least a given share of projects, and the bound as an upper limit rounded up.
 Refuses to run as root.
 """
 import collections
 import json
+import math
 import os
 import statistics
 import sys
@@ -44,8 +49,10 @@ def main():
     kind_items = collections.defaultdict(collections.Counter)
     excluded = collections.Counter()      # tier 1 pairs with a state but without a departure
     excluded_h1 = collections.Counter()
+    excluded_by_item = collections.Counter()
     full_evaluated = 0
-    rt = {i: collections.Counter() for i in KEY_ITEMS}
+    tier1_items = sorted(i for i, t in tier.items() if t == 1)
+    rt = {i: collections.Counter() for i in [*KEY_ITEMS, *(i for i in tier1_items if i not in KEY_ITEMS)]}
     rt_own = {True: collections.Counter(), False: collections.Counter()}
     with open(items_path) as f:
         for line in f:
@@ -57,6 +64,7 @@ def main():
             for i, (_st, safe, _dst, _dsafe, dep) in r["items"].items():
                 if safe is not None and dep is None and tier.get(i) == 1:
                     excluded["pairs"] += 1
+                    excluded_by_item[i] += 1
                     if i in h1_ids:
                         excluded_h1[i] += 1
             for i, tree_state in (r.get("file_and_tree_differ") or {}).items():
@@ -78,14 +86,16 @@ def main():
                 rt_own[own]["compared"] += r.get("round_trip_compared", 0)
                 rt_own[own]["differ"] += len(r.get("round_trip_differ") or {})
                 differ = r.get("round_trip_differ") or {}
-                for i in KEY_ITEMS:
+                for i, counts in rt.items():
+                    if i not in r["items"]:
+                        continue
                     safe = r["items"][i][1]
                     if safe is None:
                         continue
-                    rt[i]["full_file_applies"] += 1
-                    rt[i]["full_file_safe"] += bool(safe)
+                    counts["full_file_applies"] += 1
+                    counts["full_file_safe"] += bool(safe)
                     if i in differ:
-                        rt[i]["full_safe_fragments_unsafe" if safe else "full_unsafe_fragments_safe"] += 1
+                        counts["full_safe_fragments_unsafe" if safe else "full_unsafe_fragments_safe"] += 1
 
     file_tree = {"projects": len(set().union(*kind_projects.values())) if kind_projects else 0, "full_file_projects_evaluated": full_evaluated}
     for kind in ("file_omits_item_tree_applies", "file_value_tree_does_not_apply", "both_apply_values_differ"):
@@ -115,9 +125,22 @@ def main():
              "h1_median_one_rank_up": keep[mid + 1], "repositories_departing": rater["repositories_departing_either"],
              "repositories_writing": rater["repositories_writing_either"],
              "weighted_share_max_change": rater["repositories_departing_either"] / res["population"]["repositories"]}
+    # second revision round: the bound as an upper limit in percentage points, rounded up so that it is never understated
+    bound["weighted_share_max_change_points_rounded_up"] = math.ceil(100 * bound["weighted_share_max_change"] * 1000) / 1000
+    bound["population_repositories"] = res["population"]["repositories"]
+    # pairs left out of the departures per tier 1 item, next to the item's prevalence and departure denominators
+    by_item = {i: {"excluded_pairs": c, "prevalence_projects": res["items"][i]["safe"]["projects"],
+                   "departure_projects": (res["items"][i].get("departure_none") or {}).get("projects"), "in_h1": i in h1_ids}
+               for i, c in sorted(excluded_by_item.items())}
+    # how the 45 item shares of H1 spread: the number of items in which at least a given share of projects keeps the
+    # default, and the items below the lowest threshold with their shares
+    shares = {i: res["items"][i]["departure_none"]["share"] for i in res["h1_default_following"]["item_ids"]}
+    spread = {"items": len(shares), "at_least": {f"{t:.2f}": sum(1 for s in shares.values() if s >= t) for t in (0.90, 0.95, 0.98, 0.99)},
+              "below_0.98": {i: s for i, s in sorted(shares.items(), key=lambda kv: kv[1]) if s < 0.98}}
     out = {"note": "Exploratory, added 2026-12-01 after a pre-submission review. Not part of the frozen method.",
            "file_and_tree": file_tree, "departure_exclusions": exclusions, "round_trip_by_item": round_trip,
-           "round_trip_by_own_kconfig": by_own, "catalogue_bound": bound}
+           "round_trip_by_own_kconfig": by_own, "catalogue_bound": bound,
+           "departure_exclusions_by_item": by_item, "h1_item_spread": spread}
     with open(out_path, "w") as f:
         json.dump(out, f, indent=1)
     print(json.dumps({"file_and_tree_projects": file_tree["projects"], "excluded_pairs": excluded["pairs"],

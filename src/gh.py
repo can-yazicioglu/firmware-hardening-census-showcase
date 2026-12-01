@@ -1,8 +1,13 @@
 """Minimal GitHub REST client with rate-limit handling.
 
-Used by the collection scripts. Requests go through the session proxy, which
-supplies credentials, so no token is handled here.
+Used by the collection scripts. In the original run the requests went through the
+workspace's proxy, which supplied the credentials. A rerun elsewhere can set a
+GitHub token in the environment variable CENSUS_GITHUB_TOKEN (added 2026-12-01,
+second revision round), which is then sent as an Authorization header. The variable
+has its own name, so that a token another tool keeps in the environment is not used
+by accident. The token is read from the environment only and is never written anywhere.
 """
+import os
 import sys
 import threading
 import time
@@ -20,6 +25,8 @@ class GitHub:
             "X-GitHub-Api-Version": "2022-11-28",
             "User-Agent": "firmware-hardening-census (research)",
         })
+        if os.environ.get("CENSUS_GITHUB_TOKEN"):
+            self.s.headers["Authorization"] = "Bearer " + os.environ["CENSUS_GITHUB_TOKEN"]
         self._lock = threading.Lock()
         self._last = {"core": 0.0, "code": 0.0, "search": 0.0}
         self._gap = {"core": min_interval_core, "code": min_interval_code, "search": min_interval_search}

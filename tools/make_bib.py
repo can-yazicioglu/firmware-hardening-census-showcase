@@ -51,6 +51,10 @@ def entry(r):
         f["note"] = f"Article {r['article']}"
     if r.get("accessed"):
         f["note"] = (f.get("note", "") + ". " if f.get("note") else "") + f"Accessed {r['accessed']}"
+    if f.get("note"):
+        # IEEEtran lowers the first letter of a note, which broke an acronym at its start ("OJ" for the Official Journal
+        # of the European Union printed as "oJ"). Braces keep its case (second revision round, 2026-12-01).
+        f["note"] = re.sub(r"^([A-Z]{2,})\b", r"{\1}", f["note"])
     body = ",\n".join(f"  {k} = {{{v}}}" for k, v in f.items())
     return f"@{kind}{{{r['key']},\n{body}\n}}\n"
 

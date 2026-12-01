@@ -4,8 +4,10 @@
 # stage 1 (populations), coverage, stage 2 (effective configuration), stage 2
 # again one release line older (sensitivity analysis of part B section 10), the
 # Zephyr stage, stage 3 (estimates and tests), the second method, the
-# exploratory board file check, the exploratory comparison of the repositories
-# that the first frame missed, the resolver selftest summary and the report.
+# exploratory board file check, the exploratory breakdowns of the validation, the
+# exploratory check of the defaults files that build files name, the exploratory
+# comparison of the repositories that the first frame missed, the resolver selftest
+# summary and the report.
 # "draft" writes results_partial.json and out/report_partial, for drafting while
 # the collection still runs. "final" writes results.json and out/report and may
 # only be run after gate 2 has passed. --from STEP resumes at that step and keeps
@@ -64,6 +66,8 @@ step rater_items python3 -I tools/explore_rater_items.py data/census "$A/explore
 # exploratory breakdowns of the validation (added 2026-12-01 after a pre-submission review)
 step validation_breakdown python3 -I tools/explore_validation.py "$A/esp_items.jsonl" "$A/$results" catalogue/esp-idf.json \
   "$A/explore_rater_items.json" "$A/explore_validation.json"
+# exploratory: defaults files that ESP-IDF build files name but the stored files cannot show (second revision round, 2026-12-01)
+step selection_check python3 -I tools/explore_selection.py data/census "$A" "$CAT" "$A/$results" "$A/explore_selection.json"
 step frame_gap python3 -I tools/explore_frame_gap.py data/census "$A" data/kconfig-history/esp-idf out/baselines/esp-idf "$CAT" \
   out/catalogue/esp-idf.renames.json "$A/explore_frame_gap.json"
 step report python3 -I src/report.py "$A" "$CAT" out/baselines/esp-idf "$report" "$results"

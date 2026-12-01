@@ -11,6 +11,7 @@ are incomplete, so that no draft built before the end of the collection can be
 mistaken for results.
 """
 import json
+import math
 import sys
 
 
@@ -104,6 +105,9 @@ def main():
         v["h1.items"] = num(h1["items"])
         v["h1.median"] = pct(h1["median_share_at_default"], 1)
         v["h1.lo"], v["h1.hi"] = pct(h1["ci"][0], 1), pct(h1["ci"][1], 1)
+        # two decimals, so that the interval is not printed as a single value (second revision round, 2026-12-01)
+        v["h1.median2"] = pct(h1["median_share_at_default"], 2)
+        v["h1.lo2"], v["h1.hi2"] = pct(h1["ci"][0], 2), pct(h1["ci"][1], 2)
         v["h1.min"] = pct(h1["smallest"], 1)
         v["h1.verdict"] = "supported" if h1["supported"] else "not supported"
     h2 = n["h2"]
@@ -281,6 +285,13 @@ def main():
             for k, e in (wu.get("summary") or {}).items():
                 share("z.resolved." + k, e)
             share("z.resolved.marker.TEST_RANDOM_GENERATOR", (wu.get("markers") or {}).get("TEST_RANDOM_GENERATOR"))
+        # without every application that the broader check of the second revision round marks (2026-12-01)
+        wa = z.get("without_any_unresolved_selection") or {}
+        if wa:
+            v["z.resolvedall.applications"] = num(wa["applications"])
+            for k, e in (wa.get("summary") or {}).items():
+                share("z.resolvedall." + k, e)
+            share("z.resolvedall.marker.TEST_RANDOM_GENERATOR", (wa.get("markers") or {}).get("TEST_RANDOM_GENERATOR"))
         share("z.marker.TEST_RANDOM_GENERATOR", (z.get("markers") or {}).get("TEST_RANDOM_GENERATOR"))
     args = sys.argv[3:]
 
@@ -406,6 +417,26 @@ def main():
             b = extra["catalogue_bound"]
             v["xval.bound.down"], v["xval.bound.up"] = pct(b["h1_median_one_rank_down"], 2), pct(b["h1_median_one_rank_up"], 2)
             v["xval.bound.repos"], v["xval.bound.maxchange"] = num(b["repositories_departing"]), pct(b["weighted_share_max_change"], 3)
+            # second revision round: the bound rounded up, as an upper limit must not be rounded down, and its denominator
+            if b.get("weighted_share_max_change_points_rounded_up") is not None:
+                v["xval.bound.maxchange.up"] = f"{b['weighted_share_max_change_points_rounded_up']:.3f}"
+                v["xval.bound.population"] = num(b["population_repositories"])
+            for iid, e in (extra.get("departure_exclusions_by_item") or {}).items():
+                v[f"xval.excl.{iid}.pairs"], v[f"xval.excl.{iid}.prevalence"] = num(e["excluded_pairs"]), num(e["prevalence_projects"])
+                v[f"xval.excl.{iid}.departure"] = num(e["departure_projects"])
+            spread = extra.get("h1_item_spread") or {}
+            if spread:
+                v["xval.spread.items"], v["xval.spread.atleast98"] = num(spread["items"]), num(spread["at_least"]["0.98"])
+                for iid, s in spread["below_0.98"].items():
+                    v[f"xval.spread.below.{iid}"] = pct(s, 1)
+            continue
+        if name == "xsel":
+            # exploratory check of the defaults files that ESP-IDF build files name (tools/explore_selection.py, second
+            # revision round of 2026-12-01). Upper limits are rounded up, so that they are never understated.
+            v["xsel.setting"], v["xsel.marked"] = num(extra["projects_setting_sdkconfig_defaults"]), num(extra["marked"])
+            v["xsel.markednofull"] = num(extra["marked_without_full_file"])
+            v["xsel.maxchange.up"] = f"{math.ceil(10 * extra['largest_change_points']) / 10:.1f}"
+            v["xsel.h1.all"], v["xsel.h1.without"] = pct(extra["h1_median_all"], 2), pct(extra["h1_median_without_marked"], 2)
             continue
         if name == "cat":
             v["cat.releases"] = num(len(extra["releases_scanned"]))

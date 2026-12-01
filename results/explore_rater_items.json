@@ -1,0 +1,17 @@
+{
+ "note": "Exploratory, added 2026-11-30 after the second rater's sheet was compared. Not part of the frozen method.",
+ "options": {
+  "BT_BLE_SMP_REMOVE_BOND_ON_PAIR_FAIL_AS_CENTRAL": {
+   "default": "y",
+   "repositories_writing": 10,
+   "repositories_departing": 1
+  },
+  "BT_NIMBLE_SMP_UNBOND_ON_KEY_MISSING": {
+   "default": "n",
+   "repositories_writing": 13,
+   "repositories_departing": 0
+  }
+ },
+ "repositories_writing_either": 23,
+ "repositories_departing_either": 1
+}

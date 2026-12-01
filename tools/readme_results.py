@@ -17,7 +17,7 @@ ROWS = [
     ("Repositories collected (public GitHub, non-fork)", "{flow.repositoriesrecorded}"),
     ("ESP-IDF projects evaluated", "{pop.projects} in {pop.repositories} repositories of {pop.owners} owners"),
     ("Catalogue of ESP-IDF security options", "{cat.catalogueitems} items from the official text of {cat.releases} release lines"),
-    ("Median share of projects at the framework default (H1)", "{h1.median%} across {h1.items} tier 1 options"),
+    ("Median share of projects at the framework default (H1)", "{h1.median2%} (95% interval {h1.lo2} to {h1.hi2}) across {h1.items} tier 1 options"),
     ("Hardware secure boot enabled", "{B1.safe2%} (95% interval {B1.safe2.lo} to {B1.safe2.hi})"),
     ("Flash encryption enabled", "{S1.safe2%} (95% interval {S1.safe2.lo} to {S1.safe2.hi})"),
     ("Compiler stack protector enabled", "{M1.safe%} (95% interval {M1.safe.lo} to {M1.safe.hi})"),
@@ -50,8 +50,12 @@ def table(nums):
     lines = ["| Measure | Value |", "| --- | --- |"]
     lines += [f"| {label} | {fill(t)} |" for label, t in ROWS]
     lines.append("")
-    lines.append("Shares are weighted so that every repository counts once. Intervals are 95% bootstrap intervals over owners. "
-                 "Every value is generated from the analysis output, and the paper gives the method, the tests and the limits.")
+    # the weights as the paper defines them (second revision round, 2026-12-01): "counts once" was a shorthand
+    lines.append("Shares weight each project by one over the number of included projects of its repository, so every repository has a "
+                 "total weight of one in the population and of at most one among the projects to which an item applies. Intervals are 95% "
+                 "bootstrap intervals over owners, and a share whose event fewer than five owners have or lack carries no interval "
+                 "(`results/numbers.json` keeps the exact interval of the share of owners there, see below). Every value is generated "
+                 "from the analysis output, and the paper gives the method, the tests and the limits.")
     return "\n".join(lines)
 
 

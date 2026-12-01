@@ -541,3 +541,65 @@ Run in a fresh workspace from the archives of the branch `data` (restored with a
 - PASS stage 3. Command: `scripts/as_census.sh python3 -I src/estimate.py out/analysis out/catalogue/esp-idf.resolved.json out/baselines/esp-idf results.json`. Output: every key of `results.json` equals the earlier file except `sensitivity`, whose earlier items are unchanged and which adds N8 and N7b (safe share, percent): {"full_stratum_only": {"N8": 12.08, "N7b": 87.73}, "application_class_only": {"N8": 37.52, "N7b": 93.77}, "at_least_ten_commits": {"N8": 42.61, "N7b": 94.31}, "release_line_from_stated_evidence": {"N8": 21.21, "N7b": 97.41}, "previous_release_line_for_strata_without_full_file": {"N8": 24.54, "N7b": 94.46}, "one_project_per_owner": {"N8": 39.8, "N7b": 94.45}}.
 - PASS exploratory validation breakdown. Command: `scripts/as_census.sh python3 -I tools/explore_validation.py ...`. Output: file and tree 19349 projects, kinds omitted 48771, file value with tree not applicable 1863 (top H3a 1496), both apply and differ 7 (tier 1 0), tier 1 pairs without departure 1862, round trip B1 4 of 5, M1 33 of 75 missed by fragments, H1 median bound [0.99879, 0.99900].
 - Files: results.json b0978eec63f82694, zephyr_results.json 991d70dde0088547, explore_validation.json 4edd610813f535b4, numbers.tex af57cbb3a0fee1a4.
+
+## 2026-12-01 17:34 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `1a1c520`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 1a1c52032cc7, results.json b0978eec63f82694, numbers.json 33c0907f3b17f780, numbers.tex af57cbb3a0fee1a4, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-01 18:21 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `ab57292`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+- PASS Zephyr file selection selftest: replacement, merge order, negative test. Command: `scripts/as_census.sh python3 -I tools/selftest_zephyr_files.py`. Output: `zephyr file selection selftest: PASS (0 failing)`
+
+## 2026-12-01 18:27 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `13c186e`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+- PASS Zephyr file selection selftest: replacement, merge order, negative test. Command: `scripts/as_census.sh python3 -I tools/selftest_zephyr_files.py`. Output: `zephyr file selection selftest: PASS (0 failing)`
+
+## 2026-12-01 18:27 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `13c186e`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 13c186e363de, results.json b0978eec63f82694, numbers.json fb392292e12f7a9d, numbers.tex af765893abebe114, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-01 18:28 GMT re-run of the affected steps from the restored collection (second feedback round): PASS
+
+Run in a fresh workspace from the archives of the branch `data` (`scripts/restore_census.sh`) and the reference data rebuilt with `scripts/build_reference_data.sh`. The gate 3 entry of 17:55 above ran before these changes were committed, so gate 3 was run again at commit `13c186e`.
+
+- PASS reference data reproduce the recorded ones. Output: `decision record reproduces the committed one`, `Zephyr reference list reproduces the committed one`, the rebuilt `out/baselines` equal the archived ones (`diff -r` against `final-small-20261201T045254`), `out/analysis/release_dates.json` identical.
+- PASS stage 1 reproduces its recorded output and the inputs of stage 2. Command: `scripts/as_census.sh python3 -I src/tables.py data/census data/upstream out/analysis`. Output: `stage1.json` identical, `projects.jsonl` sha256 ed5dd494697c5b18, `repos.jsonl` d250b8d02c731ffe, equal to the inputs recorded in `stage2.json`.
+- PASS Zephyr step with the broader check of unresolved selections. Command: `scripts/as_census.sh python3 -I src/zephyr_explicit.py data/census out/analysis catalogue/zephyr.json`. Output: every key of the earlier `zephyr_results.json` (database release, population, rules, summary, markers, frozen rule, results without the `CONF_FILE` selections, context, application class) is identical, and `selection` keeps its earlier counts and adds {"applications_supplemental_unresolved": 106, "applications_repeated_assignment": 111, "applications_selection_unresolved": 516, "applications_selection_unresolved_beyond_conf_file": 153, "applications_selection_unresolved_with_a_rule_symbol": 322}. Without the 516 applications, 29,242 remain: any base rule in line 8.91 %, against 11.49 %, no rule symbol written 25.38 % (all applications 8.96 %, 11.71 %, 25.61 %).
+- PASS Zephyr 4.5.0 stops the build when a listed configuration file does not exist. Command: `git show v4.5.0:cmake/modules/kconfig.cmake` in the pinned history clone. Output: lines 384 to 388, `if(NOT EXISTS ${f} OR IS_DIRECTORY ${f})` then `message(FATAL_ERROR "File not found: ${f}")` for every file of `merge_config_files`, which holds the `CONF_FILE` and `EXTRA_CONF_FILE` files.
+- PASS exploratory validation outputs. Command: `scripts/as_census.sh python3 -I tools/explore_validation.py ...`. Output: every earlier key of `explore_validation.json` identical, the eight earlier items of the round trip identical, new keys `departure_exclusions_by_item` (1,862 pairs in all, H3a 1,496 of its 1,744 projects in the prevalence with 248 in the departures) and `h1_item_spread` (42 of 45 items at 0.98 or more, below it N2 0.0443, S2 0.6885, B3a 0.7562), bound rounded up 0.004 percentage points (exact 0.00341) over 29,317 repositories.
+- PASS exploratory check of the ESP-IDF defaults files. Command: `scripts/as_census.sh python3 -I tools/explore_selection.py data/census out/analysis out/catalogue/esp-idf.resolved.json out/analysis/results.json out/analysis/explore_selection.json`. Output: 1,479 projects set SDKCONFIG_DEFAULTS, 1,094 marked, 1,047 of them without a full file. Without those, the largest change of a headline share is 0.255 percentage points (N8, 39.46 % to 39.21 %), the H1 median is 0.998974 (all projects 0.998981) over the same 45 items, and H1 holds.
+- PASS report. Command: `scripts/as_census.sh python3 -I src/report.py ...`. Output: `numbers.json` differs from the earlier one only in `zephyr.selection` and the new `zephyr.without_any_unresolved_selection`. Fig. 3 (labels with "(safe: off)") and Fig. 6 (axis label, label size) changed, the text of the other figures is identical.
+- Files: results.json b0978eec63f82694 (unchanged), zephyr_results.json c400e4f541da1f7b, explore_validation.json 595d7ba1d5779faa, explore_selection.json ffba3ca9ade9760b, numbers.json fb392292e12f7a9d, numbers.tex af765893abebe114.
+- Correction to the entry above: the gate 3 run on the changes before they were committed is the entry of 18:21, not 17:55. The run at commit `13c186e` is the entry of 18:27.

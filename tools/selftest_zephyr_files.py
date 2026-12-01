@@ -5,7 +5,11 @@ usage: selftest_zephyr_files.py
 Planted applications with known answers show that a set CONF_FILE replaces prj.conf, that later
 files override earlier ones, and that a CONF_FILE the stored build file cannot resolve is marked as
 unresolved. A negative test shows that the check fails for the rule frozen before the analysis, which
-read prj.conf in every case. Prints PASS or FAIL per check and exits non-zero on any failure.
+read prj.conf in every case. Fixtures added in the second revision round of 2026-12-01 show that the
+broader check marks an EXTRA_CONF_FILE or OVERLAY_CONFIG with a variable, a missing file, a path outside
+the application or a cache option, and a build variable set twice with different values, and a negative
+test shows that the CONF_FILE flag alone misses such a case. Prints PASS or FAIL per check and exits
+non-zero on any failure.
 """
 import hashlib
 import os
@@ -53,6 +57,31 @@ def main():
             ok = got == (files, unresolved)
             bad += not ok
             print(f"{'PASS' if ok else 'FAIL'} {name}: {got}")
+        # the broader check of the second revision round: supplemental variables and repeated assignments
+        broad = {
+            # (build variables, stored assignments in order, expected (supplemental, repeated))
+            "a resolvable EXTRA_CONF_FILE is resolved": ({"EXTRA_CONF_FILE": "extra.conf"}, [("EXTRA_CONF_FILE", "extra.conf")], (False, False)),
+            "a variable in EXTRA_CONF_FILE is unresolved": ({"EXTRA_CONF_FILE": "${BOARD_CONF}"}, [("EXTRA_CONF_FILE", "${BOARD_CONF}")], (True, False)),
+            "a missing file in OVERLAY_CONFIG is unresolved": ({"OVERLAY_CONFIG": "missing.conf"}, [("OVERLAY_CONFIG", "missing.conf")], (True, False)),
+            "a path outside the application in EXTRA_CONF_FILE is unresolved": ({"EXTRA_CONF_FILE": "../common.conf"},
+                                                                                 [("EXTRA_CONF_FILE", "../common.conf")], (True, False)),
+            "a cache option in EXTRA_CONF_FILE is unresolved": ({"EXTRA_CONF_FILE": "extra.conf CACHE INTERNAL"},
+                                                                 [("EXTRA_CONF_FILE", "extra.conf CACHE INTERNAL")], (True, False)),
+            "a variable set twice with different values is repeated": ({"CONF_FILE": "prj.conf"},
+                                                                       [("CONF_FILE", "prj.conf"), ("CONF_FILE", "production.conf")], (False, True)),
+            "the same value set twice is not repeated": ({"CONF_FILE": "prj.conf"}, [("CONF_FILE", "prj.conf"), ("CONF_FILE", "prj.conf")], (False, False)),
+            "an unrelated variable set twice is not repeated": ({}, [("BOARD", "a"), ("BOARD", "b")], (False, False)),
+        }
+        for name, (sets, assignments, expected) in broad.items():
+            got = Z.selection_unresolved(conf, sets, assignments)
+            ok = got == expected
+            bad += not ok
+            print(f"{'PASS' if ok else 'FAIL'} {name}: {got}")
+        # negative test: the CONF_FILE flag alone does not mark an unresolved supplemental file, which the broader check does
+        sets = {"EXTRA_CONF_FILE": "${BOARD_CONF}"}
+        neg = Z.select_files(conf, sets) == (["prj.conf"], False) and Z.selection_unresolved(conf, sets, list(sets.items()))[0]
+        bad += not neg
+        print(f"{'PASS' if neg else 'FAIL'} negative test: the CONF_FILE flag misses an unresolved EXTRA_CONF_FILE, and the broader check detects it")
         # the values a selection gives: a test generator written only in the unused prj.conf is not attributed
         values = Z.read_values(census, conf, Z.select_files(conf, {"CONF_FILE": "production.conf"})[0])
         ok = "TEST_RANDOM_GENERATOR" not in values and values.get("ENTROPY_GENERATOR") == "y"

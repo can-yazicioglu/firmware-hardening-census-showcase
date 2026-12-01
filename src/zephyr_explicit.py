@@ -8,10 +8,15 @@ hardening database. Effective values are not computed for Zephyr, so every
 number here is a statement about explicit choices only. Writes
 <analysis_dir>/zephyr_results.json and <analysis_dir>/zephyr_apps.jsonl.
 
-The files are selected as Zephyr's build selects them (select_files, a correction
-of 2026-12-01 in the change log of method part B): the files that CONF_FILE names
+The files are selected by a static reading of the build variables that the stored
+build file sets, following Zephyr's selection rule (select_files, a correction of
+2026-12-01 in the change log of method part B): the files that CONF_FILE names
 replace prj.conf. The rule frozen before the analysis read prj.conf in every case
 (select_files_frozen). Its results are kept under "frozen_rule" for comparison.
+A static reading cannot see files passed on the command line, list appends or the
+conditions around an assignment. selection_unresolved (second revision round of
+2026-12-01) marks the applications whose stored files cannot show the selection,
+and the results without them are kept under "without_any_unresolved_selection".
 """
 import collections
 import json
@@ -89,6 +94,29 @@ def select_files(conf, sets):
     return used, unresolved
 
 
+def selection_unresolved(conf, sets, assignments):
+    """The broader check of whether the stored files can show what the build reads (added 2026-12-01 in the second
+    revision round, method part B change log). select_files marks a selection as unresolved from CONF_FILE alone,
+    and that flag is kept for comparison. This check also marks the two supplemental variables and repeated
+    assignments, which select_files resolves silently:
+      supplemental: EXTRA_CONF_FILE or OVERLAY_CONFIG holds a variable, a path outside the application directory,
+        a word that is not a file name (for example a CMake cache option) or a name that the repository does not hold.
+      repeated: one of the three variables is set more than once with different values, so the selection depends
+        on a condition or on the order of the statements, while select_files reads the first value.
+    assignments are the stored (name, value) pairs of the build file in their order. Returns the two flags."""
+    supplemental = False
+    for var in ("EXTRA_CONF_FILE", "OVERLAY_CONFIG"):
+        if var in sets:
+            parts = parts_of(sets[var])
+            supplemental |= len([n for n in names_in(sets[var]) if n in conf]) != len(parts)
+    values = collections.defaultdict(set)
+    for name, value in assignments:
+        if name in BUILD_VARS:
+            values[name].add(value)
+    repeated = any(len(v) > 1 for v in values.values())
+    return supplemental, repeated
+
+
 def read_values(census, conf, names):
     """The values the named files set, merged in order (a later file overrides an earlier one)."""
     values = {}
@@ -138,9 +166,11 @@ def main():
             conf = {path[len(prefix):]: sha for path, sha, kind in p["config_files"] if kind == "conf"}
             other = {path[len(prefix):]: sha for path, sha, kind in p["other_files"] if "/" not in path[len(prefix):]}
             sets = {}
-            for name, value in facts.get(other.get("CMakeLists.txt", ""), {}).get("sets", []):
+            assignments = facts.get(other.get("CMakeLists.txt", ""), {}).get("sets", [])
+            for name, value in assignments:
                 sets.setdefault(name, value)
             used, unresolved = select_files(conf, sets)
+            supplemental, repeated = selection_unresolved(conf, sets, assignments)
             used_frozen = select_files_frozen(conf, sets)
             values = read_values(census, conf, used)
             values_frozen = values if used_frozen == used else read_values(census, conf, used_frozen)
@@ -157,6 +187,8 @@ def main():
             app = {"repo": p["repo"], "owner": p["owner"], "dir": d, "class": p["class"], "n_fragments": len(used), "n_board_files": sum(
                        1 for n in conf if n.startswith("boards/") and n.count("/") == 1),
                    "conf_file_set": "CONF_FILE" in sets, "conf_file_unresolved": unresolved, "files_differ_from_frozen_rule": used != used_frozen,
+                   "supplemental_unresolved": supplemental, "repeated_assignment": repeated,
+                   "selection_unresolved": unresolved or supplemental or repeated,
                    "rules": {s: verdict(r, values.get(s)) for s, r in rules.items() if s in values},
                    "rules_frozen": {s: verdict(r, values_frozen.get(s)) for s, r in rules.items() if s in values_frozen},
                    "board_rules": {s: verdict(r, board_values.get(s)) for s, r in rules.items() if s in board_values},
@@ -203,16 +235,29 @@ def main():
             "applications_conf_file_unresolved": len(apps) - len(resolved),
             "applications_whose_files_change": sum(1 for a in apps if a["files_differ_from_frozen_rule"]),
             "applications_whose_files_change_resolved": sum(1 for a in resolved if a["files_differ_from_frozen_rule"]),
-            "applications_whose_verdicts_change": sum(1 for a in apps if a["rules"] != a["rules_frozen"] or a["markers_on"] != a["markers_on_frozen"])}
+            "applications_whose_verdicts_change": sum(1 for a in apps if a["rules"] != a["rules_frozen"] or a["markers_on"] != a["markers_on_frozen"]),
+            # the broader check of the second revision round (selection_unresolved): the counts of each kind and of all
+            # applications that any kind marks, so the comparison with the CONF_FILE flag above stays possible
+            "applications_supplemental_unresolved": sum(1 for a in apps if a["supplemental_unresolved"]),
+            "applications_repeated_assignment": sum(1 for a in apps if a["repeated_assignment"]),
+            "applications_selection_unresolved": sum(1 for a in apps if a["selection_unresolved"]),
+            "applications_selection_unresolved_beyond_conf_file": sum(1 for a in apps if a["selection_unresolved"] and not a["conf_file_unresolved"]),
+            "applications_selection_unresolved_with_a_rule_symbol": sum(1 for a in apps if a["selection_unresolved"] and a["rules"])}
         res["frozen_rule"] = {"summary": summary(frame, apps, "rules_frozen", "markers_on_frozen"),
                               "markers": {m: frame.share((a, True, m in a["markers_on_frozen"]) for a in apps) for m in markers}}
-        if resolved:
-            # weights recomputed within the subset, so that every repository again counts once
-            per = collections.Counter(a["repo"] for a in resolved)
-            sub = [{**a, "w": 1.0 / per[a["repo"]]} for a in resolved]
+
+        def without(group):
+            # weights recomputed within the subset, so that every repository again has a total weight of one
+            per = collections.Counter(a["repo"] for a in group)
+            sub = [{**a, "w": 1.0 / per[a["repo"]]} for a in group]
             fr = Frame(sub)
-            res["without_unresolved_selection"] = {"applications": len(sub), "summary": summary(fr, sub),
-                                                   "markers": {m: fr.share((a, True, m in a["markers_on"]) for a in sub) for m in markers}}
+            return {"applications": len(sub), "summary": summary(fr, sub),
+                    "markers": {m: fr.share((a, True, m in a["markers_on"]) for a in sub) for m in markers}}
+        if resolved:
+            res["without_unresolved_selection"] = without(resolved)
+        broadly_resolved = [a for a in apps if not a["selection_unresolved"]]
+        if broadly_resolved:
+            res["without_any_unresolved_selection"] = without(broadly_resolved)
         res["context"] = {k: frame.share((a, True, a["context"][k]) for a in apps) for k in CONTEXT}
         applications = [a for a in apps if a["class"] == "application"]
         if applications:

@@ -16,7 +16,7 @@ Headline results of the final run. The full tables, the figures and the list of 
 | Repositories collected (public GitHub, non-fork) | 39,841 |
 | ESP-IDF projects evaluated | 83,973 in 29,317 repositories of 21,839 owners |
 | Catalogue of ESP-IDF security options | 82 items from the official text of 19 release lines |
-| Median share of projects at the framework default (H1) | 99.9% across 45 tier 1 options |
+| Median share of projects at the framework default (H1) | 99.90% (95% interval 99.86 to 99.92) across 45 tier 1 options |
 | Hardware secure boot enabled | 0.10% (95% interval 0.07 to 0.14) |
 | Flash encryption enabled | 0.12% (95% interval 0.08 to 0.16) |
 | Compiler stack protector enabled | 1.5% (95% interval 1.3 to 1.7) |
@@ -24,7 +24,7 @@ Headline results of the final run. The full tables, the figures and the list of 
 | Zephyr applications compared with Zephyr's hardening database | 29,758 in 5,732 repositories |
 | Coverage of the first frame, design weighted (ESP-IDF, Zephyr) | 89.1% and 80.0% |
 
-Shares are weighted so that every repository counts once. Intervals are 95% bootstrap intervals over owners. Every value is generated from the analysis output, and the paper gives the method, the tests and the limits.
+Shares weight each project by one over the number of included projects of its repository, so every repository has a total weight of one in the population and of at most one among the projects to which an item applies. Intervals are 95% bootstrap intervals over owners, and a share whose event fewer than five owners have or lack carries no interval (`results/numbers.json` keeps the exact interval of the share of owners there, see below). Every value is generated from the analysis output, and the paper gives the method, the tests and the limits.
 <!-- results:end -->
 
 ## How it works
@@ -70,7 +70,15 @@ scripts/status.sh                                          # one screen status
 
 CI runs the parser, redaction, statistics and retry selftests in the pinned container. The pipeline and resolver selftests need the framework release files from `scripts/build_reference_data.sh` and run in gate 3.
 
-The code search interface needs an authenticated session. In the original run the workspace's network proxy supplied the credentials, so `src/gh.py` handles no token. A rerun needs an equivalent setup.
+## Reproducing the results
+
+There are three levels, from the cheapest to the most demanding.
+
+1. Check the paper's numbers against the published aggregates. `results/numbers.json` holds every number that the paper quotes. The exploratory checks have files of their own: `explore_validation.json` (the validation breakdowns per item, the pairs left out of the departures per item, the spread of the item shares of H1 and the bound for the two Bluetooth options that the catalogue left out), `explore_rater_items.json` (those two options) and `explore_selection.json` (the ESP-IDF projects whose build file names defaults files that the stored files cannot show, and the headline results without them). `tools/check_claims.py` lists every worded claim of the paper with the test on these files that must hold for it, and `tools/paper_numbers.py` defines every number of the paper from these files.
+2. Collect the inputs again. `results/repositories.csv` lists every collected repository with the commit that was read. The collected files are not published, because they would identify repositories with weak settings, and neither are the intermediate files per project. The collector (`scripts/run_collection.sh`) clones the current default branch, so a new run reads newer commits unless each clone is checked out at the listed commit, and a repository that was deleted or made private since cannot be read again. The reference data rebuild themselves and are checked against the committed ones (`scripts/build_reference_data.sh`).
+3. Repeat the discovery. GitHub code search needs an authenticated session. In the original run the workspace's network proxy supplied the credentials. A rerun elsewhere sets a GitHub token in the environment variable `CENSUS_GITHUB_TOKEN`, which `src/gh.py` sends as an Authorization header and never writes anywhere. The search index changes over time, so a new discovery finds a different set of repositories.
+
+In `results/numbers.json` a share has the fields `share` (the weighted share of projects), `projects`, `projects_with_event`, `repositories`, `owners`, `owners_with_event`, `ci` and `ci_method`. With `ci_method` `owner_bootstrap`, `ci` is the 95% interval of `share`. With `ci_method` `clopper_pearson_on_owners`, which the method uses when fewer than five owners have or lack the event, `ci` is the exact interval of another quantity, the share of owners with at least one such project (`owners_with_event` over `owners`), and not an interval of `share`. The paper shows no interval for such a share, and the tables in `results/` give that interval together with the share of owners it belongs to.
 
 ## Limitations
 
@@ -94,7 +102,7 @@ I built this project with Claude (Claude Opus 5.5), an AI assistant made by Anth
 
 I chose the topic and the scope, made the main decisions about the study and about what to publish, classified the blind second rater sample of the catalogue, checked 20 random rows of the hand check against the repositories, and reviewed the results.
 
-Claude wrote the first draft of the paper. I rewrote the abstract and every section in my own words, and Claude then checked my rewrite against the data and the sources and corrected it. With my approval, Claude later shortened the paper to the journal's recommended length and changed its spelling to American English. In a later revision, Claude corrected the Zephyr file rule, re-ran the affected analyses, added exploratory checks and revised the paper, and I approved these changes. I also ran the free check of Paperpal Preflight, an AI language tool, and took no text from it. The paper is published separately, and its Acknowledgment and a line at the end of every section declare this use of AI.
+Claude wrote the first draft of the paper. I rewrote the abstract and every section in my own words, and Claude then checked my rewrite against the data and the sources and corrected it. With my approval, Claude later shortened the paper to the journal's recommended length and changed its spelling to American English. In two later revisions, Claude corrected the Zephyr file rule and its check of unresolved file selections, re-ran the affected analyses, added exploratory checks and revised the paper and the documentation, and I approved these changes. I also ran the free check of Paperpal Preflight, an AI language tool, and took no text from it. The paper is published separately, and its Acknowledgment and a line at the end of every section declare this use of AI.
 
 The commits carry my name as author and committer, as I asked. Claude made most of them in its working sessions.
 

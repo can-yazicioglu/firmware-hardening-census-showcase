@@ -23,6 +23,8 @@ if [ -f out/hand_check/agreement.json ]; then extras+=(--extra hand=out/hand_che
 if [ -f out/hand_check/spot.json ]; then extras+=(--extra handspot=out/hand_check/spot.json); fi
 if [ -f out/analysis/explore_rater_items.json ]; then extras+=(--extra rateritems=out/analysis/explore_rater_items.json); fi
 if [ -f out/analysis/explore_validation.json ]; then extras+=(--extra xval=out/analysis/explore_validation.json); fi
+# the exploratory check of the defaults files that ESP-IDF build files name (second revision round, 2026-12-01)
+if [ -f out/analysis/explore_selection.json ]; then extras+=(--extra xsel=out/analysis/explore_selection.json); fi
 python3 -I tools/paper_numbers.py "$report/numbers.json" paper/numbers.tex "$@" "${extras[@]}"
 # the official IEEE Access template, when it is unpacked in paper/template (fonts and class are not in git)
 TPL="$ROOT/paper/template/ACCESS_latex_template_20260513"

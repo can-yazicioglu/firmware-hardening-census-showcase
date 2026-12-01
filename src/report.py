@@ -146,7 +146,13 @@ def fig_defaults(cat, baselines, out_dir):
     return matrix, lines
 
 
-def fig_safe_share(res, out_dir):
+def safe_is_off(it):
+    """Whether an item's safe state is the named feature switched off: an option that weakens security, or a choice
+    whose only secure level is the disabled one (N5b, RC4). The labels of Fig. 3 say so (second revision round)."""
+    return it["polarity"] == "weakening" or it.get("secure_levels") == ["disabled"]
+
+
+def fig_safe_share(res, out_dir, off_ids=frozenset()):
     rows = [(iid, v) for iid, v in res["items"].items() if v["tier"] == 1 and "default_safe" in v and v["safe"]["owners"] >= 100]
     rows.sort(key=lambda kv: (list(GROUPS).index(kv[1]["group"]), kv[0]))
     fig, ax = plt.subplots(figsize=(7.0, 0.17 * len(rows) + 0.9))   # rows 0.2 inch high until 2026-12-01, tighter to keep 19 pages
@@ -160,7 +166,9 @@ def fig_safe_share(res, out_dir):
         ax.plot([100 * s["share"]], [y], marker="o" if mostly_safe_default else "s", markersize=5.2, color=BLUE if mostly_safe_default else ORANGE,
                 markeredgecolor="white", markeredgewidth=0.8, linestyle="none", zorder=2)
         ax.text(103, y, f"{pct(s['share'])}{' †' if owner_level else ''}", va="center", ha="left", fontsize=6.3, color=INK2)
-    ax.set_yticks(range(len(rows)), [label(iid, v["name"]) for iid, v in rows], fontsize=6.3)
+    # an option that weakens security is in its safe state when it is off, so its label says so (second revision round,
+    # 2026-12-01): the share shown for such an item is the share that does not switch it on
+    ax.set_yticks(range(len(rows)), [label(iid, v["name"]) + ("  (safe: off)" if iid in off_ids else "") for iid, v in rows], fontsize=6.3)
     ax.set_ylim(len(rows) - 0.5, -0.5)
     ax.set_xlim(-2, 112)
     ax.set_xticks([0, 25, 50, 75, 100])
@@ -269,11 +277,13 @@ def fig_zephyr(zres, out_dir):
         a, b = 100 * (v["in_line"] or {}).get("share", 0), 100 * (v["against"] or {}).get("share", 0)
         ax.barh(y - 0.19, a, height=0.34, color=BLUE)
         ax.barh(y + 0.19, b, height=0.34, color=ORANGE)
-        ax.text(a + 0.3, y - 0.19, f"{a:.1f}", va="center", fontsize=6.6, color=INK2)
-        ax.text(b + 0.3, y + 0.19, f"{b:.1f}", va="center", fontsize=6.6, color=INK2)
-    ax.set_yticks(range(len(rules)), [s for s, _v in rules], fontsize=7)
+        # labels one step larger in the second revision round (2026-12-01)
+        ax.text(a + 0.3, y - 0.19, f"{a:.1f}", va="center", fontsize=7, color=INK2)
+        ax.text(b + 0.3, y + 0.19, f"{b:.1f}", va="center", fontsize=7, color=INK2)
+    ax.set_yticks(range(len(rules)), [s for s, _v in rules], fontsize=7.5)
     ax.set_ylim(len(rules) - 0.5, -0.5)
-    ax.set_xlabel("Share of applications that write the symbol, percent", fontsize=7.5)
+    # the denominator is every analyzed application, not only those that write the symbol (second revision round, 2026-12-01)
+    ax.set_xlabel("Weighted share of all analyzed applications, percent", fontsize=7.5)
     ax.tick_params(axis="x", labelsize=7)
     ax.grid(axis="x", color=GRID, linewidth=0.6)
     ax.set_axisbelow(True)
@@ -336,7 +346,7 @@ def main():
             stage[name[:-5]] = json.load(f)
 
     matrix, lines = fig_defaults(cat, baselines, out_dir)
-    fig_safe_share(res, out_dir)
+    fig_safe_share(res, out_dir, frozenset(it["id"] for it in cat["items"] if safe_is_off(it)))
     fig_trend(res, out_dir)
     fig_natural_experiments(res, out_dir)
     fig_zephyr(zres, out_dir)
@@ -461,7 +471,8 @@ def main():
                                "weakening": v.get("departure_weakening"), "states": v.get("states"),
                                "repositories_with_any_safe_project": v.get("repositories_with_any_safe_project")} for iid, v in res["items"].items()},
                "zephyr": {k: zres.get(k) for k in ("population", "summary", "summary_application_class", "context", "markers", "rules",
-                                                    "selection", "frozen_rule", "without_unresolved_selection")},
+                                                    "selection", "frozen_rule", "without_unresolved_selection",
+                                                    "without_any_unresolved_selection")},
                "defaults": defaults, "default_changes_esp32": changes, "default_changes_all_targets": changes_all,
                "protections_by_line_esp32": protections_by_line, "chip_defaults": chip_defaults,
                "unused_configuration_files_by_group": dict(unused)}

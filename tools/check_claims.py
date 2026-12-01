@@ -44,6 +44,7 @@ class Data:
         self.rater_items = load(os.path.join(adir, "explore_rater_items.json"))
         self.stage2 = load(os.path.join(adir, "stage2.json"))
         self.xval = load(os.path.join(adir, "explore_validation.json"))
+        self.xsel = load(os.path.join(adir, "explore_selection.json"))
         self.adir = adir
 
     def holm(self, key):
@@ -876,17 +877,63 @@ def catalogue_bound(d):
     return ok, f"median {med:.5f} within [{b['h1_median_one_rank_down']:.5f}, {b['h1_median_one_rank_up']:.5f}]"
 
 
+# Tests added in the second revision round of 2026-12-01.
+def h1_most_items_near_default(d):
+    """'For most options, almost every project keeps the default': at least two thirds of the H1 items have at least
+    98 percent of projects at the default state, and H1 holds."""
+    sp = d.xval["h1_item_spread"]
+    ok = h1_supported(d)[0] and sp["at_least"]["0.98"] >= 2 * sp["items"] / 3 and sp["items"] == d.r["h1_default_following"]["items"]
+    return ok, f"{sp['at_least']['0.98']} of {sp['items']} items at 98 percent or more"
+
+
+def h1_exceptions_conditional(d):
+    """The items under 98 percent are exactly N2, S2 and B3a, each applies only after another option is switched on (it
+    does not apply under the framework defaults), and N2 is the lowest."""
+    below = d.xval["h1_item_spread"]["below_0.98"]
+    default_items = applies_by_default(d)
+    ok = set(below) == {"N2", "S2", "B3a"} and not (set(below) & default_items) and min(below, key=below.get) == "N2" and h1_lowest_is_n2(d)[0]
+    return ok, f"below 98 percent: {below}"
+
+
+def zephyr_broad_consistent(d):
+    """The broader Zephyr check marks every application that the CONF_FILE flag marks, and the counts add up."""
+    z = d.n["zephyr"]
+    sel, marked = z["selection"], z["selection"]["applications_selection_unresolved"]
+    ok = (marked == sel["applications_conf_file_unresolved"] + sel["applications_selection_unresolved_beyond_conf_file"]
+          and marked >= max(sel["applications_supplemental_unresolved"], sel["applications_repeated_assignment"])
+          and z["without_any_unresolved_selection"]["applications"] == z["population"]["applications"] - marked)
+    return ok, f"{sel['applications_selection_unresolved']} marked, {sel['applications_selection_unresolved_beyond_conf_file']} beyond CONF_FILE"
+
+
+def catalogue_bound_upper(d):
+    """'less than 0.004 percentage points': the rounded up bound is above the exact one, for the whole population."""
+    b = d.xval["catalogue_bound"]
+    exact = 100 * b["weighted_share_max_change"]
+    ok = exact < b["weighted_share_max_change_points_rounded_up"] and b["population_repositories"] == d.r["population"]["repositories"]
+    return ok and catalogue_bound(d)[0], f"exact {exact:.5f} below {b['weighted_share_max_change_points_rounded_up']}"
+
+
+def selection_esp_small(d):
+    """Excluding the ESP-IDF projects without a full file whose defaults files cannot be resolved moves the headline
+    items B1, S1, M1, B6 and N4 by at most the sensitivity statement's limit, and H1 still holds (exploratory)."""
+    x = d.xsel
+    worst = max(abs(x["headline_shares"][i]["all"] - x["headline_shares"][i]["without_marked"]) for i in ("B1", "S1", "M1", "B6", "N4"))
+    ok = worst <= 0.01 and x["h1_supported_without_marked"] and x["h1_items_without_marked"] == d.r["h1_default_following"]["items"]
+    return ok, f"largest change {100 * worst:.2f} points, H1 median {x['h1_median_without_marked']:.5f}"
+
+
+
 # (file, anchor, test). The anchor is plain text of the .tex file.
 # Re-anchored on 1 December 2026 to the owner's rewrite of the text. Each test is unchanged, and a claim is left out
 # only where the rewrite no longer makes it (the abstract no longer says that departures are rare in both directions,
 # and the hand check no longer says "but for only"). Claims that the rewrite added have tests of their own.
 CLAIMS = [
-    ("abstract", "Almost every option is left at its default", h1_supported),
+    ("abstract", "For most options, almost every project keeps the default", h1_most_items_near_default),
     ("abstract", "Security features that are disabled by default are seldom enabled", protections_stay_off),
     ("abstract", "the percentage of projects with stated release evidence in the safe state was", n8_rose),
     ("abstract", "full configuration files first written before this change still allow insecure provisioning on the new release", full_files_keep_old),
-    ("abstract", "the default values provided by ESP-IDF largely determine the security configurations of firmware developed "
-     "with this framework",
+    ("abstract", "the default values provided by ESP-IDF largely determine the security configurations that public projects "
+     "built with this framework commit",
      h1_supported),
     ("introduction", "Overall, we find that the median percentage of projects that keep ESP-IDF's default state is", h1_supported),
     ("results", "when we restrict the analysis to projects that do commit a configuration file, the median (exploratory) share of projects that "
@@ -895,7 +942,7 @@ CLAIMS = [
     ("introduction", "If ESP-IDF changes its default configuration to a more secure one, only some projects inherit this change", default_reaches_some),
     ("introduction", "the percentage of projects in the safe state was", n8_rose),
     ("introduction", "unless they specifically configure the respective option, which only a few projects do", few_set_it),
-    ("introduction", "continue to allow provisioning without security", full_files_keep_old),
+    ("introduction", "still allow provisioning without security (RQ2)", full_files_keep_old),
     ("introduction", "While deviations from defaults are rare overall", departures_rare),
     ("introduction", "we observe a slight predominance of weakening over hardening", h2_preregistered_weakening_higher),
     ("results", "In defaults files, in which every deviation from the defaults is a setting that the project wrote, hardening is more "
@@ -912,7 +959,7 @@ CLAIMS = [
     ("results", "only two change their default state from safe to unsafe or vice versa on the ESP32", default_changes),
     ("results", "these are the only options that change their default state", default_changes_all_chips),
     ("results", "Table~\\ref{tab:flow} shows how we obtained our dataset of ESP-IDF projects.", flow_adds_up),
-    ("results", "we were able to clone all of them", clone_all),
+    ("results", "We were able to clone all", clone_all),
     ("results", "thus excluding projects that, for example, only target Linux (host builds) or the chip of the previous "
      "development kit ESP8266",
      foreign_mostly_linux_esp8266),
@@ -926,8 +973,10 @@ CLAIMS = [
     ("results", "Provisioning without security mixes release lines with either default", n8_mixed),
     ("results", "Projects keep the defaults almost completely.", h1_supported),
     ("results", "This satisfies our criterion (decided in advance)", h1_supported),
-    ("results", "The least adhered-to tier 1 item is skipping verification of server certificates",
-     lambda d: (h1_supported(d)[0] and h1_lowest_is_n2(d)[0], h1_lowest_is_n2(d)[1])),
+    ("results", "items, at least 98\\,\\% of projects keep the default state. The three exceptions apply only once another option is "
+     "switched on: skipping server certificate verification",
+     h1_exceptions_conditional),
+    ("results", "items, at least 98\\,\\% of projects keep the default state.", h1_most_items_near_default),
     ("results", "when we restrict the analysis to projects that do commit a configuration file, the median (exploratory) share of projects that "
      "keep the item's default is still",
      h1_withconfig),
@@ -936,11 +985,12 @@ CLAIMS = [
     ("results", "the effect size is small (rank-biserial correlation", h2_small),
     ("results", "the difference between the two pooled rates is not statistically distinguishable from zero", h2_pooled_no_difference),
     ("results", "In our data, no project changes the value of one of these items without changing its state", h1_value_is_state),
-    ("results", "Both adjusted $p$-values are the smallest that our bootstrap can give", h3_p_at_floor),
+    ("results", "Both raw $p$-values lie at the resolution limit of our bootstrap (1/2,000), so the adjusted values are upper bounds",
+     h3_p_at_floor),
     ("results", "The cohorts are large for provisioning", h3_cohort_sizes),
     ("results", "Agreement is lower for rare protections (exploratory)", rt_rare_lower),
     ("results", "so for projects that commit only fragments, our shares of such protections may be too low", rt_rare_lower),
-    ("results", "Agreement is about the same with", rt_own_kconfig_same),
+    ("results", "Overall agreement, which common states dominate, is about the same with", rt_own_kconfig_same),
     ("results", "Almost all such pairs are items that the file omits but its release defines", file_tree_mostly_omitted),
     ("results", "none of them tier 1, both apply with different values", file_tree_no_tier1_value_difference),
     ("results", "Excluding these two items for full configuration files balances out the per-owner comparison", h2_without_residue_balanced),
@@ -971,11 +1021,12 @@ CLAIMS = [
     ("results", "and over all other file sizes together at least as many files as the search reported", coverage_outside),
     ("results", "are more likely to include a full configuration file", gap_composition),
     ("results", "and to be applications", gap_composition),
-    ("results", "They are about as likely to have no tier 1 deviations from ESP-IDF's defaults", gap_same_departures),
-    ("results", "or include at least one security-relevant configuration that weakens the default configuration", gap_same_departures),
-    ("threats", "Repositories missed by our first sampling frame differ in the types of configuration files and project classes they "
-     "contain", gap_composition),
-    ("threats", "but not in how often their projects deviate from defaults", gap_same_departures),
+    ("results", "We did not detect a clear difference in how often they have no tier 1 deviations from ESP-IDF's defaults", gap_same_departures),
+    ("results", "at least one security-relevant configuration that hardens the default configuration, or at least one that weakens it",
+     gap_same_departures),
+    ("threats", "For ESP-IDF, repositories missed by our first sampling frame differ in the types of configuration files and project "
+     "classes they contain", gap_composition),
+    ("threats", "but we did not detect a clear difference in how often their projects deviate from defaults", gap_same_departures),
     ("results", "which uncaptured projects are more likely to allow", gap_n8),
     ("results", "These are the estimates fixed in advance. They overstate coverage", coverage_overstated),
     ("results", "and the first frame captures such repositories with greater frequency", coverage_more_bins),
@@ -1014,19 +1065,18 @@ CLAIMS = [
     ("results", "The small difference we observe for H2 was not statistically significant when we limited attention to at most "
      "one project per repository owner",
      sens_h2_one_per_owner),
-    ("discussion", "for almost all options, almost all projects use ESP-IDF's default", h1_supported),
+    ("discussion", "items of H1, at least 98\\,\\% of projects keep ESP-IDF's default state, and the three exceptions apply only once "
+     "another option is switched on", h1_exceptions_conditional),
+    ("discussion", "items of H1, at least 98\\,\\% of projects keep ESP-IDF's default state", h1_most_items_near_default),
     ("discussion", "That is also true for security options that are not enabled by default (and rarely enabled by projects)", protections_stay_off),
     ("discussion", "and for weakening options that are not enabled by default (and almost never enabled)", weakenings_stay_off),
     ("discussion", "In our exploratory analysis this holds both for projects that commit their own configuration files and for "
      "projects that commit no configuration files at all",
      h1_withconfig),
-    ("discussion", "A default of ESP-IDF is therefore, in effect, the choice made for nearly every project that builds on it.", h1_supported),
+    ("discussion", "Default states thus dominate the configurations we reconstruct", h1_supported),
     ("discussion", "almost none of these projects explicitly configure this option against the new default", few_set_it),
     ("discussion", "still allow provisioning without security. To overcome this issue", full_files_keep_old),
-    ("discussion", "Deviations from ESP-IDF's defaults are rare, and they go both ways.", departures_rare),
-    ("discussion", "we find more hardening than weakening configurations, with most hardening configurations enabling the stack "
-     "protector provided by the compiler",
-     fragments_harden_more_m1),
+    ("discussion", "Deviations from ESP-IDF's defaults are rare, and they go both ways", departures_rare),
     ("discussion", "of them use the development mode (which is the default for this option", s2_development),
     ("discussion", "the tier 1 weakening configuration that the most owners make is enabling the option that unlocks insecure TLS "
      "configurations",
@@ -1045,8 +1095,15 @@ CLAIMS = [
     ("conclusion", "the change reaches projects using defaults files in a fresh build but does not extend to the majority of "
      "projects that checked in full configuration files",
      default_reaches_some),
-    ("conclusion", "framework defaults effectively determine the security configuration of open-source firmware projects built using ESP-IDF", h1_supported),
+    ("conclusion", "framework defaults effectively determine the committed security configuration of the open-source ESP-IDF projects we analyzed",
+     h1_supported),
     ("threats", "verified that it yields identical results for all projects", second_method),
+    # claims added in the second revision round of 2026-12-01
+    ("results", "A broader check also marks", zephyr_broad_consistent),
+    ("threats", "the weight of that one repository among", catalogue_bound_upper),
+    ("threats", "This bound covers only these two omissions", catalogue_bound_upper),
+    ("results", "projects without one whose build file names unresolved defaults files). None of these choices substantively affected",
+     selection_esp_small),
 ]
 
 

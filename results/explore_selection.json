@@ -1,0 +1,61 @@
+{
+ "note": "Exploratory, added 2026-12-01 in the second revision round. Not part of the frozen method.",
+ "projects_analysed": 83973,
+ "projects_setting_sdkconfig_defaults": 1479,
+ "marked_by_stratum_and_kind": {
+  "fragments:name_not_held": 65,
+  "fragments:outside_the_project": 145,
+  "fragments:set_twice_with_different_values": 121,
+  "fragments:variable": 169,
+  "full:name_not_held": 5,
+  "full:outside_the_project": 21,
+  "full:set_twice_with_different_values": 7,
+  "full:variable": 14,
+  "none:name_not_held": 18,
+  "none:outside_the_project": 234,
+  "none:set_twice_with_different_values": 45,
+  "none:variable": 250
+ },
+ "marked": 1094,
+ "marked_without_full_file": 1047,
+ "headline_shares": {
+  "B1": {
+   "all": 0.0010191977445949956,
+   "without_marked": 0.0010264110863645588
+  },
+  "S1": {
+   "all": 0.0012106586083933857,
+   "without_marked": 0.0012201480861746981
+  },
+  "M1": {
+   "all": 0.01527178929626497,
+   "without_marked": 0.015303685861909158
+  },
+  "N2": {
+   "all": 0.044200403586172325,
+   "without_marked": 0.04292088560548079
+  },
+  "B6": {
+   "all": 0.9910709613136043,
+   "without_marked": 0.9910349992330721
+  },
+  "N4": {
+   "all": 0.002907924267152173,
+   "without_marked": 0.0027877930899605783
+  },
+  "N8": {
+   "all": 0.3946180353202771,
+   "without_marked": 0.3920647700914258
+  },
+  "N7b": {
+   "all": 0.9393852323192668,
+   "without_marked": 0.9390976452777365
+  }
+ },
+ "largest_change_points": 0.2553265228851298,
+ "largest_change_points_without_N2": 0.2553265228851298,
+ "h1_median_all": 0.9989808022554051,
+ "h1_median_without_marked": 0.9989735889136354,
+ "h1_items_without_marked": 45,
+ "h1_supported_without_marked": true
+}
