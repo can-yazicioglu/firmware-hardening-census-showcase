@@ -4,9 +4,9 @@
 #   2. gate 2 (collection complete, no credential stored, upstream sets complete)
 #   3. the final analysis (scripts/run_analysis.sh final)
 #   4. gate 3 again on the final code, and the paper checks of gate 4 on the final data
-#   5. the hand check sample for the owner (out/hand_check/sheet.csv)
-# It stops at the first failing step. Until the owner has filled the hand check sheet, the paper shows a
-# placeholder for it, and the form check lists that placeholder with the others the owner fills.
+#   5. the hand check sample for an independent reader (out/hand_check/sheet.csv)
+# It stops at the first failing step. Until the reader has filled the hand check sheet, the paper shows a
+# placeholder for it, and the form check lists that placeholder with the other open placeholders.
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT" || exit 2

@@ -430,3 +430,23 @@ Run as `scripts/gate.sh 4` at commit `728d900`.
 Run at commit `728d900`. It supports the AI use declaration agreed with the owner on 2026-12-01: the owner rewrote the text in his own words, and some sentences keep the draft's wording.
 
 - MEASURED words of the accepted rewrite in runs of six or more words shared with the same chunk of the draft, and sentences identical to a draft sentence. Command: `python3 -I tools/rewrite_overlap.py paper/rewrite/rewrite-chunks.txt paper/rewrite/accepted-text.txt`. Output: `total: 15164 words, 1927 in shared runs of 6 words (12.7 %), 22 of 534 sentences identical to the draft`
+
+## 2026-12-01 01:50 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `9a34292`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 9a3429220400, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-01 01:55 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `beec9f5`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit beec9f52ea17, results.json ca51016e250d7cef, numbers.json dafafaf52411a306, numbers.tex 15ff3f728afb9217, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`

@@ -17,7 +17,8 @@ if [ -f out/analysis/old_tools.json ]; then extras+=(--extra oldtools=out/analys
 if [ -f out/analysis/explore_frame_gap.json ]; then extras+=(--extra gap=out/analysis/explore_frame_gap.json); fi
 # the second rater of the catalogue, once a person has filled the sheet and it was compared
 if [ -f out/second_rater/agreement.json ]; then extras+=(--extra rater2=out/second_rater/agreement.json); fi
-# the hand check (part B section 9) exists once the owner has filled the sheet and it was compared
+# the hand check (part B section 9) exists once an independent reader has filled the sheet and it was compared
+# (in this study an AI agent, with 20 of its rows confirmed by the owner, out/hand_check/spot.json)
 if [ -f out/hand_check/agreement.json ]; then extras+=(--extra hand=out/hand_check/agreement.json); fi
 if [ -f out/hand_check/spot.json ]; then extras+=(--extra handspot=out/hand_check/spot.json); fi
 if [ -f out/analysis/explore_rater_items.json ]; then extras+=(--extra rateritems=out/analysis/explore_rater_items.json); fi
