@@ -808,3 +808,69 @@ Run as `scripts/gate.sh 4` at commit `fe7118c`.
 - PASS the change list explains every change of the paper's text. Command: the listed pairs of old and new text applied to `paper/main.tex` and the six changed sections of commit `46ef901` (session script). Output: byte for byte the files of commit `fe7118c`.
 - PASS list of AI statements. Command: `python3 -I tools/ai_statements.py SHOWCASE_CLONE OUT.txt`. Output: both closing lines with their sections, and the references [9] Claude Opus 5.5 and [10] Claude Fable 5.2.
 - PASS readiness checks. Command: a spell check of the text of the built paper with the package pyspellchecker in the session workspace, and `pdffonts paper/main.pdf`. Output: 158 of 1,918 distinct words outside the dictionary, all of them names, technical terms or words joined at a line end by the text extraction, and 27 fonts, all embedded.
+
+## 2026-12-02 15:53 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `63d25f3`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 63d25f32a856, results.json 7ab26a8aeac8bb72, numbers.json 8562b1faae28e058, numbers.tex fc405182d78eeea6, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-02 16:12 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `63d25f3`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+- PASS Zephyr file selection selftest: replacement, merge order, negative test. Command: `scripts/as_census.sh python3 -I tools/selftest_zephyr_files.py`. Output: `zephyr file selection selftest: PASS (0 failing)`
+- PASS validation breakdown selftest: direction of a round trip difference, negative test. Command: `scripts/as_census.sh python3 -I tools/explore_validation.py --selftest catalogue/esp-idf.json`. Output: `validation breakdown selftest: PASS (0 failing)`
+
+## 2026-12-02 16:45 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `9c1e09c`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+- PASS Zephyr file selection selftest: replacement, merge order, negative test. Command: `scripts/as_census.sh python3 -I tools/selftest_zephyr_files.py`. Output: `zephyr file selection selftest: PASS (0 failing)`
+- PASS validation breakdown selftest: direction of a round trip difference, negative test. Command: `scripts/as_census.sh python3 -I tools/explore_validation.py --selftest catalogue/esp-idf.json`. Output: `validation breakdown selftest: PASS (0 failing)`
+
+## 2026-12-02 16:46 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `9c1e09c`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 9c1e09c48499, results.json 7ab26a8aeac8bb72, numbers.json 8562b1faae28e058, numbers.tex fc405182d78eeea6, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-02 16:49 GMT fifth feedback round, the strata described by the files that are read: PASS
+
+Checks behind the verdicts and the changes of the fifth feedback round (`paper/rewrite/feedback-round-5.md` in the private repository). The code and the paper are those of commit `9c1e09c`, at which gates 3 and 4 above passed. No output of the analysis changed.
+
+- PASS the version that the review was made from. Command: `sha256sum` and `pdfinfo` of the two PDFs that the owner sent, `pdftotext` of both compared page by page with the citation numbers masked (session script), `cmp` of the files of the LaTeX package of the afternoon with those of commit `63d25f3`, and `git log` of the public copy. Output: the PDF of the night has 519,370 bytes, the creation time 02:05:42 UTC and the SHA-256 7ef414bc..., the values that the review names, and the commit of the public copy that it names (505329e) is the sync of 02:29:09 UTC. The PDF of the afternoon (SHA-256 6e74bbaa...) has the text of the build of `63d25f3`, and its package holds `main.tex`, `numbers.tex`, `references.bib` and the ten section files of that commit byte for byte. The two PDFs differ on pages 2, 5, 8, 15 and 18 (the lines at the end of six sections) and on page 19 (the references) only, and every page starts and ends with the same words.
+- PASS stage 1 reproduces its recorded output. Command: `scripts/restore_census.sh` (output `blob files: 195111 restored, 195111 listed in packed.list` and `PASS census restored`), `scripts/build_reference_data.sh` (output `decision record reproduces the committed one` and `Zephyr reference list reproduces the committed one`, baselines and release dates equal to the restored ones), then `scripts/as_census.sh python3 -I src/tables.py data/census data/upstream` with a scratch directory for its output. Output: `stage1.json` identical to the stored one, `projects.jsonl` sha256 ed5dd494697c5b18 and `repos.jsonl` d250b8d02c731ffe, as recorded on 2026-12-02 at 02:21.
+- PASS what the projects of the none stratum hold. Command: session scripts that join the records of stage 2 (`esp_items.jsonl`, sha256 6079c29aa8340d3f) with `projects.jsonl` and the stored files. Output: 23,407 analysed projects in the none stratum. 17,012 hold no file whose name starts with `sdkconfig` in the project directory and 6,395 hold one (6,107 one with a configuration line). Stage 2 counts unused files (`n_sdkconfig_files_not_used`) for 6,150 of them (26.3 %), and 141 of these hold a defaults file of a chip target without its base file. 258 hold an `sdkconfig.defaults` without a configuration line. In the whole population stage 2 counts unused files for 30,669 of 83,973 projects (36.5 %, the share that the paper prints).
+- PASS the rule for a full file. Command: a session script over the same join. Output: 22,460 analysed projects hold a file named `sdkconfig`. 22,380 of these files are full files by the rule of `src/effective.py` (the header that the framework writes, or `FULL_MIN_LINES = 400`), which is the full stratum. The other 80 (72 projects of the none stratum, 8 of the fragments stratum) have no header and at most 391 configuration lines, and stage 2 does not read them. 18 of the 80 write a symbol of a catalogue item, 17 of them a tier 1 symbol.
+- PASS the new worded claims hold on the data. Command: `python3 -I tools/check_claims.py paper out/report out/analysis results.json`. Output: 145 claims hold. The seven new ones: `src/effective.py: FULL_MIN_LINES = 400, header pattern 'Automatically generated file|Project Configuration'`, `full 22380, fragments 38186 (0 without a read fragment), none 23407 (0 with one)`, `6150 of 23407 projects of the none stratum hold such files`, `0 of 23407 projects of the none stratum have an item away from its default`, `60566 projects, full 22380 plus fragments 38186` for the departures and for the models of Table 5, and `38186 projects, fragments stratum 38186`.
+- PASS negative tests of the seven new claim tests. Command: the test functions of `tools/check_claims.py` on changed copies of their inputs (session script): one record of the none stratum with a read fragment, 50 records of the none stratum without unused files, the same 50 with one item away from its default, `results.json` with one more project in the fragments stratum, and a copy of the tool next to a source with `FULL_MIN_LINES = 300`. Output: every test fails on its changed input (`none 23407 (1 with one)`, `0 of 50`, `1 of 50`, `full 22380 plus fragments 38187` and `fragments stratum 38187`, `FULL_MIN_LINES = 300`), and the 50 unchanged records pass.
+- PASS the page budget of the new wording. Command: `scripts/build_paper.sh` in a scratch copy with the proposed edits before the owner decided, `pdftotext -bbox-layout` and `tools/check_paper_form.py`. Output: 19 pages with every edit and the new AI wording, 0 lines too wide, every table, figure and section heading on its earlier page, and the last line of the biography at y 699.2 on page 19 (before 690.2). A variant with a count added in Section VII has 20 pages.
+- PASS the change list explains every change of the paper's text. Command: the listed pairs of old and new text applied to `paper/main.tex` and the four changed sections of commit `63d25f3` (session script). Output: byte for byte the files of commit `9c1e09c`, apart from two added comment lines of `paper/main.tex`, which the list names. No other file under `paper/` changed, and `paper/numbers.tex` has the sha256 fc405182d78eeea6 as before.
+- PASS the lines at the end of the sections. Command: `pdftotext -bbox-layout paper/main.pdf` and `python3 -I tools/ai_statements.py`. Output: ten lines of two printed lines each. The line that cites Claude Opus 5.5 [9] and Claude Fable 5.2 [10] ends Sections I, III, IV, V, VI, VII and VIII, and the line that cites Claude Opus 5.5 [9] alone ends Sections II, IX and X.
+- PASS the LaTeX package. Command: `scripts/make_latex_package.sh`. Output: `PASS the package compiles from scratch to the text of paper/main.pdf (Pages: 19)`, 67 files.
+- PASS readiness checks. Command: `pdffonts paper/main.pdf`, and the words of the text of the built paper compared with those of the version of the afternoon (session script). Output: 27 fonts, all embedded. Three new words (carries, construction, fifth), all spelled correctly, and seven strings that the text extraction joins at a line end. The spell check with the package pyspellchecker was not run in this round: the session's permission check refused the command that installs the package, and the limit was not bypassed.

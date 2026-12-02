@@ -47,6 +47,7 @@ class Data:
         self.xval = load(os.path.join(adir, "explore_validation.json"))
         self.xsel = load(os.path.join(adir, "explore_selection.json"))
         self.adir = adir
+        self.strata = None   # the counts of strata_counts, filled on first use
 
     def holm(self, key):
         return self.r["holm"][key]["reject_at_0.05"]
@@ -1039,6 +1040,91 @@ def zephyr_figure_top14(d):
     return ok, f"{len(set_items)} base items set, denominator {any_rule['projects']}"
 
 
+def strata_counts(d):
+    """Fifth revision round (2026-12-02): the paper describes the three strata by the files that stage 2 reads, not by
+    whether a project holds any configuration file. One pass over the items of stage 2 counts what the claims below
+    need, and the counts are kept on the data object so that the file is read once."""
+    if getattr(d, "strata", None) is None:
+        s = {"full": 0, "fragments": 0, "none": 0, "fragments_without_a_read_fragment": 0, "none_with_a_read_fragment": 0,
+             "none_away_from_a_default": 0, "none_with_unused_files": 0}
+        with open(os.path.join(d.adir, "esp_items.jsonl")) as f:
+            for line in f:
+                r = json.loads(line)
+                if r.get("foreign") or r.get("error") or "items" not in r:
+                    continue
+                s[r["stratum"]] += 1
+                if r["stratum"] == "fragments":
+                    s["fragments_without_a_read_fragment"] += r["n_fragments"] == 0
+                elif r["stratum"] == "none":
+                    s["none_with_a_read_fragment"] += r["n_fragments"] > 0
+                    s["none_with_unused_files"] += r["n_sdkconfig_files_not_used"] > 0
+                    # an item is away from its default when it has a departure, or when state and default state differ
+                    s["none_away_from_a_default"] += any(dep in ("hardening", "weakening") or (safe is not None and dsafe is not None and safe != dsafe)
+                                                         for _st, safe, _dst, dsafe, dep in r["items"].values())
+        d.strata = s
+    return d.strata
+
+
+def strata_follow_read_files(d):
+    """A project of the fragments stratum has at least one defaults file that stage 2 read (a selected file with a
+    configuration line), a project of the none stratum has none, and the three strata are the whole population."""
+    s, by = strata_counts(d), d.r["population"]["by_stratum"]
+    ok = (s["fragments_without_a_read_fragment"] == 0 and s["none_with_a_read_fragment"] == 0
+          and all(s[k] == by[k] for k in ("full", "fragments", "none")) and sum(by.values()) == d.r["population"]["projects"])
+    return ok, (f"full {s['full']}, fragments {s['fragments']} ({s['fragments_without_a_read_fragment']} without a read fragment), "
+                f"none {s['none']} ({s['none_with_a_read_fragment']} with one)")
+
+
+def full_file_rule(d):
+    """The rule for a full file that the definition states is the one of stage 2: the header that the framework writes,
+    or at least 400 configuration lines. Read from the source of src/effective.py."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "effective.py"), encoding="utf-8") as f:
+        src = f.read()
+    lines = re.search(r"^FULL_MIN_LINES = (\d+)$", src, re.MULTILINE)
+    header = re.search(r'^HEADER_FULL = re\.compile\(r"([^"]+)"\)$', src, re.MULTILINE)
+    used = "if HEADER_FULL.search(header) or len(values) >= FULL_MIN_LINES:" in src
+    ok = bool(lines) and int(lines.group(1)) == 400 and bool(header) and "Automatically generated file" in header.group(1) and used
+    return ok, f"src/effective.py: FULL_MIN_LINES = {lines.group(1) if lines else None}, header pattern {header.group(1) if header else None!r}"
+
+
+def none_can_hold_unread_files(d):
+    """Projects of the none stratum can hold files whose name starts with sdkconfig and that the default build does
+    not use (counted by stage 2), so the stratum does not mean that a project holds no configuration file at all."""
+    s = strata_counts(d)
+    ok = s["none"] > 0 and s["none_with_unused_files"] > 0
+    return ok, f"{s['none_with_unused_files']} of {s['none']} projects of the none stratum hold such files"
+
+
+def none_keeps_every_default(d):
+    """'by construction': no project of the none stratum has an item away from its default, in the items of stage 2."""
+    s = strata_counts(d)
+    ok = s["none"] > 0 and s["none_away_from_a_default"] == 0
+    return ok, f"{s['none_away_from_a_default']} of {s['none']} projects of the none stratum have an item away from its default"
+
+
+def with_configuration_is_two_strata(d):
+    """The numbers 'in the full and fragments strata' are those of the projects of exactly these two strata."""
+    by = d.r["population"]["by_stratum"]
+    e = x(d)["any_departure_by_stratum"]["with_configuration"]
+    ok = e["hardening"]["projects"] == e["weakening"]["projects"] == by["full"] + by["fragments"]
+    return ok, f"{e['hardening']['projects']} projects, full {by['full']} plus fragments {by['fragments']}"
+
+
+def h5_population_is_two_strata(d):
+    """The models of Table 5 are fitted on the projects of the full and fragments strata."""
+    by = d.r["population"]["by_stratum"]
+    n = d.r["h5_correlates"]["amended_with_configuration_only"]["projects"]
+    return n == by["full"] + by["fragments"], f"{n} projects in the models, full {by['full']} plus fragments {by['fragments']}"
+
+
+def explicit_population_is_fragments(d):
+    """The explicit choices of ESP-IDF projects are computed for the fragments stratum."""
+    e = d.r["explicit_choices_esp"]
+    by = d.r["population"]["by_stratum"]
+    ok = e["projects"] == e["any_tier1_item_set_to_safe"]["projects"] == by["fragments"]
+    return ok, f"{e['projects']} projects, fragments stratum {by['fragments']}"
+
+
 # (file, anchor, test). The anchor is plain text of the .tex file.
 # Re-anchored on 1 December 2026 to the owner's rewrite of the text. Each test is unchanged, and a claim is left out
 # only where the rewrite no longer makes it (the abstract no longer says that departures are rare in both directions,
@@ -1052,7 +1138,7 @@ CLAIMS = [
      "built with this framework commit",
      h1_supported),
     ("introduction", "Overall, we find that the median percentage of projects that keep ESP-IDF's default state is", h1_supported),
-    ("results", "when we restrict the analysis to projects that do commit a configuration file, the median (exploratory) share of projects that "
+    ("results", "when we restrict the analysis to the other two strata, the median (exploratory) share of projects that "
      "keep the item's default is still", h1_withconfig_same),
     ("introduction", "Security features that are disabled by default are rarely enabled by projects", protections_stay_off),
     ("introduction", "If ESP-IDF changes its default configuration to a more secure one, only some projects inherit this change", default_reaches_some),
@@ -1093,7 +1179,7 @@ CLAIMS = [
      "switched on: skipping server certificate verification",
      h1_exceptions_conditional),
     ("results", "items, at least 98\\,\\% of projects keep the default state.", h1_most_items_near_default),
-    ("results", "when we restrict the analysis to projects that do commit a configuration file, the median (exploratory) share of projects that "
+    ("results", "when we restrict the analysis to the other two strata, the median (exploratory) share of projects that "
      "keep the item's default is still",
      h1_withconfig),
     ("results", "\\emph{H2.} Projects rarely deviate from the defaults, in either direction.", departures_rare),
@@ -1192,8 +1278,7 @@ CLAIMS = [
     ("discussion", "items of H1, at least 98\\,\\% of projects keep ESP-IDF's default state", h1_most_items_near_default),
     ("discussion", "That is also true for security options that are not enabled by default (and rarely enabled by projects)", protections_stay_off),
     ("discussion", "and for weakening options that are not enabled by default (and almost never enabled)", weakenings_stay_off),
-    ("discussion", "In our exploratory analysis this holds both for projects that commit their own configuration files and for "
-     "projects that commit no configuration files at all",
+    ("discussion", "In our exploratory analysis this holds both in the full and fragments strata and in the no configuration stratum",
      h1_withconfig),
     ("discussion", "Default states thus dominate the configurations we reconstruct", h1_supported),
     ("discussion", "almost none of these projects explicitly configure this option against the new default", few_set_it),
@@ -1228,6 +1313,17 @@ CLAIMS = [
     ("threats", "This bound covers only these two omissions", catalogue_bound_upper),
     ("results", "projects without one whose build file names unresolved defaults files). None of these choices substantively affected",
      selection_esp_small),
+    # Fifth revision round (2026-12-02): the strata are described by the files that stage 2 reads. The three anchors above that
+    # held the earlier short forms ("projects that commit a configuration file") moved to the new wording with their tests.
+    ("method", "when its \\sym{sdkconfig} is a full configuration file (it carries ESP-IDF's generated header or at least 400 "
+     "configuration lines)", full_file_rule),
+    ("method", "when it has no full file but at least one selected defaults file (see below) holds a configuration line, and the no "
+     "configuration stratum (none) otherwise", strata_follow_read_files),
+    ("method", "A project of the none stratum can thus hold configuration files that we do not read", none_can_hold_unread_files),
+    ("results", "Projects of the no configuration stratum keep every default by construction", none_keeps_every_default),
+    ("results", "In the full and fragments strata, these numbers are", with_configuration_is_two_strata),
+    ("results", "using the projects of the full and fragments strata", h5_population_is_two_strata),
+    ("results", "Of ESP-IDF projects in the fragments stratum", explicit_population_is_fragments),
 ]
 
 

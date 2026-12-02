@@ -15,7 +15,7 @@ Both are configured with Kconfig, the configuration language of the Linux kernel
 - The build writes the complete result to `sdkconfig`, a full configuration file. Many projects commit it. It records every visible symbol, also those that the developer never touched.
 - The effective configuration is what the build would use. We compute it with the framework's own Kconfig library (esp-idf-kconfig), for the release line of the project and its chip, exactly as `idf.py` would.
 
-The study's strata follow this: full (the project commits a full file), fragments (only defaults files) and none (no configuration file, so the defaults decide everything).
+The study's strata follow the files that the pipeline reads: full (the project's `sdkconfig` is a full file, which carries the header that the framework writes or at least 400 configuration lines), fragments (no full file, and at least one defaults file that the build reads holds a configuration line) and none (neither, so the defaults decide everything). A project of the none stratum can still hold other configuration files, for example for continuous integration or for another chip, which the pipeline does not read.
 
 ## 3. Defaults, departures and polarity
 

@@ -302,7 +302,7 @@ def h4(rows):
 
 def h5(rows, repos, arch):
     """Both versions of the correlate models: as frozen in part B 1.0, and as amended in 1.1, which leaves out
-    projects of the none stratum (no configuration file, so no departure is possible) to avoid separation."""
+    projects of the none stratum (no configuration file that stage 2 reads, so no departure is possible) to avoid separation."""
     out = {"preregistered": h5_fit(rows, repos, arch)}
     out["amended_with_configuration_only"] = h5_fit([r for r in rows if r["stratum"] != "none"], repos, arch)
     # the amended model is the confirmatory one from version 1.1 on
