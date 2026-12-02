@@ -1175,10 +1175,10 @@ CLAIMS = [
     ("results", "Provisioning without security mixes release lines with either default", n8_mixed),
     ("results", "Projects keep the defaults almost completely.", h1_supported),
     ("results", "This satisfies our criterion (decided in advance)", h1_supported),
-    ("results", "items, at least 98\\,\\% of projects keep the default state. The three exceptions apply only once another option is "
+    ("results", "items, at least 98\\% of projects keep the default state. The three exceptions apply only once another option is "
      "switched on: skipping server certificate verification",
      h1_exceptions_conditional),
-    ("results", "items, at least 98\\,\\% of projects keep the default state.", h1_most_items_near_default),
+    ("results", "items, at least 98\\% of projects keep the default state.", h1_most_items_near_default),
     ("results", "when we restrict the analysis to the other two strata, the median (exploratory) share of projects that "
      "keep the item's default is still",
      h1_withconfig),
@@ -1187,7 +1187,7 @@ CLAIMS = [
     ("results", "the effect size is small (rank-biserial correlation", h2_small),
     ("results", "the difference between the two pooled rates is not statistically distinguishable from zero", h2_pooled_no_difference),
     ("results", "In our data, no project changes the value of one of these items without changing its state", h1_value_is_state),
-    ("results", "so both raw $p$-values are reported at the floor of 1/2,000 and the adjusted values follow from that floor",
+    ("results", "so both raw $p$-values are reported at the floor of 1/2,000, and the adjusted values follow from that floor",
      h3_p_at_floor),
     ("results", "with a defaults file and stated release evidence on release line 6.0 or later", h3_fragments_stated_evidence),
     ("results", "the fragments of \\N{xval.rt.B1.missed} do not enable it", rt_missed_means_unsafe),
@@ -1246,13 +1246,13 @@ CLAIMS = [
     ("results", "Their repositories are more likely, however, to only contain project build files whose content ten or more "
      "collected repositories share",
      gap_copied),
-    ("threats", "Our pre-specified coverage estimate is biased toward overestimating coverage as our sampling design "
+    ("threats", "Our pre-specified coverage estimate is biased toward overestimating coverage, as our sampling design "
      "oversamples repositories with many configuration files",
      coverage_overstated),
     ("threats", "approximately one in five indexed GitHub repositories containing a Zephyr application is missing from our "
      "population",
      coverage_zephyr_one_in_five),
-    ("results", "disagreements on unit are cases where our pipeline counts a directory as a project but the AI agent does not", hand_unit_direction),
+    ("results", "disagreements on unit are cases where our pipeline counts a directory as a project, but the AI agent does not", hand_unit_direction),
     ("results", "found all \\N{hand.spot.confirmed} answers to be correct", hand_spot_all),
     ("results", "ESP-IDF's build system uses the default chip unless the developer overrides it", hand_target_inferred_low),
     ("results", "there are no catalog items that are safe by default on one chip and unsafe by default on another chip within "
@@ -1266,16 +1266,16 @@ CLAIMS = [
     ("results", "the only one that differs substantively between captured and uncaptured projects", gap_other_items),
     ("results", "would have reported the fragments stratum on explicit settings only if this number had been below", round_trip),
     ("results", "or for N2, skipping server certificate verification, which is based on few projects", sensitivity_n2),
-    ("results", "None of these choices substantively affected the percentage of projects in the safe state for the headline items B1, S1, M1, B6 and N4",
+    ("results", "None of these choices substantively affected the percentage of projects in the safe state for the headline items B1, S1, M1, B6, and N4",
      sens_others_small),
     ("results", "The two items whose default depends on the release line do depend on these choices", sens_flips_depend),
     ("results", "H1 held in all subsets we examined", sens_h1_all),
     ("results", "The small difference we observe for H2 was not statistically significant when we limited attention to at most "
      "one project per repository owner",
      sens_h2_one_per_owner),
-    ("discussion", "items of H1, at least 98\\,\\% of projects keep ESP-IDF's default state, and the three exceptions apply only once "
+    ("discussion", "items of H1, at least 98\\% of projects keep ESP-IDF's default state, and the three exceptions apply only once "
      "another option is switched on", h1_exceptions_conditional),
-    ("discussion", "items of H1, at least 98\\,\\% of projects keep ESP-IDF's default state", h1_most_items_near_default),
+    ("discussion", "items of H1, at least 98\\% of projects keep ESP-IDF's default state", h1_most_items_near_default),
     ("discussion", "That is also true for security options that are not enabled by default (and rarely enabled by projects)", protections_stay_off),
     ("discussion", "and for weakening options that are not enabled by default (and almost never enabled)", weakenings_stay_off),
     ("discussion", "In our exploratory analysis this holds both in the full and fragments strata and in the no configuration stratum",

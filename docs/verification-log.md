@@ -874,3 +874,51 @@ Checks behind the verdicts and the changes of the fifth feedback round (`paper/r
 - PASS the lines at the end of the sections. Command: `pdftotext -bbox-layout paper/main.pdf` and `python3 -I tools/ai_statements.py`. Output: ten lines of two printed lines each. The line that cites Claude Opus 5.5 [9] and Claude Fable 5.2 [10] ends Sections I, III, IV, V, VI, VII and VIII, and the line that cites Claude Opus 5.5 [9] alone ends Sections II, IX and X.
 - PASS the LaTeX package. Command: `scripts/make_latex_package.sh`. Output: `PASS the package compiles from scratch to the text of paper/main.pdf (Pages: 19)`, 67 files.
 - PASS readiness checks. Command: `pdffonts paper/main.pdf`, and the words of the text of the built paper compared with those of the version of the afternoon (session script). Output: 27 fonts, all embedded. Three new words (carries, construction, fifth), all spelled correctly, and seven strings that the text extraction joins at a line end. The spell check with the package pyspellchecker was not run in this round: the session's permission check refused the command that installs the package, and the limit was not bypassed.
+
+## 2026-12-02 18:32 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `9c24719`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 9c247194eff6, results.json 7ab26a8aeac8bb72, numbers.json 8562b1faae28e058, numbers.tex fc405182d78eeea6, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-02 19:19 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `957a108`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 957a1085231c, results.json 7ab26a8aeac8bb72, numbers.json 8562b1faae28e058, numbers.tex fc405182d78eeea6, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-02 19:31 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `957a108`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+- PASS Zephyr file selection selftest: replacement, merge order, negative test. Command: `scripts/as_census.sh python3 -I tools/selftest_zephyr_files.py`. Output: `zephyr file selection selftest: PASS (0 failing)`
+- PASS validation breakdown selftest: direction of a round trip difference, negative test. Command: `scripts/as_census.sh python3 -I tools/explore_validation.py --selftest catalogue/esp-idf.json`. Output: `validation breakdown selftest: PASS (0 failing)`
+
+## 2026-12-02 19:32 GMT Paperpal round, the grammar fixes of the Paperpal Preflight edited file: PASS
+
+Checks behind the verdicts and the changes of the Paperpal round (`paper/rewrite/paperpal-round.md` in the private repository). The paper and the code are those of commit `957a108` (with `20faa77` and `b9df75b` before it), at which gate 4 above passed and gate 3 above passed. No output of the analysis changed.
+
+- PASS the version that the edited file was made from. Command: `sha256sum` and `pdfinfo` of the three files the owner attached, `cmp` of the files of his zip with those of commit `9c24719`, and a session script that rebuilds the original text of the edited file from its PDF (pdfplumber, red characters with a line through the middle are deletions, with a line under them insertions) and compares it with `pdftotext` of the round5 build by runs of five words. Output: the edited file has 46 pages (Microsoft Office Word, Aspose.Words for Java 23.5.0, created 2026-12-02 17:17:10 UTC, SHA-256 8f692df73ced352b...). The zip holds 67 files, its 65 sources equal those of `9c24719` byte for byte and its main.pdf has SHA-256 f0673b66a7924d4a (round5). The owner's PDF has SHA-256 af8cc26c... and 18,304 words equal to a new build of `9c24719`. Every sentence of the rebuilt original is in the round5 text. The words that differ are page furniture, labels inside the figures, table cells, quotation marks, hyphens and spaces lost at line ends, and the space before the percent sign.
+- PASS every tracked edit judged. Command: session scripts that list the 977 clusters of tracked changes with their sentences, and a reading of each against the LaTeX source. Output: 59 applied, 3 partly applied, 8 applied with the owner's yes inside the AI declaration, 3 applied as the approved cut, 904 not applied, each with its reason in the change list. Four comments: one real (the space before the percent sign), three false. Three technical flags, all false: all six figures and five tables are cited in order in the LaTeX, the bibliography has 40 entries for 40 cited keys with no nocite, and Tables 1 to 5 appear in order in the PDF.
+- PASS the style rules used. Command: the IEEE Editorial Style Manual for Authors (Google document linked from the IEEE Author Center page of that name) and Merriam-Webster's entries self- and self-test, read in the owner's Chrome on 2026-12-02. Output: Section III.A rule 2 (serial comma), rule 3 (parenthetic expressions between commas), Percentages and Decimals ("Only 2% of the transformers failed the test", the symbol repeated in ranges), Hyphenation Rules (Merriam-Webster first spelling, consistency in an article), That (restrictive) and Which (nonrestrictive). Merriam-Webster has no entry self-test and writes the combining form self- with a hyphen.
+- PASS the page budget. Command: session scripts that apply each edit alone, or a set of edits, to a copy of the paper, build it with `scripts/build_paper.sh` and measure the position of the last word of page 19 (`pdftotext -bbox-layout`). Output: before the round, Machinery. at y 699.2 (yMax) on page 19. All fixes gave 20 pages (the end-of-document mark on page 20). The percent sign without space alone saves two lines. Two paragraphs grow by a line: IV-F (edits 423 and 424) and VII (edits 891, 898, 909 and 910). With the cut a, b and c that the owner chose and the AI wording: 19 pages, Machinery. at y 699.2 again (yMin 692.1).
+- PASS the change list against the LaTeX. Command: session script that applies `paper/rewrite/paperpal-round-edits.json` (103 exact replacements, each found once) to the files of `9c24719` and compares the result with `b9df75b`. Output: 12 files, all equal byte for byte.
+- PASS the paper checks. Command: `scripts/check_paper.sh out/report results.json`. Output: 19 pages, abstract 244 words (a number and its percent sign now count as one word), 9 index terms, 0 overfull lines, 145 claims hold. Eight anchors in `tools/check_claims.py` moved to the new wording, no test changed.
+- PASS readiness checks. Command: `pdffonts paper/main.pdf` and pyspellchecker 0.9.1 (installed with `pip install --target /tmp/spell pyspellchecker`) over the words of the built PDF compared with the round5 build. Output: 27 fonts, all embedded. 188 unknown words against 192 before (names, symbols, technical terms), no new unknown word. New words in the text: approval, inspecting, punctuation, self (in self-test), suggested.
+- PASS the LaTeX package. Command: `scripts/make_latex_package.sh`. Output: `PASS the package compiles from scratch to the text of paper/main.pdf (Pages: 19)`, 67 files, its sources equal those of `957a108`.
