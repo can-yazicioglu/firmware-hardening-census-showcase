@@ -1035,3 +1035,13 @@ The files that the owner submits, built from the paper and code of commit `dd6ea
 - PASS the journal's submission checklist. Command: its 18 items read again from the live page (modified 2026-11-23) and each checked against the files. Output: every item that applies is met. No supplementary material, no video, no opposed reviewers, and no list of updates because it is a first submission
 - OPEN the tag `v1.0` of the public copy. The workspace could not create it: the session's git proxy refused the push of a tag (HTTP 403) and the write through the GitHub API. It is to be set on `d75abed`, the public commit that matches these files, before the paper is submitted, because Section IX and the README name it
 - Note on times: the entry above with the checks behind the changes of the round is headed 23:25. It was written at 23:21, as the commit that added it shows, so its heading is four minutes ahead. The checks it lists ran between 23:03 and 23:21
+
+## 2026-12-02 23:53 GMT closing checks of the last round before submission: PASS
+
+Checks made after the files were sent to the owner. Nothing in the paper, the code or the outputs changed after commit `dd6eaf1`.
+
+- PASS the ORCID record. Command: the public record of the author's ORCID iD read in the owner's browser at 23:40. Output: public and filled, and the name on the record is spelled as the paper prints it
+- PASS no affiliation left, repeated on the files as sent. Command: the search of the entry above run again at 23:52 on `Secure-by-Default-submission.pdf`, the unpacked zip and the tracked files of both repositories. Output: the same result. In the PDF and the package only the city in the author line and the two sentences of the biography. In the public copy only names of other people's repositories and one publisher name. Every commit of both repositories carries the personal address
+- PASS CI. Command: the runs of both repositories read from the GitHub API. Output: success at `3a19724` (private) and at `96527ed` (public), the heads before this entry
+- Note on the package: the entry above says that the zip holds 68 files at its top level. Exactly: the zip has no enclosing folder, 53 of its 68 files are at its top level (`main.tex`, `main.bbl` and `main.pdf` among them) and 15 are in the folders `sections` and `figures`
+- OPEN, as above: the tag `v1.0` of the public copy on `d75abed`
