@@ -775,3 +775,36 @@ Run as `scripts/gate.sh 4` at commit `898384c`.
 - PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
 - PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
 - PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit 898384c9971e, results.json 7ab26a8aeac8bb72, numbers.json 8562b1faae28e058, numbers.tex fc405182d78eeea6, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-02 15:26 GMT gate 3: PASS
+
+Run as `scripts/gate.sh 3` at commit `fe7118c`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS prose style. Command: `scripts/check_prose.sh`. Output: `PASS prose style: no em dash, en dash or semicolon in prose`
+- PASS upstream reference sets hold every file of the pinned clones. Command: `upstream_sets_complete`. Output: `reference set sizes: esp-idf 132555, zephyr 275755, sdk-nrf 93054, mcuboot 4346. Files of the pinned clones missing from them: esp-idf 0, zephyr 0`
+- PASS analysis stages refuse root. Command: `refuses_root src/tables.py`. Output: `exit=1 message=refusing to run as root. Use scripts/as_census.sh`
+- PASS resolver selftest: ground truth, negative test, official tool agreement. Command: `scripts/as_census.sh /opt/census-venv/bin/python -I tools/selftest_resolver.py data/kconfig-history/esp-idf out/baselines/esp-idf`. Output: `PASS official tool agreement: cases 180, symbols compared 242579, cases with a difference 0`
+- PASS pipeline selftest with planted ground truth, both frameworks. Command: `scripts/as_census.sh python3 -I tools/selftest_pipeline.py data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json /opt/census-venv/bin/python catalogue/zephyr.json`. Output: `pipeline selftest: all planted values came out, clean projects gave no departure`
+- PASS statistics code agrees with reference libraries. Command: `scripts/as_census.sh python3 -I tools/selftest_stats.py`. Output: `statistics selftest: all checks passed`
+- PASS Zephyr file selection selftest: replacement, merge order, negative test. Command: `scripts/as_census.sh python3 -I tools/selftest_zephyr_files.py`. Output: `zephyr file selection selftest: PASS (0 failing)`
+- PASS validation breakdown selftest: direction of a round trip difference, negative test. Command: `scripts/as_census.sh python3 -I tools/explore_validation.py --selftest catalogue/esp-idf.json`. Output: `validation breakdown selftest: PASS (0 failing)`
+
+## 2026-12-02 15:26 GMT gate 4: PASS
+
+Run as `scripts/gate.sh 4` at commit `fe7118c`.
+
+- PASS python lint clean. Command: `python3 -m ruff check src tools`. Output: `All checks passed!`
+- PASS shell lint clean. Command: `shell_lint`. Output: ``
+- PASS paper on the final data: build, prose, acronyms, form, worded claims. Command: `scripts/check_paper.sh out/report results.json`. Output: `paper checks: PASS (0 failing)`
+- PASS README results table matches the paper's numbers (rule 5.4). Command: `python3 -I tools/readme_results.py check README.md paper/numbers.tex`. Output: `README results table matches paper/numbers.tex`
+- PASS fingerprint of the final data, so every number of the paper traces to this entry (rule 5.4). Command: `final_fingerprint`. Output: `commit fe7118c6e40b, results.json 7ab26a8aeac8bb72, numbers.json 8562b1faae28e058, numbers.tex fc405182d78eeea6, coverage.json 2da0b627d3950338, resolver_selftest.json fc902b004fa23399, projects 83973 repositories 29317 owners 21839 H1 median 0.999 Holm family 11`
+
+## 2026-12-02 15:27 GMT follow-up of the fourth feedback round, the published record of a reference and the closing lines: PASS
+
+- PASS the reference to Potyondy et al. follows its published record. Command: three pages opened in the owner's browser with his leave (2026-12-02, 15:15 to 15:20): `https://dblp.org/rec/conf/ewsn/PotyondyRSTP24.html`, `https://doi.org/10.3217/13Y1-GP03` and `https://api.datacite.org/dois/10.3217/13y1-gp03` (and `https://doi.org/doiRA/10.3217/13Y1-GP03` for the registration agency). Output: DBLP gives the five authors, 'Workshop: Tabula Rasa: Starting Safe Stays Safe.', EWSN 2024, pages 301 to 305 and the DOI. The DOI resolves to the record of the ACM Digital Library with the same title and authors, 'EWSN '24: Proceedings of the 2024 International Conference on Embedded Wireless Systems and Networks', pages 301 to 305, published 10 December 2024, and no retraction notice. The registration agency is DataCite, and its record gives the same five creators and title, the publisher Graz University of Technology and the year 2024.
+- PASS the closing lines of the sections. Command: `pdftotext paper/main.pdf -` and a count of both wordings. Output: 6 lines that cite Claude Opus 5.5 [9] and Claude Fable 5.2 [10] (Sections I, III, IV, V, VII and VIII) and 4 that cite Claude Opus 5.5 [9] alone (Sections II, VI, IX and X), each on two printed lines. 19 pages, the right column of the last page ends at y 690.2.
+- PASS the change list explains every change of the paper's text. Command: the listed pairs of old and new text applied to `paper/main.tex` and the six changed sections of commit `46ef901` (session script). Output: byte for byte the files of commit `fe7118c`.
+- PASS list of AI statements. Command: `python3 -I tools/ai_statements.py SHOWCASE_CLONE OUT.txt`. Output: both closing lines with their sections, and the references [9] Claude Opus 5.5 and [10] Claude Fable 5.2.
+- PASS readiness checks. Command: a spell check of the text of the built paper with the package pyspellchecker in the session workspace, and `pdffonts paper/main.pdf`. Output: 158 of 1,918 distinct words outside the dictionary, all of them names, technical terms or words joined at a line end by the text extraction, and 27 fonts, all embedded.

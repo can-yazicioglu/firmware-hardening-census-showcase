@@ -34,8 +34,8 @@ every number of the text, generated from the analysis output, so a number is cha
 text. references.bib holds the references. The class ieeeaccess.cls and its fonts, logos and style files come
 from the official IEEE Access LaTeX template of 13 May 2026. main.pdf is the compiled paper.
 
-The AI use declaration is in the Acknowledgment, in a line at the end of every numbered section (the macro
-\aitext in main.tex), in the Software subsection (IV-H) and in the Reliability paragraph (VII).
+The AI use declaration is in the Acknowledgment, in a line at the end of every numbered section (the macros
+\aitext and \aitextrev in main.tex), in the Software subsection (IV-H) and in the Reliability paragraph (VII).
 EOF
 ( cd "$D" && pdflatex -interaction=nonstopmode main >/dev/null && bibtex main >/dev/null \
   && pdflatex -interaction=nonstopmode main >/dev/null && pdflatex -interaction=nonstopmode main >/dev/null ) \

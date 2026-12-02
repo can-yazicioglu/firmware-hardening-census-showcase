@@ -10,6 +10,7 @@ public showcase (files identical to the private copy are named once), and the co
 repositories that mention AI use.
 """
 import importlib.util
+import json
 import os
 import re
 import subprocess
@@ -80,18 +81,25 @@ def paper_part(r, cv):
     body = [(k, line) for k, line in enumerate(main[i + 1:j], i + 2) if line.strip() and not line.lstrip().startswith("%")]
     r.sub(f"1.1 Acknowledgment (paper/main.tex line {body[0][0]})")
     r.w(plain(cv, " ".join(line for _, line in body)))
-    n, macro = next((k, line) for k, line in enumerate(main, 1) if line.startswith("\\newcommand{\\aitext}"))
-    r.sub(f"1.2 The line at the end of every numbered section (macro \\aitext, paper/main.tex line {n})")
-    r.w(plain(cv, re.search(r"\\itshape (.*?)\}\\par\}$", macro).group(1)))
-    r.w("It is printed at the end of these sections:")
-    for s in SECTIONS:
-        cur = None
-        for k, line in enumerate(lines(os.path.join(PRIV, "paper", "sections", f"{s}.tex")), 1):
-            m = re.match(r"\\section\{([^}]*)\}", line)
-            if m:
-                cur = m.group(1)
-            if line.strip() == "\\aitext":
-                r.w(f"  - Section {cur} (paper/sections/{s}.tex line {k})")
+    # Every numbered section ends with one of two lines: \aitext, or \aitextrev in the sections that the fourth
+    # revision round changed, which also cites the system of that round (since 2026-12-02).
+    r.sub("1.2 The line at the end of every numbered section (macros \\aitext and \\aitextrev of paper/main.tex)")
+    for name in ("aitext", "aitextrev"):
+        found = [(k, line) for k, line in enumerate(main, 1) if line.startswith("\\newcommand{\\" + name + "}")]
+        if not found:
+            continue
+        n, macro = found[0]
+        r.w(f"\\{name} (paper/main.tex line {n}):")
+        r.w(plain(cv, re.search(r"\\itshape (.*?)\}\\par\}$", macro).group(1)))
+        r.w("It is printed at the end of these sections:")
+        for s in SECTIONS:
+            cur = None
+            for k, line in enumerate(lines(os.path.join(PRIV, "paper", "sections", f"{s}.tex")), 1):
+                m = re.match(r"\\section\{([^}]*)\}", line)
+                if m:
+                    cur = m.group(1)
+                if line.strip() == "\\" + name:
+                    r.w(f"  - Section {cur} (paper/sections/{s}.tex line {k})")
     passages = [("method", r"^\\subsection\{Software\}", 1, "1.3 Software note, Section IV-H"),
                 ("threats", r"^\\emph\{Reliability\.\}", 0, "1.4 Reliability paragraph, Section VII"),
                 ("threats", r"^We only performed a single rating process", 0, "1.5 Catalog rating, Section VII"),
@@ -102,10 +110,19 @@ def paper_part(r, cv):
         k = next(k for k, line in enumerate(src) if re.search(pat, line)) + offset
         r.sub(f"{label} (paper/sections/{s}.tex line {k + 1})")
         r.w(plain(cv, src[k]))
-    r.sub("1.8 The reference of the AI system (paper/references.json, made into paper/references.bib)")
+    # The entries come from the source of the references, and the PDF gives each its number. The style prints a rule
+    # in place of the author's name when two references of one author follow each other, so the number is found by the title.
+    r.sub("1.8 The references of the AI systems (paper/references.json, made into paper/references.bib)")
     pdf = subprocess.run(["pdftotext", os.path.join(PRIV, "paper", "main.pdf"), "-"], capture_output=True, text=True, check=True).stdout
-    m = re.search(r"\[(\d+)\] (Anthropic.*?Available:\s*\S+)", pdf, re.DOTALL)
-    r.w(f"[{m.group(1)}] " + " ".join(m.group(2).split()) if m else "not found in the PDF")
+    with open(os.path.join(PRIV, "paper", "references.json"), encoding="utf-8") as fh:
+        refs = {e["key"]: e for e in json.load(fh)["entries"]}
+    for key in ("claude", "claudefable"):
+        e = refs.get(key)
+        if e is None:
+            continue
+        m = re.search(r"\[(\d+)\] [^\[\]]{0,40}" + re.escape(e["title"]), pdf)
+        number = m.group(1) if m else "not cited in the PDF"
+        r.w(f"[{number}] {e['authors'][0].strip('{}')}, \"{e['title']},\" {e['year']}, {e['note']}. Accessed {e['accessed']}. Available: {e['url']}")
     r.sub("1.9 Comments in the LaTeX source (not printed)")
     for k, line in enumerate(main, 1):
         if line.lstrip().startswith("%") and re.search(r"\bAI\b|Claude|author", line):
