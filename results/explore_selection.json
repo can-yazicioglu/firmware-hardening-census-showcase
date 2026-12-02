@@ -28,34 +28,110 @@
    "without_marked": 0.0012201480861746981
   },
   "M1": {
-   "all": 0.01527178929626497,
-   "without_marked": 0.015303685861909158
+   "all": 0.015237410243745564,
+   "without_marked": 0.01526891411400271
   },
   "N2": {
    "all": 0.044200403586172325,
    "without_marked": 0.04292088560548079
   },
   "B6": {
-   "all": 0.9910709613136043,
-   "without_marked": 0.9910349992330721
+   "all": 0.991106960230235,
+   "without_marked": 0.9910714297601818
   },
   "N4": {
    "all": 0.002907924267152173,
    "without_marked": 0.0027877930899605783
   },
   "N8": {
-   "all": 0.3946180353202771,
-   "without_marked": 0.3920647700914258
+   "all": 0.39465864070953655,
+   "without_marked": 0.3921058888307636
   },
   "N7b": {
-   "all": 0.9393852323192668,
-   "without_marked": 0.9390976452777365
+   "all": 0.939423495450429,
+   "without_marked": 0.9391363791097166
   }
  },
- "largest_change_points": 0.2553265228851298,
- "largest_change_points_without_N2": 0.2553265228851298,
+ "largest_change_points": 0.2552751878772963,
+ "largest_change_points_without_N2": 0.2552751878772963,
  "h1_median_all": 0.9989808022554051,
  "h1_median_without_marked": 0.9989735889136354,
  "h1_items_without_marked": 45,
- "h1_supported_without_marked": true
+ "h1_supported_without_marked": true,
+ "target_files_without_base": {
+  "note": "Exploratory, added 2026-12-02 after a fourth pre-submission review. The corrected rule reads the defaults file of a chip target only next to a named file that exists, as the framework's build does. The rule frozen before the analysis read it also without that file.",
+  "projects_holding_a_target_file_without_its_base_file": 175,
+  "projects_moved_between_strata": {
+   "fragments_to_none": 141
+  },
+  "projects_moved_from_fragments_to_none": 141,
+  "projects_with_a_full_file": 34,
+  "pairs_of_project_and_item_that_change": 51,
+  "pairs_that_change_by_item": {
+   "S3f": 12,
+   "L2": 7,
+   "L1": 6,
+   "B4": 3,
+   "L4": 3,
+   "L5": 3,
+   "T3": 3,
+   "T8": 3,
+   "L4b": 2,
+   "T6": 2,
+   "B5": 1,
+   "B6": 1,
+   "M1": 1,
+   "N7a": 1,
+   "N7b": 1,
+   "N8": 1,
+   "T5": 1
+  },
+  "strata_frozen_rule": {
+   "fragments": 38327,
+   "full": 22380,
+   "none": 23266
+  },
+  "strata_corrected_rule": {
+   "fragments": 38186,
+   "full": 22380,
+   "none": 23407
+  },
+  "safe_share_frozen_rule": {
+   "B4": 0.010507634125961741,
+   "B5": 0.9825077569298111,
+   "B6": 0.991070961313608,
+   "L1": 0.9926953158508671,
+   "L2": 0.0013677355722255125,
+   "L5": 0.9998896497831771,
+   "M1": 0.015271789296265305,
+   "N7a": 0.9960902387466688,
+   "N7b": 0.9393852323192551,
+   "N8": 0.39461803532029,
+   "T3": 0.9793217583473139,
+   "T6": 0.01041814439788053,
+   "T8": 0.9954259487292575
+  },
+  "safe_share_corrected_rule": {
+   "B4": 0.010524364875764062,
+   "B5": 0.9825434743084521,
+   "B6": 0.9911069602302388,
+   "L1": 0.992672725353964,
+   "L2": 0.0013699365652381841,
+   "L5": 0.9998894851461129,
+   "M1": 0.015237410243745898,
+   "N7a": 0.9961262326802583,
+   "N7b": 0.9394234954504171,
+   "N8": 0.3946586407095495,
+   "T3": 0.9794093645575759,
+   "T6": 0.010366884898500782,
+   "T8": 0.9954160168152042
+  },
+  "largest_safe_share_change_points": 0.008760621026193682,
+  "largest_safe_share_change_item": "T3",
+  "largest_safe_share_change_points_tier1": 0.004060538925948487,
+  "largest_safe_share_change_item_tier1": "N8",
+  "h1_median_frozen_rule": 0.998980802255404,
+  "h1_median_corrected_rule": 0.998980802255404,
+  "projects_on_lines_4_1_to_4_4_where_the_order_of_target_files_differs": 0
+ }
 }

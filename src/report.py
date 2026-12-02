@@ -118,7 +118,9 @@ def defaults_matrix(cat, baselines, target):
 def fig_defaults(cat, baselines, out_dir):
     matrix, lines = defaults_matrix(cat, baselines, "esp32")
     items = [it for it in cat["items"] if any(st[1] is not None for st in matrix[it["id"]].values())]
-    fig, ax = plt.subplots(figsize=(7.0, 0.17 * len(items) + 0.9))   # rows 0.19 inch high until 2026-12-01, tighter to keep 19 pages
+    # rows 0.19 inch high until 2026-12-01 and 0.17 inch until 2026-12-02, tighter to keep 19 pages. The item labels grew from
+    # 6.3 to 6.8 points on 2026-12-02, so that they print larger (fourth revision round)
+    fig, ax = plt.subplots(figsize=(7.0, 0.16 * len(items) + 0.9))
     colour = {True: BLUE, False: ORANGE}
     for y, it in enumerate(items):
         for x, line in enumerate(lines):
@@ -132,7 +134,7 @@ def fig_defaults(cat, baselines, out_dir):
     ax.set_xlim(0, len(lines))
     ax.set_ylim(len(items), 0)
     ax.set_xticks([x + 0.5 for x in range(len(lines))], lines, fontsize=6.5)
-    ax.set_yticks([y + 0.5 for y in range(len(items))], [label(it["id"], it["name"]) for it in items], fontsize=6.3)
+    ax.set_yticks([y + 0.5 for y in range(len(items))], [label(it["id"], it["name"]) for it in items], fontsize=6.8)
     ax.tick_params(length=0)
     ax.xaxis.tick_top()
     for s in ax.spines.values():
@@ -155,7 +157,9 @@ def safe_is_off(it):
 def fig_safe_share(res, out_dir, off_ids=frozenset()):
     rows = [(iid, v) for iid, v in res["items"].items() if v["tier"] == 1 and "default_safe" in v and v["safe"]["owners"] >= 100]
     rows.sort(key=lambda kv: (list(GROUPS).index(kv[1]["group"]), kv[0]))
-    fig, ax = plt.subplots(figsize=(7.0, 0.17 * len(rows) + 0.9))   # rows 0.2 inch high until 2026-12-01, tighter to keep 19 pages
+    # rows 0.2 inch high until 2026-12-01 and 0.17 inch until 2026-12-02, tighter to keep 19 pages. The item labels grew from
+    # 6.3 to 6.8 points on 2026-12-02
+    fig, ax = plt.subplots(figsize=(7.0, 0.16 * len(rows) + 0.9))
     for y, (_iid, v) in enumerate(rows):
         s = v["safe"]
         mostly_safe_default = (v["default_safe"]["share"] or 0) >= 0.5
@@ -168,7 +172,7 @@ def fig_safe_share(res, out_dir, off_ids=frozenset()):
         ax.text(103, y, f"{pct(s['share'])}{' †' if owner_level else ''}", va="center", ha="left", fontsize=6.3, color=INK2)
     # an option that weakens security is in its safe state when it is off, so its label says so (second revision round,
     # 2026-12-01): the share shown for such an item is the share that does not switch it on
-    ax.set_yticks(range(len(rows)), [label(iid, v["name"]) + ("  (safe: off)" if iid in off_ids else "") for iid, v in rows], fontsize=6.3)
+    ax.set_yticks(range(len(rows)), [label(iid, v["name"]) + ("  (safe: off)" if iid in off_ids else "") for iid, v in rows], fontsize=6.8)
     ax.set_ylim(len(rows) - 0.5, -0.5)
     ax.set_xlim(-2, 112)
     ax.set_xticks([0, 25, 50, 75, 100])
@@ -192,7 +196,7 @@ def fig_trend(res, out_dir):
     series = {"stack_protector_on": ("Compiler stack protector on", BLUE, "o"),
               "any_tier1_hardening": ("At least one tier 1 hardening", ORANGE, "s")}
     labels = None
-    fig, ax = plt.subplots(figsize=(3.4, 2.3))
+    fig, ax = plt.subplots(figsize=(3.4, 2.05))   # 2.3 inch high until 2026-12-02, lower to keep 19 pages
     for key, (label, colour, marker) in series.items():
         e = h4.get(key)
         if not e or not e.get("cohorts"):
@@ -234,7 +238,7 @@ def fig_natural_experiments(res, out_dir):
               if (h3.get(iid) or {}).get("by_line")]
     if not panels:
         return
-    fig, axes = plt.subplots(1, len(panels), figsize=(3.4, 2.1), sharey=True)
+    fig, axes = plt.subplots(1, len(panels), figsize=(3.4, 1.9), sharey=True)   # 2.1 inch high until 2026-12-02, lower to keep 19 pages
     axes = axes if len(panels) > 1 else [axes]
     for ax, (iid, title) in zip(axes, panels, strict=True):
         by = h3[iid]["by_line"]

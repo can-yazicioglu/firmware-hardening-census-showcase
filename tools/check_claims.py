@@ -13,6 +13,7 @@ together. With --partial, a claim whose data do not exist yet is reported as SKI
 Exit status 1 when any claim fails.
 """
 import json
+import math
 import os
 import re
 import sys
@@ -851,6 +852,73 @@ def rt_rare_lower(d):
     return all(r > 10 * overall for r in rates.values()), f"missed shares {rates}, overall disagreement {overall:.4f}"
 
 
+def rt_missed_means_unsafe(d):
+    """Fourth revision round (2026-12-02): a full file that is safe while its fragments hold another safe level of the
+    same choice is not a missed protection. No tier 1 item has such a pair, so the counts of full files whose fragments
+    do not enable a protection are counts of fragments in the unsafe state. Read again from the items of stage 2 for
+    the stack protector: every counted pair has the fragments at the level none."""
+    directions = d.xval["round_trip_directions"]
+    missed = levels = 0
+    with open(os.path.join(d.adir, "esp_items.jsonl")) as f:
+        for line in f:
+            if '"round_trip_differ"' not in line:
+                continue
+            r = json.loads(line)
+            pair = (r.get("round_trip_differ") or {}).get("M1")
+            if pair and r["items"]["M1"][1]:
+                missed += pair[0] == "none"
+                levels += pair[0] != "none"
+    x = d.xval["round_trip_by_item"]["M1"]
+    ok = directions["tier1"]["same_safe_state_levels_differ"] == 0 and levels == 0 and missed == x["full_safe_fragments_unsafe"]
+    return ok, f"stack protector: fragments at none in {missed} of {x['full_file_safe']} safe full files, another safe level in {levels}"
+
+
+def h3_fragments_stated_evidence(d):
+    """Fourth revision round: the count of projects with a defaults file on release line 6.0 or later holds only projects
+    with stated release evidence. Counted again from the items of stage 2."""
+    n = wrote = 0
+    with open(os.path.join(d.adir, "esp_items.jsonl")) as f:
+        for line in f:
+            if '"stratum": "fragments"' not in line:
+                continue
+            r = json.loads(line)
+            if (r.get("foreign") or r.get("error") or "items" not in r or r["line_rule"] not in ("lock_file", "workflow_file")
+                    or tuple(int(x) for x in r["line"].split(".")) < (6, 0) or r["items"]["N8"][1] is None):
+                continue
+            n += 1
+            wrote += "N8" in (r.get("explicit") or [])
+    e = d.r["exploratory"]["h3_what_changes"]["N8"]["fragments_after"]
+    return (n, wrote) == (e["projects"], e["writing_the_item"]), f"counted again: {wrote} of {n} projects, results {e['writing_the_item']} of {e['projects']}"
+
+
+def table_items_denominators(d):
+    """Fourth revision round: in the table of selected items the default safe share and the departures have denominators
+    of their own. At least one row differs from the projects column, and no departure has more projects than the state."""
+    rows = ("B1", "B2", "B4", "B6", "S1", "S4", "M1", "M2", "N1", "N4", "N5c", "N8", "N9")
+    differ = [i for i in rows if d.item(i)["default_safe"]["projects"] != d.item(i)["safe"]["projects"]]
+    fewer = all(d.item(i)["departure_hardening"]["projects"] <= d.item(i)["safe"]["projects"] for i in rows)
+    return bool(differ) and fewer, f"default safe has another denominator in {len(differ)} of {len(rows)} rows"
+
+
+def target_file_rule_corrected(d):
+    """Fourth revision round: the corrected rule for the defaults file of a chip target against the frozen rule
+    (tools/explore_selection.py). The projects that move are those between the strata of the two rules, the strata of
+    the corrected rule are those of the results, the largest change of a safe share is below the stated limit, H1 is
+    the same, and no project is exposed to the other order of target files in the releases 4.1 to 4.4."""
+    tf = d.xsel["target_files_without_base"]
+    frozen, corrected = tf["strata_frozen_rule"], tf["strata_corrected_rule"]
+    moved = tf["projects_moved_from_fragments_to_none"]
+    limit = math.ceil(100 * tf["largest_safe_share_change_points"]) / 100
+    ok = (moved == corrected["none"] - frozen["none"] == frozen["fragments"] - corrected["fragments"] and frozen["full"] == corrected["full"]
+          and corrected == d.r["population"]["by_stratum"] and list(tf["projects_moved_between_strata"]) == ["fragments_to_none"]
+          and tf["largest_safe_share_change_points"] <= limit <= 0.01
+          and abs(tf["h1_median_frozen_rule"] - tf["h1_median_corrected_rule"]) < 5e-5
+          and tf["projects_on_lines_4_1_to_4_4_where_the_order_of_target_files_differs"] == 0
+          and moved + tf["projects_with_a_full_file"] == tf["projects_holding_a_target_file_without_its_base_file"])
+    return ok, (f"{moved} projects moved, largest change {tf['largest_safe_share_change_points']:.4f} points "
+                f"({tf['largest_safe_share_change_item']}), H1 {tf['h1_median_frozen_rule']:.5f} and {tf['h1_median_corrected_rule']:.5f}")
+
+
 def rt_own_kconfig_same(d):
     a = d.xval["round_trip_by_own_kconfig"]
     diff = abs(a["with_own_kconfig"]["agreement"] - a["without_own_kconfig"]["agreement"])
@@ -1033,8 +1101,12 @@ CLAIMS = [
     ("results", "the effect size is small (rank-biserial correlation", h2_small),
     ("results", "the difference between the two pooled rates is not statistically distinguishable from zero", h2_pooled_no_difference),
     ("results", "In our data, no project changes the value of one of these items without changing its state", h1_value_is_state),
-    ("results", "Both raw $p$-values lie at the resolution limit of our bootstrap (1/2,000), so the adjusted values are upper bounds",
+    ("results", "so both raw $p$-values are reported at the floor of 1/2,000 and the adjusted values follow from that floor",
      h3_p_at_floor),
+    ("results", "with a defaults file and stated release evidence on release line 6.0 or later", h3_fragments_stated_evidence),
+    ("results", "the fragments of \\N{xval.rt.B1.missed} do not enable it", rt_missed_means_unsafe),
+    ("results", "These three shares have denominators of their own", table_items_denominators),
+    ("method", "Our frozen rule also read a variant whose base file is absent", target_file_rule_corrected),
     ("results", "The cohorts are large for provisioning", h3_cohort_sizes),
     ("results", "Agreement is lower for rare protections (exploratory)", rt_rare_lower),
     ("results", "so for projects that commit only fragments, our shares of such protections may be too low", rt_rare_lower),

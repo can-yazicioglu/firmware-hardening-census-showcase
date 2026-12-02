@@ -61,14 +61,19 @@ old_tools() { # the resolver against older generators: each release's own (3.1 t
 step old_tools old_tools
 step stage3 python3 -I src/estimate.py "$A" "$CAT" out/baselines/esp-idf "$results"
 step second_method python3 -I tools/second_method_counts.py data/census "$A" "$A/second_method.json"
-step board_files python3 -I tools/explore_board_files.py data/census "$A" "$CAT" "$A/explore_board_files.json"
+# the board file check imports stage 2, and the frame gap check runs it, so both need the resolver environment (found on
+# 2026-12-02 in a fresh workspace, where only that environment holds the framework's configuration library)
+step board_files "$VENV" -I tools/explore_board_files.py data/census "$A" "$CAT" "$A/explore_board_files.json"
 step rater_items python3 -I tools/explore_rater_items.py data/census "$A/explore_rater_items.json"
 # exploratory breakdowns of the validation (added 2026-12-01 after a pre-submission review)
 step validation_breakdown python3 -I tools/explore_validation.py "$A/esp_items.jsonl" "$A/$results" catalogue/esp-idf.json \
   "$A/explore_rater_items.json" "$A/explore_validation.json"
-# exploratory: defaults files that ESP-IDF build files name but the stored files cannot show (second revision round, 2026-12-01)
-step selection_check python3 -I tools/explore_selection.py data/census "$A" "$CAT" "$A/$results" "$A/explore_selection.json"
-step frame_gap python3 -I tools/explore_frame_gap.py data/census "$A" data/kconfig-history/esp-idf out/baselines/esp-idf "$CAT" \
+# exploratory: defaults files that ESP-IDF build files name but the stored files cannot show (second revision round, 2026-12-01),
+# and the corrected rule for the defaults file of a chip target next to the frozen rule (2026-12-02). The second part runs
+# stage 2 with the frozen rule on the projects that hold such a file, so it needs the resolver environment.
+step selection_check python3 -I tools/explore_selection.py data/census "$A" "$CAT" "$A/$results" "$A/explore_selection.json" \
+  "$VENV" data/kconfig-history/esp-idf out/baselines/esp-idf out/catalogue/esp-idf.renames.json
+step frame_gap env CENSUS_RESOLVER_PYTHON="$VENV" python3 -I tools/explore_frame_gap.py data/census "$A" data/kconfig-history/esp-idf out/baselines/esp-idf "$CAT" \
   out/catalogue/esp-idf.renames.json "$A/explore_frame_gap.json"
 step report python3 -I src/report.py "$A" "$CAT" out/baselines/esp-idf "$report" "$results"
 echo "analysis ($mode) finished in $(( $(date +%s) - t0 )) s: $A/$results, $report"

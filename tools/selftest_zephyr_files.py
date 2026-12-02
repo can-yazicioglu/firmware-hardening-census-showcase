@@ -8,7 +8,10 @@ unresolved. A negative test shows that the check fails for the rule frozen befor
 read prj.conf in every case. Fixtures added in the second revision round of 2026-12-01 show that the
 broader check marks an EXTRA_CONF_FILE or OVERLAY_CONFIG with a variable, a missing file, a path outside
 the application or a cache option, and a build variable set twice with different values, and a negative
-test shows that the CONF_FILE flag alone misses such a case. Prints PASS or FAIL per check and exits
+test shows that the CONF_FILE flag alone misses such a case. Fixtures of 2026-12-02 (after a fourth
+pre-submission review) show that a file named twice takes effect at its last place, across the main and
+the supplemental list and within the supplemental lists, and a negative test shows that the order used
+until then, which kept the first place, gives another value. Prints PASS or FAIL per check and exits
 non-zero on any failure.
 """
 import hashlib
@@ -50,6 +53,12 @@ def main():
             "a variable in CONF_FILE is unresolved": ({"CONF_FILE": "${BOARD_CONF} prj.conf"}, ["prj.conf"], True),
             "a missing file in CONF_FILE is unresolved": ({"CONF_FILE": "missing.conf"}, [], True),
             "OVERLAY_CONFIG after CONF_FILE": ({"CONF_FILE": "production.conf", "OVERLAY_CONFIG": "overlay.conf"}, ["production.conf", "overlay.conf"], False),
+            # correction of 2026-12-02: a file named twice takes effect at its last place
+            "a main file named again in EXTRA_CONF_FILE takes effect at its last place": (
+                {"CONF_FILE": "prj.conf", "EXTRA_CONF_FILE": "overlay.conf prj.conf"}, ["overlay.conf", "prj.conf"], False),
+            "prj.conf named again without CONF_FILE is read once": ({"EXTRA_CONF_FILE": "prj.conf"}, ["prj.conf"], False),
+            "a supplemental file named twice keeps its last place": (
+                {"EXTRA_CONF_FILE": "overlay.conf extra.conf", "OVERLAY_CONFIG": "overlay.conf"}, ["prj.conf", "extra.conf", "overlay.conf"], False),
         }
         bad = 0
         for name, (sets, files, unresolved) in cases.items():
@@ -92,6 +101,17 @@ def main():
         ok = values.get("STACK_CANARIES") == "n"
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'} a later file overrides an earlier one")
+        # a file named twice: prj.conf sets the canaries, overlay.conf unsets them, and prj.conf is read again last
+        sets = {"CONF_FILE": "prj.conf", "EXTRA_CONF_FILE": "overlay.conf prj.conf"}
+        values = Z.read_values(census, conf, Z.select_files(conf, sets)[0])
+        ok = values.get("STACK_CANARIES") == "y"
+        bad += not ok
+        print(f"{'PASS' if ok else 'FAIL'} a file named twice overrides the files between its two places")
+        # negative test: the order used until 2026-12-02 kept the first place, so the same expectation must fail for it
+        first = Z.read_values(census, conf, Z.first_place_order(Z.listed_files(conf, sets)[0]))
+        neg = first.get("STACK_CANARIES") == "n"
+        bad += not neg
+        print(f"{'PASS' if neg else 'FAIL'} negative test: the first place order gives the overlay's value, and the check detects it")
         # negative test: the frozen rule reads prj.conf next to CONF_FILE, so the same expectation must fail for it
         frozen = Z.read_values(census, conf, Z.select_files_frozen(conf, {"CONF_FILE": "production.conf"}))
         neg = "TEST_RANDOM_GENERATOR" in frozen

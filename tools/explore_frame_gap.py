@@ -69,7 +69,11 @@ def evaluate(census, adir, history, baselines, cat_path, renames, projects):
             shutil.copy(os.path.join(adir, name), work)
         env = dict(os.environ, EFFECTIVE_SUFFIX="")
         env.pop("EFFECTIVE_LINE_SHIFT", None)
-        subprocess.run([sys.executable, "-I", os.path.join(HERE, "..", "src", "effective.py"), census, work, history, baselines, cat_path, renames],
+        env.pop("EFFECTIVE_FROZEN_TARGET_FILES", None)   # always the corrected rule for the defaults file of a chip target
+        # stage 2 needs the framework's configuration library. Where it lives in an environment of its own (docs/environment.md),
+        # CENSUS_RESOLVER_PYTHON names that interpreter (scripts/run_analysis.sh sets it, added 2026-12-02)
+        resolver = os.environ.get("CENSUS_RESOLVER_PYTHON", sys.executable)
+        subprocess.run([resolver, "-I", os.path.join(HERE, "..", "src", "effective.py"), census, work, history, baselines, cat_path, renames],
                        check=True, env=env, stdout=subprocess.DEVNULL)
         rows, _repos = estimate.load(work)
     finally:

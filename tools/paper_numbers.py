@@ -437,6 +437,15 @@ def main():
             v["xsel.markednofull"] = num(extra["marked_without_full_file"])
             v["xsel.maxchange.up"] = f"{math.ceil(10 * extra['largest_change_points']) / 10:.1f}"
             v["xsel.h1.all"], v["xsel.h1.without"] = pct(extra["h1_median_all"], 2), pct(extra["h1_median_without_marked"], 2)
+            tf = extra.get("target_files_without_base")
+            if tf:
+                # the corrected rule for the defaults file of a chip target next to the frozen rule (2026-12-02). The largest
+                # change of a safe share is rounded up, because the paper states it as a limit
+                v["xsel.tf.projects"] = num(tf["projects_holding_a_target_file_without_its_base_file"])
+                v["xsel.tf.moved"], v["xsel.tf.full"] = num(tf["projects_moved_from_fragments_to_none"]), num(tf["projects_with_a_full_file"])
+                v["xsel.tf.pairs"] = num(tf["pairs_of_project_and_item_that_change"])
+                v["xsel.tf.maxchange.up"] = f"{math.ceil(100 * tf['largest_safe_share_change_points']) / 100:.2f}"
+                v["xsel.tf.h1.frozen"], v["xsel.tf.h1.corrected"] = pct(tf["h1_median_frozen_rule"], 2), pct(tf["h1_median_corrected_rule"], 2)
             continue
         if name == "cat":
             v["cat.releases"] = num(len(extra["releases_scanned"]))

@@ -19,6 +19,12 @@ Added in the second revision round of 2026-12-01, so that the published aggregat
 totals: the pairs left out of the departures per tier 1 item with the item's two denominators, the round trip of
 every tier 1 item in both directions (the eight items above keep their entries), how many of the 45 items of H1 keep
 the default in at least a given share of projects, and the bound as an upper limit rounded up.
+Corrected on 2026-12-02 after a fourth pre-submission review: the direction of a round trip difference is read from
+the safe state of both sides (round_trip_kind). Until then a difference counted as a protection that the fragments
+miss whenever the full file was safe, also when the fragments held another safe level of the same choice (for
+example the stack protector normal against strong). Such pairs are now counted apart. In the final data no tier 1
+item has one, so no published count changed. "explore_validation.py --selftest <catalogue.json>" checks the rule on
+planted pairs, with a negative test for the rule used before.
 Refuses to run as root.
 """
 import collections
@@ -32,12 +38,63 @@ if os.geteuid() == 0:
     sys.exit("refusing to run as root. Use scripts/as_census.sh")
 
 KEY_ITEMS = ("B1", "S1", "M1", "N1", "N4", "B6", "N8", "N7b")
+KINDS = ("full_safe_fragments_unsafe", "full_unsafe_fragments_safe", "same_safe_state_levels_differ")
+
+
+def state_is_safe(item, state):
+    """The safe flag of a stored state by the catalogue's rule (evaluate in src/catalogue.py): a switch is safe when it
+    is on for a protection and off for a weakening option, a choice when its level is one of the item's secure levels."""
+    if state in ("absent", "not_applicable"):
+        return None
+    if item["kind"] == "bool":
+        return (state == "on") if item["polarity"] == "protection" else (state != "on")
+    return state in item["secure_levels"]
+
+
+def round_trip_kind(item, fragment_state, full_state):
+    """Which way a round trip difference points. Stage 2 stores a difference when the two raw states differ, so two
+    levels of a choice that are both safe differ without a protection being missed."""
+    full_safe, fragment_safe = state_is_safe(item, full_state), state_is_safe(item, fragment_state)
+    if full_safe and not fragment_safe:
+        return "full_safe_fragments_unsafe"
+    if fragment_safe and not full_safe:
+        return "full_unsafe_fragments_safe"
+    return "same_safe_state_levels_differ"
+
+
+def selftest(cat_path):
+    """Planted pairs with known answers, and a negative test for the rule used until 2026-12-02."""
+    with open(cat_path) as f:
+        items = {it["id"]: it for it in json.load(f)["items"]}
+    cases = [
+        ("the stack protector strong in the full file and normal in the fragments misses no protection", "M1", "normal", "strong", KINDS[2]),
+        ("the stack protector on in the full file and off in the fragments is a missed protection", "M1", "none", "strong", KINDS[0]),
+        ("the stack protector off in the full file and on in the fragments points the other way", "M1", "normal", "none", KINDS[1]),
+        ("secure boot on in the full file and off in the fragments is a missed protection", "B1", "off", "on", KINDS[0]),
+        ("a weakening option off in the full file and on in the fragments loses the safe state", "B6", "on", "off", KINDS[0]),
+        ("a weakening option on in the full file and off in the fragments points the other way", "B6", "off", "on", KINDS[1]),
+    ]
+    bad = 0
+    for name, iid, fragment_state, full_state, expected in cases:
+        got = round_trip_kind(items[iid], fragment_state, full_state)
+        bad += got != expected
+        print(f"{'PASS' if got == expected else 'FAIL'} {name}: {got}")
+    # negative test: the rule used before read the direction from the full file's safe flag alone
+    before = "full_safe_fragments_unsafe" if state_is_safe(items["M1"], "strong") else "full_unsafe_fragments_safe"
+    neg = before != round_trip_kind(items["M1"], "normal", "strong")
+    bad += not neg
+    print(f"{'PASS' if neg else 'FAIL'} negative test: the earlier rule calls normal against strong a missed protection, and the check detects it")
+    print(f"validation breakdown selftest: {'PASS' if not bad else 'FAIL'} ({bad} failing)")
+    return 1 if bad else 0
 
 
 def main():
+    if sys.argv[1:2] == ["--selftest"]:
+        return selftest(sys.argv[2])
     items_path, results_path, cat_path, rater_path, out_path = sys.argv[1:6]
     with open(cat_path) as f:
-        tier = {it["id"]: it["tier"] for it in json.load(f)["items"]}
+        cat_items = {it["id"]: it for it in json.load(f)["items"]}
+    tier = {i: it["tier"] for i, it in cat_items.items()}
     with open(results_path) as f:
         res = json.load(f)
     with open(rater_path) as f:
@@ -54,6 +111,8 @@ def main():
     tier1_items = sorted(i for i, t in tier.items() if t == 1)
     rt = {i: collections.Counter() for i in [*KEY_ITEMS, *(i for i in tier1_items if i not in KEY_ITEMS)]}
     rt_own = {True: collections.Counter(), False: collections.Counter()}
+    rt_all = {1: collections.Counter(), 2: collections.Counter()}   # every round trip difference by tier and direction
+    rt_same = collections.Counter()                                  # items with differing levels of the same safe state
     with open(items_path) as f:
         for line in f:
             r = json.loads(line)
@@ -86,6 +145,14 @@ def main():
                 rt_own[own]["compared"] += r.get("round_trip_compared", 0)
                 rt_own[own]["differ"] += len(r.get("round_trip_differ") or {})
                 differ = r.get("round_trip_differ") or {}
+                for i, (fragment_state, full_state) in differ.items():
+                    # the stored safe flag of the full file must follow from its stored state by the same rule
+                    if state_is_safe(cat_items[i], full_state) != r["items"][i][1]:
+                        sys.exit(f"the safe flag of {i} in {key} does not follow from its state {full_state}")
+                    kind = round_trip_kind(cat_items[i], fragment_state, full_state)
+                    rt_all[tier[i]][kind] += 1
+                    if kind == "same_safe_state_levels_differ":
+                        rt_same[i] += 1
                 for i, counts in rt.items():
                     if i not in r["items"]:
                         continue
@@ -95,7 +162,7 @@ def main():
                     counts["full_file_applies"] += 1
                     counts["full_file_safe"] += bool(safe)
                     if i in differ:
-                        counts["full_safe_fragments_unsafe" if safe else "full_unsafe_fragments_safe"] += 1
+                        counts[round_trip_kind(cat_items[i], *differ[i])] += 1
 
     file_tree = {"projects": len(set().union(*kind_projects.values())) if kind_projects else 0, "full_file_projects_evaluated": full_evaluated}
     for kind in ("file_omits_item_tree_applies", "file_value_tree_does_not_apply", "both_apply_values_differ"):
@@ -112,6 +179,10 @@ def main():
                   "h1_items_with_exclusions": len(excluded_h1), "h1_item_largest_exclusion": largest[0], "h1_largest_exclusion_share": largest[1]}
 
     round_trip = {i: dict(c, full_file_safe_missed_by_fragments=c["full_safe_fragments_unsafe"]) for i, c in rt.items()}
+    # every difference of the round trip by direction (correction of 2026-12-02): a pair of two levels with the same
+    # safe state is a difference of the raw states, not a missed protection
+    directions = {f"tier{t}": {"differences": sum(c.values()), **{k: c[k] for k in KINDS}} for t, c in sorted(rt_all.items())}
+    directions["items_with_same_safe_state_pairs"] = dict(sorted(rt_same.items()))
     by_own = {("with_own_kconfig" if k else "without_own_kconfig"): dict(v, agreement=1 - v["differ"] / v["compared"] if v["compared"] else None)
               for k, v in rt_own.items()}
 
@@ -139,6 +210,7 @@ def main():
               "below_0.98": {i: s for i, s in sorted(shares.items(), key=lambda kv: kv[1]) if s < 0.98}}
     out = {"note": "Exploratory, added 2026-12-01 after a pre-submission review. Not part of the frozen method.",
            "file_and_tree": file_tree, "departure_exclusions": exclusions, "round_trip_by_item": round_trip,
+           "round_trip_directions": directions,
            "round_trip_by_own_kconfig": by_own, "catalogue_bound": bound,
            "departure_exclusions_by_item": by_item, "h1_item_spread": spread}
     with open(out_path, "w") as f:
@@ -148,4 +220,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

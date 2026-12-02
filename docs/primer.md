@@ -11,7 +11,7 @@ Both are configured with Kconfig, the configuration language of the Linux kernel
 ## 2. Where an ESP-IDF project's configuration comes from
 
 - The framework's own `Kconfig` files define the symbols and their defaults for one release.
-- A project may commit `sdkconfig.defaults` (and variants such as `sdkconfig.defaults.esp32s3` for one chip). These fragments hold only the values the developer chose. The build applies them on top of the framework defaults.
+- A project may commit `sdkconfig.defaults` (and variants such as `sdkconfig.defaults.esp32s3` for one chip, which the build reads only next to `sdkconfig.defaults`). These fragments hold only the values the developer chose. The build applies them on top of the framework defaults.
 - The build writes the complete result to `sdkconfig`, a full configuration file. Many projects commit it. It records every visible symbol, also those that the developer never touched.
 - The effective configuration is what the build would use. We compute it with the framework's own Kconfig library (esp-idf-kconfig), for the release line of the project and its chip, exactly as `idf.py` would.
 

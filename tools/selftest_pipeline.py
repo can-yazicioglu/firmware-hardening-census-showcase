@@ -7,6 +7,9 @@ the collector stores real repositories, with settings that are known in advance.
 Runs the three analysis stages on it and compares the results with the values
 worked out by hand below. Projects without a planted setting must show no
 departure at all. A negative test proves that the comparison can fail.
+Two planted projects of 2026-12-02 check the corrected rule for the defaults file of a chip target: it is read
+next to a base file that exists, also an empty one, and not read when the base file is missing. A second run of
+stage 2 with the frozen rule shows that the check can fail.
 This is deliberate fault injection in test data. No real repository is involved.
 """
 import collections
@@ -88,8 +91,8 @@ class Collection:
                 f.write(json.dumps({"lo": 0, "hi": 1, "extra": "", "page": 1, "order": None, "total": len(items), "items": items}) + "\n")
 
 
-def run(cmd):
-    r = subprocess.run(cmd, capture_output=True, text=True, check=False, cwd=ROOT)
+def run(cmd, env=None):
+    r = subprocess.run(cmd, capture_output=True, text=True, check=False, cwd=ROOT, env=None if env is None else {**os.environ, **env})
     if r.returncode != 0:
         sys.exit(f"stage failed: {' '.join(cmd[:4])}\n{r.stdout[-600:]}\n{r.stderr[-1200:]}")
     return r.stdout
@@ -155,10 +158,17 @@ def main():
     fresh = {"CMakeLists.txt": CMAKE % b"fresh", "main/z.c": b"void app_main(void) { int fresh; }\n"}
     c.add("zoe/fresh", fresh, first_commit="2025-05-01T10:00:00+00:00")
     c.add("paul/older-copy-of-zoe", dict(fresh), first_commit="2021-01-01T10:00:00+00:00", query="E3")
-    # a setting written only in the defaults file for the chip target is explicit too
+    # a setting written only in the defaults file for the chip target is explicit too. The build reads that file only
+    # next to a base file that exists, and an empty base file is enough (it has no stored content, only its path)
     c.add("quinn/c3-target-fragment", {"CMakeLists.txt": b'cmake_minimum_required(VERSION 3.16)\nset(IDF_TARGET "esp32c3")\n'
                                                          b"include($ENV{IDF_PATH}/tools/cmake/project.cmake)\nproject(q3)\n",
                                        "main/q.c": b"void app_main(void) { int q; }\n",
+                                       "sdkconfig.defaults": b"# common defaults: none\n",
+                                       "sdkconfig.defaults.esp32c3": b"CONFIG_COMPILER_STACK_CHECK_MODE_NORM=y\n"})
+    # the same target file without any base file: the build does not read it (corrected on 2026-12-02)
+    c.add("rita/c3-target-file-only", {"CMakeLists.txt": b'cmake_minimum_required(VERSION 3.16)\nset(IDF_TARGET "esp32c3")\n'
+                                                         b"include($ENV{IDF_PATH}/tools/cmake/project.cmake)\nproject(r3)\n",
+                                       "main/r.c": b"void app_main(void) { int r; }\n",
                                        "sdkconfig.defaults.esp32c3": b"CONFIG_COMPILER_STACK_CHECK_MODE_NORM=y\n"})
     c.add("henry/esp-idf-mirror", {"CMakeLists.txt": b"# framework root\n"}, framework_root="esp")
     zcmake = (b"cmake_minimum_required(VERSION 3.20.0)\nfind_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})\n"
@@ -175,6 +185,9 @@ def main():
 
     run(["python3", "-I", "src/tables.py", census, up, adir])
     run([venv, "-I", "src/effective.py", census, adir, history, baselines, cat_path, renames])
+    # the rule frozen before the analysis, for the negative test of the target file rule (it writes esp_items_frozen.jsonl)
+    run([venv, "-I", "src/effective.py", census, adir, history, baselines, cat_path, renames],
+        env={"EFFECTIVE_FROZEN_TARGET_FILES": "1", "EFFECTIVE_SUFFIX": "_frozen"})
     run(["python3", "-I", "src/estimate.py", adir, cat_path, baselines])
     run(["python3", "-I", "src/zephyr_explicit.py", census, adir, zephyr_ref])
     with open(os.path.join(adir, "zephyr_results.json")) as f:
@@ -191,30 +204,46 @@ def main():
             r = json.loads(line)
             proj[f"{r['repo']}:{r['dir']}"] = r
 
+    frozen = {}
+    with open(os.path.join(adir, "esp_items_frozen.jsonl")) as f:
+        for line in f:
+            r = json.loads(line)
+            frozen[f"{r['repo']}:{r['dir']}"] = r
+
     def dep(key, iid):
         return proj[key]["items"][iid][4]
 
     def state(key, iid):
         return proj[key]["items"][iid][0]
 
-    clean = ("carol/plain:", "bob/second:firmware", "gina/c3-device:", "zoe/fresh:")
+    clean = ("carol/plain:", "bob/second:firmware", "gina/c3-device:", "zoe/fresh:", "rita/c3-target-file-only:")
     with open(os.path.join(adir, "projects.jsonl")) as f:
         status = {f"{p['repo']}:{p['dir']}": p["status"] for p in map(json.loads, f)}
     checks = collections.OrderedDict([
-        ("stage 1: seventeen repositories recorded, one failed, one framework copy", (s1["repositories_recorded"], s1["repositories_failed"],
-                                                                                        s1["repositories_excluded_framework_copy"]) == (17, 1, 1)),
-        ("stage 1: fourteen projects found, one upstream copy, one duplicate, two only in the second frame, ten included",
+        ("stage 1: eighteen repositories recorded, one failed, one framework copy", (s1["repositories_recorded"], s1["repositories_failed"],
+                                                                                       s1["repositories_excluded_framework_copy"]) == (18, 1, 1)),
+        ("stage 1: fifteen projects found, one upstream copy, one duplicate, two only in the second frame, eleven included",
          (s1["projects_esp_found"], s1["projects_esp_upstream_copy"], s1["projects_esp_duplicate"], s1["projects_esp_second_frame_only"],
-          s1["projects_esp_included"]) == (14, 1, 1, 2, 10)),
+          s1["projects_esp_included"]) == (15, 1, 1, 2, 11)),
         ("stage 1: the later copy is the duplicate, not the original", "alice/secure-app:" in proj and "erin/copy-of-alice:" not in proj),
         ("stage 1: an older copy outside the first frame does not remove the population's copy",
          (status["zoe/fresh:"], status["paul/older-copy-of-zoe:"], "zoe/fresh:" in proj) == ("included", "second_frame_only", True)),
-        ("stage 2: one foreign variant, strata two full, three fragments, four none",
-         (s2.get("foreign_esp8266_symbol"), s2.get("evaluated_full"), s2.get("evaluated_fragments"), s2.get("evaluated_none")) == (1, 2, 3, 4)),
-        ("stage 2: a setting written only in the defaults file for the chip target is applied and explicit",
+        ("stage 2: one foreign variant, strata two full, three fragments, five none",
+         (s2.get("foreign_esp8266_symbol"), s2.get("evaluated_full"), s2.get("evaluated_fragments"), s2.get("evaluated_none")) == (1, 2, 3, 5)),
+        ("stage 2: a setting written only in the defaults file for the chip target is applied and explicit, next to an empty base file",
          (proj["quinn/c3-target-fragment:"]["target"], proj["quinn/c3-target-fragment:"]["items"]["M1"][0],
-          proj["quinn/c3-target-fragment:"]["items"]["M1"][4], "M1" in proj["quinn/c3-target-fragment:"]["explicit"])
-         == ("esp32c3", "normal", "hardening", True)),
+          proj["quinn/c3-target-fragment:"]["items"]["M1"][4], "M1" in proj["quinn/c3-target-fragment:"]["explicit"],
+          "target_files_without_base" in proj["quinn/c3-target-fragment:"]) == ("esp32c3", "normal", "hardening", True, False)),
+        ("stage 2: a target file without its base file is not read, and the project is recorded with it",
+         (proj["rita/c3-target-file-only:"]["stratum"], proj["rita/c3-target-file-only:"]["target"], state("rita/c3-target-file-only:", "M1"),
+          dep("rita/c3-target-file-only:", "M1"), proj["rita/c3-target-file-only:"].get("target_files_without_base"),
+          proj["rita/c3-target-file-only:"]["sdkconfig_files_not_used"])
+         == ("none", "esp32c3", "none", "none", ["sdkconfig.defaults.esp32c3"], ["sdkconfig.defaults.esp32c3"])),
+        ("negative test: the frozen rule reads the target file without its base file, so the same expectation fails for it",
+         (frozen["rita/c3-target-file-only:"]["stratum"], frozen["rita/c3-target-file-only:"]["items"]["M1"][0],
+          frozen["rita/c3-target-file-only:"]["items"]["M1"][4]) == ("fragments", "normal", "hardening")),
+        ("the frozen rule and the corrected rule agree on every project without such a file",
+         all({k: v for k, v in proj[key].items()} == {k: v for k, v in frozen[key].items()} for key in proj if key != "rita/c3-target-file-only:")),
         ("an old name in the compatibility section is not counted as a second setting",
          (state("kim/c6-new:", "M3"), state("kim/c6-new:", "M2"), "file_and_tree_differ" not in proj["kim/c6-new:"]) == ("absent", "on", True)),
         ("stage 2: release line from header, lock file, workflow file and commit date",
@@ -238,11 +267,11 @@ def main():
         ("clean projects show no departure on any item", all(v[4] in (None, "none") for k in clean for v in proj[k]["items"].values())),
         ("a full file and the tree of its own release agree on every item", "file_and_tree_differ" not in proj["alice/secure-app:"]),
         ("an item whose prompt is hidden in a full file reads as not applicable", state("alice/secure-app:", "N2") == "not_applicable"),
-        ("stage 3: population of nine projects, eight repositories, seven owners",
-         (res["population"]["projects"], res["population"]["repositories"], res["population"]["owners"]) == (9, 8, 7)),
-        ("stage 3: weighted share with secure boot is 1 of 8 repositories", close(res["items"]["B1"]["safe"]["share"], 1 / 8)),
-        ("stage 3: weighted share with stack protector is 2.5 of 8", close(res["items"]["M1"]["safe"]["share"], 2.5 / 8)),
-        ("stage 3: insecure TLS switch is safe in 7 of 8", close(res["items"]["N1"]["safe"]["share"], 7 / 8)),
+        ("stage 3: population of ten projects, nine repositories, eight owners",
+         (res["population"]["projects"], res["population"]["repositories"], res["population"]["owners"]) == (10, 9, 8)),
+        ("stage 3: weighted share with secure boot is 1 of 9 repositories", close(res["items"]["B1"]["safe"]["share"], 1 / 9)),
+        ("stage 3: weighted share with stack protector is 2.5 of 9", close(res["items"]["M1"]["safe"]["share"], 2.5 / 9)),
+        ("stage 3: insecure TLS switch is safe in 8 of 9", close(res["items"]["N1"]["safe"]["share"], 8 / 9)),
         ("stage 3: skipped verification applies to one project and is unsafe there",
          (res["items"]["N2"]["safe"]["projects"], res["items"]["N2"]["safe"]["share"]) == (1, 0.0)),
         ("stage 3: hardening and weakening departures counted",
@@ -250,7 +279,7 @@ def main():
         ("stage 3: pooled rates of H2 come with intervals", bool(res["h2_asymmetry"].get("pooled_hardening_rate_ci"))
          and bool(res["h2_asymmetry"].get("pooled_weakening_rate_ci"))),
         ("stage 3: co-occurrence of the five platform features (part B section 8): secure boot with flash encryption once",
-         res["co_occurrence_projects"] == {"secure_boot + flash_encryption": 1, "none of them": 8}),
+         res["co_occurrence_projects"] == {"secure_boot + flash_encryption": 1, "none of them": 9}),
         ("stage 3: explicit choices of the three fragments projects, weights 1, 0.5 and 1: safe 1.5 of 2.5, unsafe 1 of 2.5",
          (res["explicit_choices_esp"]["projects"], close(res["explicit_choices_esp"]["any_tier1_item_set_to_safe"]["share"], 0.6),
           close(res["explicit_choices_esp"]["any_tier1_item_set_to_unsafe"]["share"], 0.4)) == (3, True, True)),
@@ -281,7 +310,7 @@ def main():
         bad += not ok
         print(f"{'PASS' if ok else 'FAIL'} {name}")
     # negative test: the same comparison must fail on a wrong expectation
-    neg = not close(res["items"]["B1"]["safe"]["share"], 0.4)  # true value is 1/6
+    neg = not close(res["items"]["B1"]["safe"]["share"], 0.4)  # true value is 1/9
     bad += not neg
     print(f"{'PASS' if neg else 'FAIL'} negative test: a wrong expected share is detected")
     with gzip.open(fetch.tree_path(census, "alice/secure-app"), "rt") as f:

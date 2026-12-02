@@ -17,6 +17,10 @@ A static reading cannot see files passed on the command line, list appends or th
 conditions around an assignment. selection_unresolved (second revision round of
 2026-12-01) marks the applications whose stored files cannot show the selection,
 and the results without them are kept under "without_any_unresolved_selection".
+A file that the lists name twice takes effect at its last place, as in Zephyr's merge (merge_order, a
+correction of 2026-12-02 after a fourth pre-submission review). Until then it kept its first place. The
+number of applications that name a file twice and the number whose values this changes are kept under
+"selection".
 """
 import collections
 import json
@@ -78,20 +82,56 @@ def select_files(conf, sets):
     Zephyr 4.5.0: cmake/modules/configuration_files.cmake looks for prj.conf only if CONF_FILE is not
     defined and merges OVERLAY_CONFIG into EXTRA_CONF_FILE, and cmake/modules/kconfig.cmake merges
     CONF_FILE before EXTRA_CONF_FILE. Between the two extra variables the frozen rule's order is kept.
-    A later file overrides an earlier one.
+    A later file overrides an earlier one, and a file that is named twice takes effect at its last place
+    (merge_order).
     Returns the files and whether the selection is unresolved: CONF_FILE holds a variable, a path outside
     the application directory or a name that the repository does not hold, so the stored files cannot show
     what the build reads."""
+    listed, unresolved = listed_files(conf, sets)
+    return merge_order(listed), unresolved
+
+
+def listed_files(conf, sets):
+    """Every file name of the merge list in the order of the build, a repeated name included, and whether CONF_FILE
+    is unresolved (see select_files)."""
     if "CONF_FILE" in sets:
         parts = parts_of(sets["CONF_FILE"])
-        used = [n for n in names_in(sets["CONF_FILE"]) if n in conf]
-        unresolved = not parts or len(used) != len(parts)
+        listed = [n for n in names_in(sets["CONF_FILE"]) if n in conf]
+        unresolved = not parts or len(listed) != len(parts)
     else:
-        used = ["prj.conf"] if "prj.conf" in conf else []
+        listed = ["prj.conf"] if "prj.conf" in conf else []
         unresolved = False
     for var in ("EXTRA_CONF_FILE", "OVERLAY_CONFIG"):
-        used += [n for n in names_in(sets.get(var, "")) if n in conf and n not in used]
-    return used, unresolved
+        listed += [n for n in names_in(sets.get(var, "")) if n in conf]
+    return listed, unresolved
+
+
+def merge_order(listed):
+    """The files that decide the merged values, each at its last place in the list.
+
+    Zephyr's build hands its list to the merge in order, and the merge reads the files one after another, so a later
+    file overrides an earlier one and a file that the list names again overrides what was read between its two
+    places. Checked in the pinned Zephyr 4.5.0: cmake/modules/kconfig.cmake builds merge_config_files from the
+    CONF_FILE list and then the EXTRA_CONF_FILE list without removing a name that both hold, scripts/kconfig/kconfig.py
+    loads the listed files in sequence, and zephyr_get(... MERGE REVERSE) in cmake/modules/extensions.cmake keeps the
+    last place of a name that EXTRA_CONF_FILE and OVERLAY_CONFIG repeat. Keeping only the last place of each name
+    gives the same merged values as reading the whole list. Until 2026-12-02 a repeated name kept its first place
+    (first_place_order), which differs when another file between the two places sets the same symbol."""
+    kept = []
+    for n in reversed(listed):
+        if n not in kept:
+            kept.append(n)
+    kept.reverse()
+    return kept
+
+
+def first_place_order(listed):
+    """The order used until 2026-12-02: a repeated name keeps its first place. Kept to count what the correction changes."""
+    kept = []
+    for n in listed:
+        if n not in kept:
+            kept.append(n)
+    return kept
 
 
 def selection_unresolved(conf, sets, assignments):
@@ -169,10 +209,14 @@ def main():
             assignments = facts.get(other.get("CMakeLists.txt", ""), {}).get("sets", [])
             for name, value in assignments:
                 sets.setdefault(name, value)
-            used, unresolved = select_files(conf, sets)
+            listed, unresolved = listed_files(conf, sets)
+            used = merge_order(listed)
             supplemental, repeated = selection_unresolved(conf, sets, assignments)
             used_frozen = select_files_frozen(conf, sets)
             values = read_values(census, conf, used)
+            # correction of 2026-12-02: a file named twice takes effect at its last place. What that changes is counted.
+            named_twice = len(listed) != len(used)
+            order_changes_values = named_twice and read_values(census, conf, first_place_order(listed)) != values
             values_frozen = values if used_frozen == used else read_values(census, conf, used_frozen)
             sysbuild_mcuboot = False
             if "sysbuild.conf" in conf:
@@ -189,6 +233,7 @@ def main():
                    "conf_file_set": "CONF_FILE" in sets, "conf_file_unresolved": unresolved, "files_differ_from_frozen_rule": used != used_frozen,
                    "supplemental_unresolved": supplemental, "repeated_assignment": repeated,
                    "selection_unresolved": unresolved or supplemental or repeated,
+                   "file_named_twice": named_twice, "merge_order_changes_values": order_changes_values,
                    "rules": {s: verdict(r, values.get(s)) for s, r in rules.items() if s in values},
                    "rules_frozen": {s: verdict(r, values_frozen.get(s)) for s, r in rules.items() if s in values_frozen},
                    "board_rules": {s: verdict(r, board_values.get(s)) for s, r in rules.items() if s in board_values},
@@ -242,7 +287,11 @@ def main():
             "applications_repeated_assignment": sum(1 for a in apps if a["repeated_assignment"]),
             "applications_selection_unresolved": sum(1 for a in apps if a["selection_unresolved"]),
             "applications_selection_unresolved_beyond_conf_file": sum(1 for a in apps if a["selection_unresolved"] and not a["conf_file_unresolved"]),
-            "applications_selection_unresolved_with_a_rule_symbol": sum(1 for a in apps if a["selection_unresolved"] and a["rules"])}
+            "applications_selection_unresolved_with_a_rule_symbol": sum(1 for a in apps if a["selection_unresolved"] and a["rules"]),
+            # the correction of 2026-12-02 (merge_order): applications whose lists name a file twice, and those among them
+            # whose merged values differ between the last place and the first place of the repeated file
+            "applications_naming_a_file_twice": sum(1 for a in apps if a["file_named_twice"]),
+            "applications_whose_values_change_with_the_merge_order": sum(1 for a in apps if a["merge_order_changes_values"])}
         res["frozen_rule"] = {"summary": summary(frame, apps, "rules_frozen", "markers_on_frozen"),
                               "markers": {m: frame.share((a, True, m in a["markers_on_frozen"]) for a in apps) for m in markers}}
 

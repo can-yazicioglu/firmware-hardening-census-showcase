@@ -25,71 +25,71 @@
  },
  "departure_exclusions": {
   "tier1_pairs_with_state_without_departure": 1862,
-  "tier1_departure_pairs": 1688255,
-  "share_of_departure_pairs": 0.0011016988764683156,
+  "tier1_departure_pairs": 1688219,
+  "share_of_departure_pairs": 0.0011017223434853123,
   "h1_items_with_exclusions": 15,
   "h1_item_largest_exclusion": "H3a",
   "h1_largest_exclusion_share": 0.8577981651376146
  },
  "round_trip_by_item": {
   "B1": {
-   "full_file_applies": 6606,
+   "full_file_applies": 6572,
    "full_file_safe": 5,
    "full_safe_fragments_unsafe": 4,
    "full_unsafe_fragments_safe": 2,
    "full_file_safe_missed_by_fragments": 4
   },
   "S1": {
-   "full_file_applies": 6627,
+   "full_file_applies": 6593,
    "full_file_safe": 8,
    "full_safe_fragments_unsafe": 4,
    "full_unsafe_fragments_safe": 1,
    "full_file_safe_missed_by_fragments": 4
   },
   "M1": {
-   "full_file_applies": 6581,
+   "full_file_applies": 6547,
    "full_file_safe": 75,
    "full_safe_fragments_unsafe": 33,
    "full_unsafe_fragments_safe": 3,
    "full_file_safe_missed_by_fragments": 33
   },
   "N1": {
-   "full_file_applies": 5625,
-   "full_file_safe": 5474,
-   "full_unsafe_fragments_safe": 66,
+   "full_file_applies": 5592,
+   "full_file_safe": 5443,
+   "full_unsafe_fragments_safe": 64,
    "full_safe_fragments_unsafe": 2,
    "full_file_safe_missed_by_fragments": 2
   },
   "N4": {
-   "full_file_applies": 6618,
+   "full_file_applies": 6584,
    "full_file_safe": 21,
    "full_safe_fragments_unsafe": 3,
    "full_unsafe_fragments_safe": 3,
    "full_file_safe_missed_by_fragments": 3
   },
   "B6": {
-   "full_file_applies": 5732,
-   "full_file_safe": 5669,
+   "full_file_applies": 5699,
+   "full_file_safe": 5636,
    "full_unsafe_fragments_safe": 36,
    "full_safe_fragments_unsafe": 1,
    "full_file_safe_missed_by_fragments": 1
   },
   "N8": {
-   "full_file_applies": 5001,
-   "full_file_safe": 603,
+   "full_file_applies": 4976,
+   "full_file_safe": 602,
    "full_safe_fragments_unsafe": 14,
    "full_unsafe_fragments_safe": 131,
    "full_file_safe_missed_by_fragments": 14
   },
   "N7b": {
-   "full_file_applies": 5493,
-   "full_file_safe": 5055,
-   "full_safe_fragments_unsafe": 19,
-   "full_unsafe_fragments_safe": 43,
-   "full_file_safe_missed_by_fragments": 19
+   "full_file_applies": 5460,
+   "full_file_safe": 5030,
+   "full_safe_fragments_unsafe": 18,
+   "full_unsafe_fragments_safe": 42,
+   "full_file_safe_missed_by_fragments": 18
   },
   "B2": {
-   "full_file_applies": 6525,
+   "full_file_applies": 6491,
    "full_file_safe": 8,
    "full_safe_fragments_unsafe": 3,
    "full_file_safe_missed_by_fragments": 3
@@ -162,10 +162,10 @@
    "full_file_safe_missed_by_fragments": 0
   },
   "B5": {
-   "full_file_applies": 6368,
-   "full_file_safe": 6245,
+   "full_file_applies": 6334,
+   "full_file_safe": 6212,
    "full_safe_fragments_unsafe": 2,
-   "full_unsafe_fragments_safe": 16,
+   "full_unsafe_fragments_safe": 15,
    "full_file_safe_missed_by_fragments": 2
   },
   "B7": {
@@ -174,8 +174,8 @@
    "full_file_safe_missed_by_fragments": 0
   },
   "B8a": {
-   "full_file_applies": 6473,
-   "full_file_safe": 6467,
+   "full_file_applies": 6439,
+   "full_file_safe": 6433,
    "full_safe_fragments_unsafe": 3,
    "full_unsafe_fragments_safe": 1,
    "full_file_safe_missed_by_fragments": 3
@@ -207,7 +207,7 @@
    "full_file_safe_missed_by_fragments": 0
   },
   "H3a": {
-   "full_file_applies": 644,
+   "full_file_applies": 639,
    "full_file_safe": 0,
    "full_file_safe_missed_by_fragments": 0
   },
@@ -246,7 +246,7 @@
    "full_file_safe_missed_by_fragments": 0
   },
   "L2": {
-   "full_file_applies": 765,
+   "full_file_applies": 762,
    "full_file_safe": 2,
    "full_safe_fragments_unsafe": 1,
    "full_file_safe_missed_by_fragments": 1
@@ -265,53 +265,53 @@
    "full_file_safe_missed_by_fragments": 0
   },
   "L5": {
-   "full_file_applies": 680,
-   "full_file_safe": 678,
+   "full_file_applies": 679,
+   "full_file_safe": 677,
    "full_file_safe_missed_by_fragments": 0
   },
   "M2": {
-   "full_file_applies": 3235,
-   "full_file_safe": 3221,
+   "full_file_applies": 3217,
+   "full_file_safe": 3203,
    "full_unsafe_fragments_safe": 4,
    "full_file_safe_missed_by_fragments": 0
   },
   "M2b": {
-   "full_file_applies": 2996,
-   "full_file_safe": 2990,
+   "full_file_applies": 2978,
+   "full_file_safe": 2972,
    "full_file_safe_missed_by_fragments": 0
   },
   "M3": {
-   "full_file_applies": 1046,
-   "full_file_safe": 1037,
+   "full_file_applies": 1042,
+   "full_file_safe": 1033,
    "full_unsafe_fragments_safe": 2,
    "full_file_safe_missed_by_fragments": 0
   },
   "M6": {
-   "full_file_applies": 973,
-   "full_file_safe": 970,
+   "full_file_applies": 970,
+   "full_file_safe": 967,
    "full_unsafe_fragments_safe": 3,
    "full_file_safe_missed_by_fragments": 0
   },
   "N10": {
-   "full_file_applies": 6312,
-   "full_file_safe": 6307,
+   "full_file_applies": 6278,
+   "full_file_safe": 6273,
    "full_unsafe_fragments_safe": 1,
    "full_file_safe_missed_by_fragments": 0
   },
   "N11": {
-   "full_file_applies": 5999,
-   "full_file_safe": 5998,
+   "full_file_applies": 5966,
+   "full_file_safe": 5965,
    "full_unsafe_fragments_safe": 1,
    "full_file_safe_missed_by_fragments": 0
   },
   "N2": {
-   "full_file_applies": 152,
+   "full_file_applies": 150,
    "full_file_safe": 2,
    "full_file_safe_missed_by_fragments": 0
   },
   "N3a": {
-   "full_file_applies": 3051,
-   "full_file_safe": 3050,
+   "full_file_applies": 3042,
+   "full_file_safe": 3041,
    "full_unsafe_fragments_safe": 1,
    "full_file_safe_missed_by_fragments": 0
   },
@@ -324,53 +324,53 @@
    "full_file_safe_missed_by_fragments": 0
   },
   "N3d": {
-   "full_file_applies": 4554,
-   "full_file_safe": 4552,
+   "full_file_applies": 4530,
+   "full_file_safe": 4528,
    "full_unsafe_fragments_safe": 2,
    "full_file_safe_missed_by_fragments": 0
   },
   "N5a": {
-   "full_file_applies": 6581,
-   "full_file_safe": 6571,
+   "full_file_applies": 6547,
+   "full_file_safe": 6537,
    "full_unsafe_fragments_safe": 2,
    "full_file_safe_missed_by_fragments": 0
   },
   "N5b": {
-   "full_file_applies": 851,
-   "full_file_safe": 851,
+   "full_file_applies": 843,
+   "full_file_safe": 843,
    "full_file_safe_missed_by_fragments": 0
   },
   "N5c": {
-   "full_file_applies": 3026,
+   "full_file_applies": 3017,
    "full_file_safe": 4,
    "full_safe_fragments_unsafe": 3,
    "full_file_safe_missed_by_fragments": 3
   },
   "N5e": {
-   "full_file_applies": 887,
+   "full_file_applies": 885,
    "full_file_safe": 2,
    "full_safe_fragments_unsafe": 2,
    "full_file_safe_missed_by_fragments": 2
   },
   "N6a": {
-   "full_file_applies": 413,
-   "full_file_safe": 413,
+   "full_file_applies": 405,
+   "full_file_safe": 405,
    "full_file_safe_missed_by_fragments": 0
   },
   "N6b": {
-   "full_file_applies": 413,
-   "full_file_safe": 413,
+   "full_file_applies": 405,
+   "full_file_safe": 405,
    "full_file_safe_missed_by_fragments": 0
   },
   "N7a": {
-   "full_file_applies": 5813,
-   "full_file_safe": 5784,
-   "full_unsafe_fragments_safe": 20,
+   "full_file_applies": 5780,
+   "full_file_safe": 5753,
+   "full_unsafe_fragments_safe": 18,
    "full_safe_fragments_unsafe": 1,
    "full_file_safe_missed_by_fragments": 1
   },
   "N9": {
-   "full_file_applies": 6576,
+   "full_file_applies": 6542,
    "full_file_safe": 45,
    "full_safe_fragments_unsafe": 2,
    "full_file_safe_missed_by_fragments": 2
@@ -417,7 +417,7 @@
    "full_file_safe_missed_by_fragments": 0
   },
   "S4": {
-   "full_file_applies": 3557,
+   "full_file_applies": 3538,
    "full_file_safe": 8,
    "full_safe_fragments_unsafe": 3,
    "full_file_safe_missed_by_fragments": 3
@@ -428,18 +428,37 @@
    "full_file_safe_missed_by_fragments": 0
   }
  },
+ "round_trip_directions": {
+  "tier1": {
+   "differences": 466,
+   "full_safe_fragments_unsafe": 128,
+   "full_unsafe_fragments_safe": 338,
+   "same_safe_state_levels_differ": 0
+  },
+  "tier2": {
+   "differences": 143,
+   "full_safe_fragments_unsafe": 31,
+   "full_unsafe_fragments_safe": 66,
+   "same_safe_state_levels_differ": 46
+  },
+  "items_with_same_safe_state_pairs": {
+   "T1": 35,
+   "T3": 1,
+   "T5": 10
+  }
+ },
  "round_trip_by_own_kconfig": {
   "with_own_kconfig": {
-   "projects": 3303,
-   "compared": 82158,
-   "differ": 337,
-   "agreement": 0.9958981474719443
+   "projects": 3284,
+   "compared": 81672,
+   "differ": 333,
+   "agreement": 0.9959227152512489
   },
   "without_own_kconfig": {
-   "projects": 3325,
-   "compared": 85310,
-   "differ": 280,
-   "agreement": 0.9967178525378033
+   "projects": 3310,
+   "compared": 84922,
+   "differ": 276,
+   "agreement": 0.9967499587857093
   }
  },
  "catalogue_bound": {
@@ -492,14 +511,14 @@
   },
   "L2": {
    "excluded_pairs": 54,
-   "prevalence_projects": 5292,
-   "departure_projects": 5238,
+   "prevalence_projects": 5285,
+   "departure_projects": 5231,
    "in_h1": true
   },
   "L5": {
    "excluded_pairs": 3,
-   "prevalence_projects": 4279,
-   "departure_projects": 4276,
+   "prevalence_projects": 4276,
+   "departure_projects": 4273,
    "in_h1": true
   },
   "M2": {

@@ -7,9 +7,9 @@
   "projects_where_a_tier1_item_differs": 1549
  },
  "board_full_file_by_pipeline_stratum": {
-  "none": 3445,
+  "none": 3454,
   "full": 597,
-  "fragments": 915
+  "fragments": 906
  },
  "differences_by_item": {
   "B1": {

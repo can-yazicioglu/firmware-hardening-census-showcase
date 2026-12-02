@@ -258,19 +258,30 @@ def decide(p, census, releases, repos):
         specific = sorted({n.rsplit(".", 1)[1] for n in cfg if n.startswith("sdkconfig.defaults.") and n.rsplit(".", 1)[1] in releases.all_targets})
         target, target_rule = (specific[0], "target_fragment") if len(specific) == 1 else ("esp32", "framework_default")
 
-    # like the framework's build (tools/cmake/kconfig.cmake), each named file is followed by <name>.<target> when it exists
-    frag_shas = [cfg[c] for name in named for c in (name, f"{name}.{target}") if c in cfg and read_blob(census, cfg[c]) is not None]
+    # Like the framework's build, each named file that exists is followed by <name>.<target> when that file exists.
+    # The build lists a defaults file only if it exists and looks for a target file only next to a listed file
+    # (tools/cmake/project.cmake and tools/cmake/kconfig.cmake, read in eleven releases from v3.3.6 to v6.1.1), so a
+    # target file whose base file is missing is not read. The rule frozen before the analysis read it. Corrected on
+    # 2026-12-02 (method part B change log). EFFECTIVE_FROZEN_TARGET_FILES=1 runs the frozen rule again. A named file
+    # exists when the repository holds its path, also when it holds no configuration line and so has no stored content.
+    frozen_target_files = os.environ.get("EFFECTIVE_FROZEN_TARGET_FILES") == "1"
+    read_names = [c for name in named if frozen_target_files or name in cfg for c in (name, f"{name}.{target}")]
+    frag_shas = [cfg[c] for c in read_names if c in cfg and read_blob(census, cfg[c]) is not None]
+    without_base = sorted(f"{name}.{target}" for name in named if name not in cfg and f"{name}.{target}" in cfg
+                          and read_blob(census, cfg[f"{name}.{target}"]) is not None)
     # part B section 5: a setting is explicit when a fragment writes it, also a fragment for the chip target
     # (until 2026-11-30 only the named files were read here, found by the independent review)
     written = set()
     for sha in frag_shas:
         written |= set(kcfg.parse_text(read_blob(census, sha))[0])
     stratum = "full" if full_sha else "fragments" if frag_shas else "none"
-    used = {"sdkconfig"} | {c for name in named for c in (name, f"{name}.{target}")}
+    used = {"sdkconfig", *named, *read_names}
     rec.update({"stratum": stratum, "target": target, "target_rule": target_rule, "n_fragments": len(frag_shas),
                 "n_sdkconfig_files_not_used": sum(1 for n in cfg if "/" not in n and n.startswith("sdkconfig") and n not in used),
                 "sdkconfig_files_not_used": sorted(n for n in cfg if "/" not in n and n.startswith("sdkconfig") and n not in used),
                 "has_both": bool(full_sha) and bool(frag_shas)})
+    if without_base:
+        rec["target_files_without_base"] = without_base   # held by the project, read by the frozen rule only
 
     foreign = None
     if target not in releases.all_targets:

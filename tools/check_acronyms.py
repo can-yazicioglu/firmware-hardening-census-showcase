@@ -25,6 +25,7 @@ import sys
 NAMES = {
     "ESP-IDF", "ESP32", "ESP32-C3", "ESP32-C6", "ESP32-S2", "ESP32-S3", "ESP32-H2", "ESP8266", "RISC-V", "MCUboot",
     "GitHub", "CMake", "Kconfig", "IEEE", "ACM", "USENIX", "PhD", "CodeQL", "SciPy", "PlatformIO",
+    "FreeRTOS", "RIOT",      # names of two operating systems (a prior study that the paper cites since 2026-12-02 covers them)
 }
 LABEL = re.compile(r"^(RQ[1-4]|H[1-5]|[BSMNHITZ]\d+[a-z]?)$")
 ACRONYM = re.compile(r"(?<![\w-])([A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*(?:-[A-Z0-9]+)*|[A-Z]{2,}\d*s?|[A-Z]+-\d+|MD5|IoT)(?![\w-])")

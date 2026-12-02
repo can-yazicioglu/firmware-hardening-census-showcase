@@ -188,6 +188,7 @@ case "$N" in
       out/baselines/esp-idf out/catalogue/esp-idf.resolved.json out/catalogue/esp-idf.renames.json out/analysis/release_dates.json "$VENV" catalogue/zephyr.json
     check "statistics code agrees with reference libraries" "$AS" python3 -I tools/selftest_stats.py
     check "Zephyr file selection selftest: replacement, merge order, negative test" "$AS" python3 -I tools/selftest_zephyr_files.py
+    check "validation breakdown selftest: direction of a round trip difference, negative test" "$AS" python3 -I tools/explore_validation.py --selftest catalogue/esp-idf.json
     ;;
   4)
     check "python lint clean" python3 -m ruff check src tools

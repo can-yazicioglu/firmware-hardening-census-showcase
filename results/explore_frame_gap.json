@@ -50,68 +50,68 @@
   },
   "stratum_fragments": {
    "found": {
-    "share": 0.45277604255541215,
+    "share": 0.4515943400309186,
     "projects": 64731,
-    "projects_with_event": 38446,
+    "projects_with_event": 38331,
     "repositories": 7189,
     "owners": 6172,
-    "owners_with_event": 3573,
+    "owners_with_event": 3563,
     "ci": [
-     0.43970853090286255,
-     0.4659808576107025
+     0.43859511613845825,
+     0.46452200412750244
     ],
     "ci_method": "owner_bootstrap"
    },
    "missed": {
-    "share": 0.2949643897427148,
+    "share": 0.29236698714531223,
     "projects": 1310,
-    "projects_with_event": 573,
+    "projects_with_event": 570,
     "repositories": 770,
     "owners": 726,
-    "owners_with_event": 233,
+    "owners_with_event": 231,
     "ci": [
-     0.2597414553165436,
-     0.332719087600708
+     0.2573404014110565,
+     0.33047762513160706
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": -0.15781165281269732,
+   "difference": -0.15922735288560635,
    "difference_ci": [
-    -0.1938469558954239,
-    -0.11803220957517624
+    -0.19495335221290588,
+    -0.12031886726617813
    ]
   },
   "stratum_none": {
    "found": {
-    "share": 0.16154187310126256,
+    "share": 0.16272357562575615,
     "projects": 64731,
-    "projects_with_event": 15047,
+    "projects_with_event": 15162,
     "repositories": 7189,
     "owners": 6172,
-    "owners_with_event": 2201,
+    "owners_with_event": 2208,
     "ci": [
-     0.1548140048980713,
-     0.16898274421691895
+     0.1559896469116211,
+     0.17029547691345215
     ],
     "ci_method": "owner_bootstrap"
    },
    "missed": {
-    "share": 0.10045880464263804,
+    "share": 0.10305620724004064,
     "projects": 1310,
-    "projects_with_event": 193,
+    "projects_with_event": 196,
     "repositories": 770,
     "owners": 726,
-    "owners_with_event": 104,
+    "owners_with_event": 107,
     "ci": [
-     0.08107274770736694,
-     0.12079387903213501
+     0.08359536528587341,
+     0.12396376579999924
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": -0.06108306845862452,
+   "difference": -0.059667368385715513,
    "difference_ci": [
-    -0.08223739266395569,
-    -0.03967089205980301
+    -0.08103510737419128,
+    -0.03796152397990227
    ]
   },
   "class_application": {
@@ -149,15 +149,15 @@
   },
   "any_tier1_hardening": {
    "found": {
-    "share": 0.046255984589009834,
+    "share": 0.04611688318408565,
     "projects": 64731,
-    "projects_with_event": 2491,
+    "projects_with_event": 2490,
     "repositories": 7189,
     "owners": 6172,
-    "owners_with_event": 639,
+    "owners_with_event": 638,
     "ci": [
-     0.041638560593128204,
-     0.0511380136013031
+     0.04144686833024025,
+     0.05097179114818573
     ],
     "ci_method": "owner_bootstrap"
    },
@@ -174,23 +174,23 @@
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": 0.011010364526869057,
+   "difference": 0.011149465931793244,
    "difference_ci": [
-    -0.0056144664995372295,
-    0.028260329738259315
+    -0.005560194607824087,
+    0.028400693088769913
    ]
   },
   "any_tier1_weakening": {
    "found": {
-    "share": 0.0426276711295451,
+    "share": 0.042488569724620916,
     "projects": 64731,
-    "projects_with_event": 1440,
+    "projects_with_event": 1439,
     "repositories": 7189,
     "owners": 6172,
-    "owners_with_event": 640,
+    "owners_with_event": 639,
     "ci": [
-     0.038206107914447784,
-     0.04706496372818947
+     0.0380956269800663,
+     0.046924106776714325
     ],
     "ci_method": "owner_bootstrap"
    },
@@ -207,23 +207,23 @@
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": -0.00486543336730734,
+   "difference": -0.004726331962383153,
    "difference_ci": [
-    -0.01854427345097065,
-    0.009732501581311226
+    -0.018408499658107758,
+    0.009833953343331814
    ]
   },
   "no_tier1_departure": {
    "found": {
-    "share": 0.9159002933703563,
+    "share": 0.9160393947752805,
     "projects": 64731,
-    "projects_with_event": 61027,
+    "projects_with_event": 61028,
     "repositories": 7189,
     "owners": 6172,
-    "owners_with_event": 5820,
+    "owners_with_event": 5821,
     "ci": [
-     0.9095218777656555,
-     0.9221188426017761
+     0.9096499681472778,
+     0.9222703576087952
     ],
     "ci_method": "owner_bootstrap"
    },
@@ -240,10 +240,10 @@
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": -0.005734075053667742,
+   "difference": -0.005873176458591978,
    "difference_ci": [
-    -0.02742159739136696,
-    0.01448226161301136
+    -0.027526194229722023,
+    0.014170177280902863
    ]
   },
   "B1_safe": {
@@ -314,15 +314,15 @@
   },
   "M1_safe": {
    "found": {
-    "share": 0.02133271918320031,
+    "share": 0.021192988615064863,
     "projects": 64487,
-    "projects_with_event": 1952,
+    "projects_with_event": 1951,
     "repositories": 7163,
     "owners": 6152,
-    "owners_with_event": 370,
+    "owners_with_event": 369,
     "ci": [
-     0.018243636935949326,
-     0.02471059001982212
+     0.018080780282616615,
+     0.02456967905163765
     ],
     "ci_method": "owner_bootstrap"
    },
@@ -339,10 +339,10 @@
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": -0.0006208197273613915,
+   "difference": -0.00048108915922594545,
    "difference_ci": [
-    -0.010613670572638512,
-    0.011168569326400757
+    -0.010528245940804482,
+    0.011407959274947643
    ]
   },
   "N4_safe": {
@@ -549,68 +549,68 @@
   },
   "stratum_fragments": {
    "found": {
-    "share": 0.4687094873065884,
+    "share": 0.46805861181697206,
     "projects": 64731,
-    "projects_with_event": 38446,
+    "projects_with_event": 38331,
     "repositories": 7189,
     "owners": 6172,
-    "owners_with_event": 3573,
+    "owners_with_event": 3563,
     "ci": [
-     0.4520287811756134,
-     0.485063761472702
+     0.451200932264328,
+     0.4843325614929199
     ],
     "ci_method": "owner_bootstrap"
    },
    "missed": {
-    "share": 0.36320822333466485,
+    "share": 0.36202704916256145,
     "projects": 1310,
-    "projects_with_event": 573,
+    "projects_with_event": 570,
     "repositories": 770,
     "owners": 726,
-    "owners_with_event": 233,
+    "owners_with_event": 231,
     "ci": [
-     0.31482574343681335,
-     0.41110625863075256
+     0.3139541447162628,
+     0.40945515036582947
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": -0.10550126397192355,
+   "difference": -0.1060315626544106,
    "difference_ci": [
-    -0.15704280138015747,
-    -0.05463426932692528
+    -0.15747138857841492,
+    -0.05493741109967232
    ]
   },
   "stratum_none": {
    "found": {
-    "share": 0.14438467358909185,
+    "share": 0.14503554907870808,
     "projects": 64731,
-    "projects_with_event": 15047,
+    "projects_with_event": 15162,
     "repositories": 7189,
     "owners": 6172,
-    "owners_with_event": 2201,
+    "owners_with_event": 2208,
     "ci": [
-     0.1344156265258789,
-     0.1545969843864441
+     0.13505984842777252,
+     0.1553170084953308
     ],
     "ci_method": "owner_bootstrap"
    },
    "missed": {
-    "share": 0.07589381597289022,
+    "share": 0.07707499014499357,
     "projects": 1310,
-    "projects_with_event": 193,
+    "projects_with_event": 196,
     "repositories": 770,
     "owners": 726,
-    "owners_with_event": 104,
+    "owners_with_event": 107,
     "ci": [
-     0.05543624609708786,
-     0.10092798620462418
+     0.05614854022860527,
+     0.10249686241149902
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": -0.06849085761620163,
+   "difference": -0.06796055893371451,
    "difference_ci": [
-    -0.09167459607124329,
-    -0.04194757714867592
+    -0.09117046743631363,
+    -0.04126840829849243
    ]
   },
   "class_application": {
@@ -648,15 +648,15 @@
   },
   "any_tier1_hardening": {
    "found": {
-    "share": 0.03894912704081642,
+    "share": 0.03874202176500435,
     "projects": 64731,
-    "projects_with_event": 2491,
+    "projects_with_event": 2490,
     "repositories": 7189,
     "owners": 6172,
-    "owners_with_event": 639,
+    "owners_with_event": 638,
     "ci": [
-     0.033275604248046875,
-     0.04509362950921059
+     0.03301108628511429,
+     0.04484235867857933
     ],
     "ci_method": "owner_bootstrap"
    },
@@ -673,23 +673,23 @@
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": 0.020539746805157362,
+   "difference": 0.02074685208096943,
    "difference_ci": [
-    -0.0024135259445756674,
-    0.046473462134599686
+    -0.002411576919257641,
+    0.04669506102800369
    ]
   },
   "any_tier1_weakening": {
    "found": {
-    "share": 0.04796393575936149,
+    "share": 0.047756830483549416,
     "projects": 64731,
-    "projects_with_event": 1440,
+    "projects_with_event": 1439,
     "repositories": 7189,
     "owners": 6172,
-    "owners_with_event": 640,
+    "owners_with_event": 639,
     "ci": [
-     0.041548874229192734,
-     0.055272817611694336
+     0.04130376875400543,
+     0.05498334392905235
     ],
     "ci_method": "owner_bootstrap"
    },
@@ -706,23 +706,23 @@
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": -0.0010066293508088492,
+   "difference": -0.0007995240749967755,
    "difference_ci": [
-    -0.020985158160328865,
-    0.020896853879094124
+    -0.020691880956292152,
+    0.021087154746055603
    ]
   },
   "no_tier1_departure": {
    "found": {
-    "share": 0.9178220622412159,
+    "share": 0.918029167517028,
     "projects": 64731,
-    "projects_with_event": 61027,
+    "projects_with_event": 61028,
     "repositories": 7189,
     "owners": 6172,
-    "owners_with_event": 5820,
+    "owners_with_event": 5821,
     "ci": [
-     0.9090970158576965,
-     0.9263970255851746
+     0.9094129800796509,
+     0.9266837239265442
     ],
     "ci_method": "owner_bootstrap"
    },
@@ -739,10 +739,10 @@
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": -0.017237443852269996,
+   "difference": -0.017444549128082132,
    "difference_ci": [
-    -0.049859385937452316,
-    0.01142856664955616
+    -0.05016738176345825,
+    0.011224864050745964
    ]
   },
   "B1_safe": {
@@ -813,15 +813,15 @@
   },
   "M1_safe": {
    "found": {
-    "share": 0.02079973403323812,
+    "share": 0.020591291954627687,
     "projects": 64487,
-    "projects_with_event": 1952,
+    "projects_with_event": 1951,
     "repositories": 7163,
     "owners": 6152,
-    "owners_with_event": 370,
+    "owners_with_event": 369,
     "ci": [
-     0.016253570094704628,
-     0.025885796174407005
+     0.016048260033130646,
+     0.02556345798075199
     ],
     "ci_method": "owner_bootstrap"
    },
@@ -838,10 +838,10 @@
     ],
     "ci_method": "owner_bootstrap"
    },
-   "difference": 0.01506460240900366,
+   "difference": 0.015273044487614094,
    "difference_ci": [
-    -0.0055529591627418995,
-    0.03876480460166931
+    -0.0054023126140236855,
+    0.0391644686460495
    ]
   },
   "N4_safe": {
