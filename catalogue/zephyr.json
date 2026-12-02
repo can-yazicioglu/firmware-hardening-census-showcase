@@ -2096,6 +2096,13 @@
    ]
   }
  ],
+ "csv_lines_skipped_by_reader": [
+  {
+   "line": "DEBUG_COREDUMP=n",
+   "first": "v3.4.0",
+   "last": "v4.4.2"
+  }
+ ],
  "rules_without_symbol_in_scans": [
   "BT_KEYS_LOG_LEVEL_DBG",
   "BT_SMP_LOG_LEVEL_DBG"

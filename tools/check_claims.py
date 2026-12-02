@@ -1125,6 +1125,30 @@ def explicit_population_is_fragments(d):
     return ok, f"{e['projects']} projects, fragments stratum {by['fragments']}"
 
 
+def equal_rates_are_all_zero(d):
+    """Last round before submission (2026-12-02): every owner whose two rates are equal neither hardens nor weakens."""
+    h = d.r["h2_asymmetry"]
+    ok = h["owners_equal"] == h["owners_both_rates_zero"] > 0
+    return ok, f"owners with equal rates {h['owners_equal']}, with both rates zero {h['owners_both_rates_zero']}"
+
+
+def zephyr_tool_skips_core_dump_line(d):
+    """Last round before submission (2026-12-02): the Zephyr reference list, which gate 1 reproduces from the pinned
+    Zephyr sources, records exactly one line of the older hardening table that the table's own reader skips, the core
+    dump line with an equals sign, from release 3.4.0 to 4.4.2. The table ends with 4.4.2, and the database of 4.5
+    holds a rule for the option. That the defect was reported and confirmed rests on the owner's correspondence,
+    which no test can read."""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "catalogue", "zephyr.json")) as f:
+        z = json.load(f)
+    skipped = z["csv_lines_skipped_by_reader"]
+    rules = [r for r in z["rules"] if r["symbol"] == "DEBUG_COREDUMP"]
+    ok = (skipped == [{"line": "DEBUG_COREDUMP=n", "first": "v3.4.0", "last": "v4.4.2"}]
+          and z["csv_releases"][-1] == "v4.4.2" and z["database_release"] == "v4.5.0"
+          and len(rules) == 1 and rules[0]["recommended"] == "n")
+    return ok, (f"skipped lines {skipped}, last release with the table {z['csv_releases'][-1]}, "
+                f"database {z['database_release']} with {len(rules)} rule for DEBUG_COREDUMP")
+
+
 # (file, anchor, test). The anchor is plain text of the .tex file.
 # Re-anchored on 1 December 2026 to the owner's rewrite of the text. Each test is unchanged, and a claim is left out
 # only where the rewrite no longer makes it (the abstract no longer says that departures are rare in both directions,
@@ -1324,6 +1348,10 @@ CLAIMS = [
     ("results", "In the full and fragments strata, these numbers are", with_configuration_is_two_strata),
     ("results", "using the projects of the full and fragments strata", h5_population_is_two_strata),
     ("results", "Of ESP-IDF projects in the fragments stratum", explicit_population_is_fragments),
+    ("results", "the two rates are equal, in every case because the owner neither hardens nor weakens any tier 1 item",
+     equal_rates_are_all_zero),
+    ("ethics", "in Zephyr releases 3.4.0 to 4.4.2 (not in 4.5), the hardening tool never checks the core dump option, whose "
+     "line in its list holds an equals sign instead of a comma", zephyr_tool_skips_core_dump_line),
 ]
 
 

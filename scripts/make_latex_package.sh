@@ -5,6 +5,8 @@
 # scripts/restore_outputs.sh, not in git), and main.tex, numbers.tex, references.bib, sections/, figures/
 # and main.pdf of paper/. It compiles the package from scratch in a temporary folder (pdflatex, bibtex,
 # pdflatex twice) and checks that its text equals the text of paper/main.pdf before it writes the zip.
+# The zip holds the files at its top level (the journal's form asks for one archive and for the main file),
+# and main.bbl, the bibliography as BibTeX wrote it, so that the source also compiles without BibTeX.
 # Run scripts/check_paper.sh out/report results.json first, so that paper/main.pdf is current.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -26,13 +28,14 @@ Secure by Default? A Census of Security Hardening Configuration in Open-Source E
 
 LaTeX source of the paper as prepared for submission to IEEE Access.
 
-Build: pdflatex main, bibtex main, pdflatex main, pdflatex main. In Overleaf, upload this folder as a zip
-(New Project, Upload Project) and compile with pdfLaTeX.
+Build: pdflatex main, bibtex main, pdflatex main, pdflatex main. In Overleaf, upload this zip (New Project,
+Upload Project) and compile with pdfLaTeX.
 
 Files: main.tex is the main file. The sections are in sections/, the figures in figures/. numbers.tex holds
 every number of the text, generated from the analysis output, so a number is changed there and not in the
-text. references.bib holds the references. The class ieeeaccess.cls and its fonts, logos and style files come
-from the official IEEE Access LaTeX template of 13 May 2026. main.pdf is the compiled paper.
+text. references.bib holds the references, and main.bbl is the bibliography that BibTeX wrote from it with
+IEEEtran.bst, so the source also compiles without BibTeX. The class ieeeaccess.cls and its fonts, logos and
+style files come from the official IEEE Access LaTeX template of 13 May 2026. main.pdf is the compiled paper.
 
 The AI use declaration is in the Acknowledgment, in a line at the end of every numbered section (the macros
 \aitext and \aitextrev in main.tex), in the Software subsection (IV-H) and in the Reliability paragraph (VII).
@@ -47,7 +50,7 @@ if ! diff -q "$T/package.txt" "$T/repo.txt" >/dev/null; then
 fi
 echo "PASS the package compiles from scratch to the text of paper/main.pdf ($(pdfinfo "$D/main.pdf" | grep Pages | tr -s ' '))"
 cp "$ROOT/paper/main.pdf" "$D/main.pdf"
-rm -f "$D"/main.aux "$D"/main.bbl "$D"/main.blg "$D"/main.log "$D"/main.out
+rm -f "$D"/main.aux "$D"/main.blg "$D"/main.log "$D"/main.out
 rm -f "$OUT"
-( cd "$T" && zip -qr "$OUT" secure-by-default-paper )
+( cd "$D" && zip -qr "$OUT" . )
 echo "package: $OUT ($(du -h "$OUT" | cut -f1), $(unzip -Z1 "$OUT" | grep -vc '/$') files)"

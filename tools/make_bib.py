@@ -14,7 +14,23 @@ LATEX = {"&": r"\&", "%": r"\%", "_": r"\_", "#": r"\#"}
 
 def esc(s):
     s = re.sub(r"[&%_#]", lambda m: LATEX[m.group(0)], s)
-    return s.replace("\u201c", "``").replace("\u201d", "''").replace("\u2019", "'").replace("\u03c72", r"$\chi^2$").replace("\u03c7", r"$\chi$")
+    s = s.replace("\u201c", "``").replace("\u201d", "''").replace("\u2018", "`").replace("\u2019", "'")
+    return s.replace("\u03c72", r"$\chi^2$").replace("\u03c7", r"$\chi$")
+
+
+def inner_quotes(s):
+    """Quotation marks inside a title become single ones, because the style sets the title itself in double ones."""
+    s = s.replace("\u201c", "\u2018").replace("\u201d", "\u2019")
+    return re.sub(r'"([^"]*)"', "\u2018\\1\u2019", s)
+
+
+MONTHS = ("Jan.", "Feb.", "Mar.", "Apr.", "May", "Jun.", "Jul.", "Aug.", "Sep.", "Oct.", "Nov.", "Dec.")
+
+
+def ieee_date(iso):
+    """2026-11-29 as "Nov. 29, 2026", the form of an access date in the IEEE Reference Guide."""
+    y, m, d = (int(x) for x in iso.split("-"))
+    return f"{MONTHS[m - 1]} {d}, {y}"
 
 
 PARTICLES = ("Del ", "de ", "van ", "von ")
@@ -29,15 +45,22 @@ def bibname(n):
     return esc(n)
 
 
+MAX_NAMES = 6
+
+
 def authors(names):
     out = [n for n in names if n != "et al."]
+    if len(out) > MAX_NAMES:
+        # IEEE Reference Guide: at most six names, and with more than six the first author and "et al."
+        # The source of truth keeps every name (last round before submission, 2026-12-02).
+        return bibname(out[0]) + " and others"
     s = " and ".join(bibname(n) for n in out)
     return s + (" and others" if "et al." in names else "")
 
 
 def entry(r):
     kind = {"inproceedings": "inproceedings", "article": "article", "report": "techreport", "misc": "misc"}[r["type"]]
-    f = {"author": authors(r["authors"]), "title": "{" + esc(r["title"]) + "}", "year": str(r["year"])}
+    f = {"author": authors(r["authors"]), "title": "{" + esc(inner_quotes(r["title"])) + "}", "year": str(r["year"])}
     if kind == "inproceedings":
         f["booktitle"] = esc(r["venue"])
     elif kind == "article":
@@ -48,9 +71,10 @@ def entry(r):
         if r.get(k):
             f[k] = esc(r[k]).replace("-", "--") if k == "pages" else (r[k] if k in ("doi", "url") else esc(r[k]))
     if r.get("article"):
-        f["note"] = f"Article {r['article']}"
+        # the guide's form of an article number. The braces keep the capital, which IEEEtran would lower
+        f["note"] = f"{{A}}rt. no. {r['article']}"
     if r.get("accessed"):
-        f["note"] = (f.get("note", "") + ". " if f.get("note") else "") + f"Accessed {r['accessed']}"
+        f["note"] = (f.get("note", "") + ". " if f.get("note") else "") + "Accessed: " + ieee_date(r["accessed"])
     if f.get("note"):
         # IEEEtran lowers the first letter of a note, which broke an acronym at its start ("OJ" for the Official Journal
         # of the European Union printed as "oJ"). Braces keep its case (second revision round, 2026-12-01).

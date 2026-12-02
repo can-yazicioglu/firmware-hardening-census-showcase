@@ -2,7 +2,7 @@
 
 A measurement study of the security configuration of open source microcontroller firmware. It reads the build configuration that public ESP-IDF projects and Zephyr applications commit to GitHub, computes the configuration each ESP-IDF project builds with by using the framework's own configuration library, and asks how much of it comes from framework defaults. The paper written from this repository is "Secure by Default? A Census of Security Hardening Configuration in Open-Source ESP-IDF and Zephyr Firmware" (in preparation).
 
-Status: the collection is complete and the final analysis has run (30 November 2026). The paper is in preparation.
+Status: the collection is complete and the final analysis has run (30 November 2026). The paper is in preparation. The paper cites the public copy of this repository at its tag `v1.0`.
 
 The study is defensive. It reads public configuration files only, runs no code from any collected repository, tests no device or network, and reports aggregates only. A weak setting in a source tree is not proof that a device is exploitable, and this project never claims that it is.
 
@@ -86,7 +86,7 @@ The census covers public, non-fork GitHub repositories that code search finds, o
 
 ## Responsible conduct
 
-No repository is named together with a weak setting. Values of configuration symbols whose names indicate credentials are replaced by a marker before anything is written to disk, and credentials are outside the scope of the study. No maintainer or vendor is contacted without the owner's written approval.
+No repository is named together with a weak setting. Values of configuration symbols whose names indicate credentials are replaced by a marker before anything is written to disk, and credentials are outside the scope of the study. No maintainer or vendor is contacted without the owner's written approval. The study found one defect in a framework tool, which was reported to the Zephyr project and confirmed (see `docs/findings.md`).
 
 ## Credit
 
@@ -102,7 +102,7 @@ I built this project with Claude (Claude Opus 5.5), an AI assistant made by Anth
 
 I chose the topic and the scope, made the main decisions about the study and about what to publish, classified the blind second rater sample of the catalogue, checked 20 random rows of the hand check against the repositories, and reviewed the results.
 
-Claude wrote the first draft of the paper. I rewrote the abstract and every section in my own words, and Claude then checked my rewrite against the data and the sources and corrected it. With my approval, Claude later shortened the paper to the journal's recommended length and changed its spelling to American English. In five later revisions, the fourth and fifth with Claude Fable 5.2, Claude corrected the Zephyr and ESP-IDF file rules and the checks of unresolved file selections, re-ran the affected analyses, added exploratory checks and a reference, and revised the paper and the documentation, and I approved these changes. I also ran Paperpal Preflight, an AI language tool, on the paper. Claude (Claude Opus 5.5) applied the grammar and punctuation fixes it suggested, and the same fixes elsewhere in the paper, and I approved these changes. The paper is published separately, and its Acknowledgment and a line at the end of every section declare this use of AI.
+Claude wrote the first draft of the paper. I rewrote the abstract and every section in my own words, and Claude then checked my rewrite against the data and the sources and corrected it. With my approval, Claude later shortened the paper to the journal's recommended length and changed its spelling to American English. In six later revisions, the last three with Claude Fable 5.2, Claude corrected the Zephyr and ESP-IDF file rules and the checks of unresolved file selections, re-ran the affected analyses, added exploratory checks and a reference, and revised the paper and the documentation, and I approved these changes. I also ran Paperpal Preflight, an AI language tool, on the paper. Claude (Claude Opus 5.5) applied the grammar and punctuation fixes it suggested, and the same fixes elsewhere in the paper, and I approved these changes. The paper is published separately, and its Acknowledgment and a line at the end of every section declare this use of AI.
 
 The commits carry my name as author and committer, as I asked. Claude made most of them in its working sessions.
 

@@ -81,8 +81,8 @@ def paper_part(r, cv):
     body = [(k, line) for k, line in enumerate(main[i + 1:j], i + 2) if line.strip() and not line.lstrip().startswith("%")]
     r.sub(f"1.1 Acknowledgment (paper/main.tex line {body[0][0]})")
     r.w(plain(cv, " ".join(line for _, line in body)))
-    # Every numbered section ends with one of two lines: \aitext, or \aitextrev in the sections that the fourth
-    # or the fifth revision round changed, which also cites the system of those rounds (since 2026-12-02).
+    # Every numbered section ends with one of two lines: \aitext, or \aitextrev in the sections that the fourth,
+    # the fifth or the sixth revision round changed, which also cites the system of those rounds (since 2026-12-02).
     r.sub("1.2 The line at the end of every numbered section (macros \\aitext and \\aitextrev of paper/main.tex)")
     for name in ("aitext", "aitextrev"):
         found = [(k, line) for k, line in enumerate(main, 1) if line.startswith("\\newcommand{\\" + name + "}")]

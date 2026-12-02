@@ -6,7 +6,8 @@ Nothing in the output is chosen by hand. The rules are the entries of the
 hardening database of the newest scanned release (the hardening.yaml files).
 For each rule the tool adds the releases in which the symbol exists and the
 releases in which the older database (scripts/kconfig/hardened.csv) listed it.
-It also lists the symbols that select the NOT_SECURE marker.
+It also lists the symbols that select the NOT_SECURE marker, and the lines of
+the older database that its own reader skipped because they hold no comma.
 
 The rationale texts stay in the Zephyr tree. Only names, values, profiles,
 source files and reference identifiers are copied.
@@ -40,7 +41,7 @@ def main():
                     markers.setdefault(s["name"], []).append(t)
 
     # the older database, release by release
-    csv_seen = {}
+    csv_seen, skipped = {}, {}
     csv_tags = []
     for t in tags:
         p = os.path.join(hist, t, "scripts", "kconfig", "hardened.csv")
@@ -51,6 +52,8 @@ def main():
             for row in csv.reader(f):
                 if len(row) > 1:
                     csv_seen.setdefault(row[0].strip(), {})[t] = row[1].strip()
+                elif row and row[0].strip() and not row[0].lstrip().startswith("#"):
+                    skipped.setdefault(row[0].strip(), []).append(t)
 
     # the current database
     yaml_tag = max((os.path.basename(p) for p in glob.glob(os.path.join(yaml_dir, "v*")) if os.path.isdir(p)), key=version_key)
@@ -94,13 +97,14 @@ def main():
         "not_secure_markers": [{"symbol": s, "first": v[0], "last": v[-1]} for s, v in sorted(markers.items())],
         "csv_only_entries": [{"symbol": s, "first": min(v, key=version_key), "last": max(v, key=version_key), "values": sorted(set(v.values()))}
                              for s, v in sorted(csv_seen.items()) if s not in names],
+        "csv_lines_skipped_by_reader": [{"line": s, "first": v[0], "last": v[-1]} for s, v in sorted(skipped.items())],
         "rules_without_symbol_in_scans": missing,
     }
     with open(out_path, "w") as f:
         json.dump(out, f, indent=1)
     n_base = sum(1 for r in rules if r["profile"] == "base")
     print(f"database {yaml_tag}: rules {len(rules)} (base {n_base}, strict only {len(rules) - n_base}), markers {len(markers)}, "
-          f"entries only in the older database {len(out['csv_only_entries'])}, rules without symbol {missing}")
+          f"entries only in the older database {len(out['csv_only_entries'])}, skipped lines {len(skipped)}, rules without symbol {missing}")
 
 
 if __name__ == "__main__":
