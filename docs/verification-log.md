@@ -1045,3 +1045,12 @@ Checks made after the files were sent to the owner. Nothing in the paper, the co
 - PASS CI. Command: the runs of both repositories read from the GitHub API. Output: success at `3a19724` (private) and at `96527ed` (public), the heads before this entry
 - Note on the package: the entry above says that the zip holds 68 files at its top level. Exactly: the zip has no enclosing folder, 53 of its 68 files are at its top level (`main.tex`, `main.bbl` and `main.pdf` among them) and 15 are in the folders `sections` and `figures`
 - OPEN, as above: the tag `v1.0` of the public copy on `d75abed`
+
+## 2026-12-03 00:17 GMT the tag v1.0 of the public copy: PASS
+
+The owner created the tag himself and wrote "tag created and pushed" at 00:13. It was the open point of the entries of 2026-12-02 23:29 and 23:53.
+
+- PASS the tag exists and names the right commit. Command: `git ls-remote --tags https://github.com/can-yazicioglu/firmware-hardening-census-showcase` without credentials. Output: `refs/tags/v1.0` is the tag object `6dd6750` and `refs/tags/v1.0^{}` is `d75abed0d5207854692d54cebaad9d5c179f1f1c`, the public commit that matches the files for submission
+- PASS the tag object. Command: `git cat-file -p v1.0` after fetching the tag. Output: an annotated tag made on 2026-12-03 at 00:10 GMT with the owner's name and personal address as tagger and the message "v1.0: the version of the artifact that the paper cites"
+- PASS the public view by the tag name. Command: `README.md` and `docs/findings.md` fetched from raw.githubusercontent.com with `v1.0` in the address and without credentials. Output: 200 for both, and the same bytes as the files of `d75abed`
+- Note: the branch main of the public copy is two commits ahead of the tag (`96527ed` and `52a8d59`). They add entries to this log and change no other file
