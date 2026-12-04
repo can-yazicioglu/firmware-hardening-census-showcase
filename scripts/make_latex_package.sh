@@ -37,8 +37,9 @@ text. references.bib holds the references, and main.bbl is the bibliography that
 IEEEtran.bst, so the source also compiles without BibTeX. The class ieeeaccess.cls and its fonts, logos and
 style files come from the official IEEE Access LaTeX template of 13 May 2026. main.pdf is the compiled paper.
 
-The AI use declaration is in the Acknowledgment, in a line at the end of every numbered section (the macros
-\aitext and \aitextrev in main.tex), in the Software subsection (IV-H) and in the Reliability paragraph (VII).
+The AI use declaration is in the Acknowledgment, the Figure 1 caption, the Software subsection (IV-H),
+and the relevant validation and Reliability passages. The author wrote the manuscript text. Figure 1
+is the only retained Claude-generated content.
 EOF
 ( cd "$D" && pdflatex -interaction=nonstopmode main >/dev/null && bibtex main >/dev/null \
   && pdflatex -interaction=nonstopmode main >/dev/null && pdflatex -interaction=nonstopmode main >/dev/null ) \

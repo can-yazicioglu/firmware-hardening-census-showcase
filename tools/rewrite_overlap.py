@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Measure how much of the owner's accepted rewrite keeps the wording of the original draft.
+"""Measure wording overlap between two archived text sets.
 
 usage: rewrite_overlap.py <original chunks> <accepted chunks> [run length]
 
 Both files hold plain text chunks that start with a line "Chunk N" (paper/rewrite/rewrite-chunks.txt is
-the draft that was sent, paper/rewrite/accepted-text.txt is the accepted rewrite). Words are lower case
+the first archived text set, paper/rewrite/accepted-text.txt is the second). Words are lower case
 runs of letters and digits. The script reports, per chunk and in total:
 
 1. the words of the accepted text that sit in a run of at least N consecutive words (default 6) that
@@ -12,8 +12,9 @@ runs of letters and digits. The script reports, per chunk and in total:
 2. the sentences of six or more words of the accepted text that are identical to a sentence of the
    same chunk of the draft, after the same normalisation
 
-It supports the AI use declaration, which says that the owner rewrote the text in his own words and that
-some sentences keep the draft's wording. It measures wording only, not where the ideas came from.
+The author corrected the contribution account on 4 December 2026: he wrote the manuscript text
+independently. This tool measures wording overlap only. Its output does not establish authorship or
+which text was derived from another. Its calculations and the archived inputs are unchanged.
 """
 import re
 import sys

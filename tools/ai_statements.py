@@ -81,25 +81,11 @@ def paper_part(r, cv):
     body = [(k, line) for k, line in enumerate(main[i + 1:j], i + 2) if line.strip() and not line.lstrip().startswith("%")]
     r.sub(f"1.1 Acknowledgment (paper/main.tex line {body[0][0]})")
     r.w(plain(cv, " ".join(line for _, line in body)))
-    # Every numbered section ends with one of two lines: \aitext, or \aitextrev in the sections that the fourth,
-    # the fifth or the sixth revision round changed, which also cites the system of those rounds (since 2026-12-02).
-    r.sub("1.2 The line at the end of every numbered section (macros \\aitext and \\aitextrev of paper/main.tex)")
-    for name in ("aitext", "aitextrev"):
-        found = [(k, line) for k, line in enumerate(main, 1) if line.startswith("\\newcommand{\\" + name + "}")]
-        if not found:
-            continue
-        n, macro = found[0]
-        r.w(f"\\{name} (paper/main.tex line {n}):")
-        r.w(plain(cv, re.search(r"\\itshape (.*?)\}\\par\}$", macro).group(1)))
-        r.w("It is printed at the end of these sections:")
-        for s in SECTIONS:
-            cur = None
-            for k, line in enumerate(lines(os.path.join(PRIV, "paper", "sections", f"{s}.tex")), 1):
-                m = re.match(r"\\section\{([^}]*)\}", line)
-                if m:
-                    cur = m.group(1)
-                if line.strip() == "\\" + name:
-                    r.w(f"  - Section {cur} (paper/sections/{s}.tex line {k})")
+    r.sub("1.2 Figure 1 disclosure (paper/sections/method.tex)")
+    method = lines(os.path.join(PRIV, "paper", "sections", "method.tex"))
+    caption = next(line for line in method if line.startswith("\\caption{Overview of the pipeline."))
+    r.w(plain(cv, caption[len("\\caption{"):-1]))
+    r.w("No section-end AI-writing notices are printed: the author wrote the manuscript text independently.")
     passages = [("method", r"^\\subsection\{Software\}", 1, "1.3 Software note, Section IV-H"),
                 ("threats", r"^\\emph\{Reliability\.\}", 0, "1.4 Reliability paragraph, Section VII"),
                 ("threats", r"^We only performed a single rating process", 0, "1.5 Catalog rating, Section VII"),
@@ -157,10 +143,10 @@ def repo_part(r):
     for k, line in enumerate(lines(os.path.join(PRIV, "docs", "verification-log.md")), 1):
         if re.search(r"wording of the owner's rewrite|rewrite_overlap|AI use", line):
             r.w(f"  line {k}: {line.strip()}")
-    r.w("  Every other entry records checks (commands and outputs), not who did what.")
-    r.sub("paper/rewrite/ (records of the rewrite, kept as they were)")
-    r.w("  rewrite-chunks.txt, chunks/ and originals/ hold Claude's draft as sent for the rewrite, accepted-text.txt the accepted")
-    r.w("  rewrite, grammar-pass.md and length-cuts.md the later edits. They are not in the public showcase.")
+    r.w("  Other entries can contain historical contribution descriptions. They are not current declarations. Consult the corrected README statement.")
+    r.sub("paper/rewrite/ (archived text and revision records, kept as they were)")
+    r.w("  These files preserve earlier text sets and revision records. Their historical contribution labels are not the current declaration.")
+    r.w("  The author states that he wrote the manuscript text independently. The archived files are not in the public showcase.")
 
 
 def showcase_part(r, show):

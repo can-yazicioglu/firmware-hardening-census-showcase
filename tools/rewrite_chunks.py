@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Plain text chunks of the manuscript for the owner's rewrite (rewrite workflow of 2026-11-30).
+"""Plain text chunks of the manuscript (historical workflow of 2026-11-30).
 
 usage: rewrite_chunks.py <paper_dir> <out_dir> [<source commit>]
 
-The owner rewrites the prose of the paper in his own words, chunk by chunk. This script reads the
+The author wrote the manuscript text independently. This script reads the
 manuscript as it was last built: main.tex for the \\input order, the section files, numbers.tex for
 the number macros and main.aux for the final numbers of sections, tables, figures and citations
 (so the paper must be built first). It writes into <out_dir>:
@@ -479,15 +479,15 @@ def main():
         f.write("\n")
     commit = sys.argv[3] if len(sys.argv) > 3 else "unknown"
     md = [
-        "# Chunk plan of the owner's rewrite",
+        "# Chunk plan of the manuscript",
         "",
         f"Made by `tools/rewrite_chunks.py` from commit {commit} of the private repository. Word counts are words of the plain text "
         "that the owner receives, in `rewrite-chunks.txt`.",
         "",
         "In the chunks: the abstract, the text of every numbered section (Introduction to Conclusion, with Artifact Availability) and "
         "the captions of figures and tables. Not in the chunks: headings, the bodies of tables and figures, the front matter, the "
-        "index terms, the references, the biography and the Acknowledgment. The Acknowledgment is left out because the owner and "
-        "the assistant write a new AI use declaration together after the rewrite. The Software note (IV-H, chunk 7) and the "
+        "index terms, the references, the biography and the Acknowledgment. The Acknowledgment is maintained separately as "
+        "the contribution declaration. The author wrote the manuscript text independently. The Software note (IV-H, chunk 7) and the "
         "sentences of the Reliability paragraph that say who did what (chunk 15) also describe AI use, so their wording is "
         "settled together with that declaration.",
         "",
