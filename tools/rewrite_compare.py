@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare the owner's rewrite of one chunk with the original chunk (step 2 of the rewrite workflow).
+"""Compare two versions of a manuscript chunk (step 2 of the historical workflow).
 
 usage: rewrite_compare.py <rewrite_dir> <chunk number> <owner's text file>
 

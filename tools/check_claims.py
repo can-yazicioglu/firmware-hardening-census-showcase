@@ -1150,9 +1150,9 @@ def zephyr_tool_skips_core_dump_line(d):
 
 
 # (file, anchor, test). The anchor is plain text of the .tex file.
-# Re-anchored on 1 December 2026 to the owner's rewrite of the text. Each test is unchanged, and a claim is left out
-# only where the rewrite no longer makes it (the abstract no longer says that departures are rare in both directions,
-# and the hand check no longer says "but for only"). Claims that the rewrite added have tests of their own.
+# Re-anchored on 1 December 2026 to the manuscript text. Each test is unchanged, and a claim is left out
+# only where the manuscript no longer makes it (the abstract no longer says that departures are rare in both directions,
+# and the hand check no longer says "but for only"). Claims added in that version have tests of their own.
 CLAIMS = [
     ("abstract", "For most options, almost every project keeps the default", h1_most_items_near_default),
     ("abstract", "Security features that are disabled by default are seldom enabled", protections_stay_off),

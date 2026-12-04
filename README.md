@@ -2,7 +2,7 @@
 
 A measurement study of the security configuration of open source microcontroller firmware. It reads the build configuration that public ESP-IDF projects and Zephyr applications commit to GitHub, computes the configuration each ESP-IDF project builds with by using the framework's own configuration library, and asks how much of it comes from framework defaults. The paper written from this repository is "Secure by Default? A Census of Security Hardening Configuration in Open-Source ESP-IDF and Zephyr Firmware" (in preparation).
 
-Status: the collection is complete and the final analysis has run (30 November 2026). The paper is in preparation. The paper cites the public copy of this repository at its tag `v1.0`.
+Status: the collection is complete and the final analysis has run (30 November 2026). The paper is in preparation. The paper cites the public copy of this repository at its tag `v1.0.1`.
 
 The study is defensive. It reads public configuration files only, runs no code from any collected repository, tests no device or network, and reports aggregates only. A weak setting in a source tree is not proof that a device is exploitable, and this project never claims that it is.
 

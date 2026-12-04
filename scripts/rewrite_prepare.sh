@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # rewrite_prepare.sh
-# Makes the plain text chunks of the owner's rewrite (rewrite workflow of 2026-11-30) from the paper as
+# Makes the plain text chunks of the manuscript (historical workflow of 2026-11-30) from the paper as
 # last built, and checks them against the built PDF and the sources. Run once, after
 # scripts/check_paper.sh out/report results.json has built paper/main.pdf and paper/main.aux.
 # Writes paper/rewrite/, which the public copy leaves out with the rest of paper/. The originals in
